@@ -1,0 +1,84 @@
+# Formato da edição
+
+Cada edição fica em `edicoes/AAAA-MM-DD/`:
+
+| Arquivo | Quem gera | Conteúdo |
+|---|---|---|
+| `textos.json` | Claude | Contexto de cada ficha, cinco destaques, notas de abertura |
+| `edicao.json` | Codex | Tudo o que o template lê (dados da base + `textos.json` mesclado) |
+| `edicao.csv` | Codex | Exportação da vista `v_exportacao` filtrada pela edição |
+| `index.html` | Codex | `template/edicao.html` com o `edicao.json` embutido |
+
+O template lê **um único arquivo**, `edicao.json`. Um exemplo completo, com dados fictícios, está em `template/exemplo.json`.
+
+## `textos.json`
+
+```json
+{
+  "edicao": "2026-12-02",
+  "abertura": "Parágrafo curto de abertura (opcional).",
+  "fichas": {
+    "<id_projeto>": {
+      "contexto": [
+        {"texto": "Frase factual.", "tipo": "fato", "fonte_id": 123},
+        {"texto": "Frase de juízo.", "tipo": "juizo", "atribuido_a": "crítica X, 1970", "fonte_id": 124}
+      ],
+      "faixas_essenciais": ["Faixa 1", "Faixa 2"]
+    }
+  },
+  "destaques": [
+    {"id_projeto": "<id>", "titulo": "Título do destaque", "texto": "Texto do destaque."}
+  ]
+}
+```
+
+`destaques` tem exatamente cinco itens. Toda frase de `contexto` aponta para uma fonte registrada (spec, Módulo 7).
+
+## `edicao.json` (campos de topo)
+
+| Campo | Tipo | Descrição |
+|---|---|---|
+| `meta` | objeto | `data` (AAAA-MM-DD), `data_extenso`, `status` (COMPLETA/PARCIAL), `motivo_parcial`, `versao_spec`, `gerada_em`, `exemplo` (true só no arquivo de exemplo) |
+| `cobertura` | lista | Um item por ano 1960–2019: `ano`, `candidatos`, `confirmados`, `pendentes`, `precisao_dia` |
+| `estatisticas` | objeto | `confirmados`, `por_grau` {A,B}, `por_decada`, `por_pais`, `por_tipo`, `candidatos_analisados`, `rejeitados_placeholder`, `duracao_total_segundos`, `ate_35_min`, `acima_60_min` |
+| `discos` | lista | Fichas da contagem principal (A/B), formato abaixo |
+| `historicos` | lista | Discos históricos (data regional anterior), mesmo formato |
+| `semanais` | lista | Lançados nesta semana (precisão semana) |
+| `nascidos_29_fev` | lista | Só em 28/02 de anos comuns |
+| `rankings` | objeto | Cada ranking: `{"disponivel": bool, "motivo": str, "itens": [...]}` |
+| `destaques` | lista | Os cinco destaques de `textos.json` |
+| `pendencias` | lista | `{artista, titulo, ano, motivo, proxima_fonte}` |
+| `lacunas` | lista | `{escopo, descricao, fontes_tentadas}` |
+| `correcoes` | lista | `{data, disco, campo, antes, depois, motivo}` |
+| `fontes_consultadas` | lista | Nomes das fontes efetivamente consultadas na edição |
+| `fontes_inacessiveis` | lista | `{fonte, erro}` |
+
+## Ficha (`discos[]`)
+
+```json
+{
+  "id_projeto": "mbrg-...",
+  "artista": "…", "artista_original": null,
+  "titulo": "…", "titulo_original": null, "titulo_traducao": null,
+  "data": "1969-12-02", "ano": 1969, "idade": 57, "redondo": false,
+  "pais_lancamento": "GB", "pais_artista": "GB",
+  "data_anterior": null,
+  "grau": "B", "marcacoes": ["AO VIVO"],
+  "generos": ["…"],
+  "duracao_segundos": 2444, "duracao_fonte": "…", "divergencia_duracao": null,
+  "num_faixas": 9, "num_discos": 1,
+  "selo": "…", "catalogo": "…", "codigo_barras": null, "formato": "LP",
+  "produtor": "…", "posicao_discografia": "2º álbum de estúdio",
+  "capa": "capas/mbrg-....jpg", "capa_edicao": "primeira edição",
+  "notas": [{"plataforma": "RYM", "tipo": "publico", "valor": 3.9, "escala": "0-5", "num": 12000, "data": "2026-12-01"}],
+  "links": {"apple_music": null, "qobuz": null, "tidal": null, "bandcamp": null, "verificado_em": null},
+  "contexto": [{"texto": "…", "fonte": "Nome da fonte"}],
+  "faixas_essenciais": [],
+  "fontes_data": [{"nome": "…", "classe": "P", "url": "…"}],
+  "conflitos": null,
+  "diferencas_streaming": null,
+  "estreia": false, "ultima_obra_em_vida": false, "premios_listas": null
+}
+```
+
+Campos não consultados ficam `null` e o template mostra "não consultado". Nunca preencher com estimativa.

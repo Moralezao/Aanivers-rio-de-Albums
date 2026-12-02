@@ -1,0 +1,931 @@
+{
+ "meta": {
+  "data": "2026-12-02",
+  "data_extenso": "2 de dezembro de 2026",
+  "status": "PARCIAL",
+  "motivo_parcial": "Arquivo de exemplo com dados fictícios",
+  "versao_spec": "v3",
+  "gerada_em": "2026-12-01 21:40",
+  "exemplo": true
+ },
+ "abertura": "[EXEMPLO] Parágrafo de abertura da edição. Todos os discos desta página são fictícios.",
+ "cobertura": [
+  {
+   "ano": 1960,
+   "candidatos": 2,
+   "precisao_dia": 1,
+   "confirmados": 0,
+   "pendentes": 1
+  },
+  {
+   "ano": 1961,
+   "candidatos": 5,
+   "precisao_dia": 1,
+   "confirmados": 0,
+   "pendentes": 1
+  },
+  {
+   "ano": 1962,
+   "candidatos": 2,
+   "precisao_dia": 1,
+   "confirmados": 0,
+   "pendentes": 1
+  },
+  {
+   "ano": 1963,
+   "candidatos": 0,
+   "precisao_dia": 0,
+   "confirmados": 0,
+   "pendentes": 0
+  },
+  {
+   "ano": 1964,
+   "candidatos": 0,
+   "precisao_dia": 0,
+   "confirmados": 0,
+   "pendentes": 0
+  },
+  {
+   "ano": 1965,
+   "candidatos": 0,
+   "precisao_dia": 0,
+   "confirmados": 0,
+   "pendentes": 0
+  },
+  {
+   "ano": 1966,
+   "candidatos": 1,
+   "precisao_dia": 1,
+   "confirmados": 1,
+   "pendentes": 0
+  },
+  {
+   "ano": 1967,
+   "candidatos": 4,
+   "precisao_dia": 2,
+   "confirmados": 0,
+   "pendentes": 2
+  },
+  {
+   "ano": 1968,
+   "candidatos": 1,
+   "precisao_dia": 0,
+   "confirmados": 0,
+   "pendentes": 0
+  },
+  {
+   "ano": 1969,
+   "candidatos": 2,
+   "precisao_dia": 1,
+   "confirmados": 0,
+   "pendentes": 1
+  },
+  {
+   "ano": 1970,
+   "candidatos": 6,
+   "precisao_dia": 3,
+   "confirmados": 0,
+   "pendentes": 3
+  },
+  {
+   "ano": 1971,
+   "candidatos": 2,
+   "precisao_dia": 1,
+   "confirmados": 1,
+   "pendentes": 0
+  },
+  {
+   "ano": 1972,
+   "candidatos": 4,
+   "precisao_dia": 1,
+   "confirmados": 0,
+   "pendentes": 1
+  },
+  {
+   "ano": 1973,
+   "candidatos": 6,
+   "precisao_dia": 2,
+   "confirmados": 0,
+   "pendentes": 2
+  },
+  {
+   "ano": 1974,
+   "candidatos": 5,
+   "precisao_dia": 3,
+   "confirmados": 0,
+   "pendentes": 3
+  },
+  {
+   "ano": 1975,
+   "candidatos": 8,
+   "precisao_dia": 4,
+   "confirmados": 0,
+   "pendentes": 4
+  },
+  {
+   "ano": 1976,
+   "candidatos": 4,
+   "precisao_dia": 2,
+   "confirmados": 1,
+   "pendentes": 1
+  },
+  {
+   "ano": 1977,
+   "candidatos": 7,
+   "precisao_dia": 5,
+   "confirmados": 0,
+   "pendentes": 5
+  },
+  {
+   "ano": 1978,
+   "candidatos": 6,
+   "precisao_dia": 3,
+   "confirmados": 0,
+   "pendentes": 3
+  },
+  {
+   "ano": 1979,
+   "candidatos": 4,
+   "precisao_dia": 3,
+   "confirmados": 0,
+   "pendentes": 3
+  },
+  {
+   "ano": 1980,
+   "candidatos": 8,
+   "precisao_dia": 7,
+   "confirmados": 0,
+   "pendentes": 7
+  },
+  {
+   "ano": 1981,
+   "candidatos": 8,
+   "precisao_dia": 4,
+   "confirmados": 0,
+   "pendentes": 4
+  },
+  {
+   "ano": 1982,
+   "candidatos": 5,
+   "precisao_dia": 4,
+   "confirmados": 0,
+   "pendentes": 4
+  },
+  {
+   "ano": 1983,
+   "candidatos": 4,
+   "precisao_dia": 3,
+   "confirmados": 0,
+   "pendentes": 3
+  },
+  {
+   "ano": 1984,
+   "candidatos": 10,
+   "precisao_dia": 6,
+   "confirmados": 1,
+   "pendentes": 5
+  },
+  {
+   "ano": 1985,
+   "candidatos": 6,
+   "precisao_dia": 4,
+   "confirmados": 0,
+   "pendentes": 4
+  },
+  {
+   "ano": 1986,
+   "candidatos": 8,
+   "precisao_dia": 6,
+   "confirmados": 0,
+   "pendentes": 6
+  },
+  {
+   "ano": 1987,
+   "candidatos": 10,
+   "precisao_dia": 4,
+   "confirmados": 0,
+   "pendentes": 4
+  },
+  {
+   "ano": 1988,
+   "candidatos": 7,
+   "precisao_dia": 5,
+   "confirmados": 0,
+   "pendentes": 5
+  },
+  {
+   "ano": 1989,
+   "candidatos": 4,
+   "precisao_dia": 3,
+   "confirmados": 0,
+   "pendentes": 3
+  },
+  {
+   "ano": 1990,
+   "candidatos": 12,
+   "precisao_dia": 8,
+   "confirmados": 0,
+   "pendentes": 8
+  },
+  {
+   "ano": 1991,
+   "candidatos": 9,
+   "precisao_dia": 6,
+   "confirmados": 0,
+   "pendentes": 6
+  },
+  {
+   "ano": 1992,
+   "candidatos": 7,
+   "precisao_dia": 6,
+   "confirmados": 0,
+   "pendentes": 6
+  },
+  {
+   "ano": 1993,
+   "candidatos": 8,
+   "precisao_dia": 5,
+   "confirmados": 0,
+   "pendentes": 5
+  },
+  {
+   "ano": 1994,
+   "candidatos": 7,
+   "precisao_dia": 3,
+   "confirmados": 0,
+   "pendentes": 3
+  },
+  {
+   "ano": 1995,
+   "candidatos": 8,
+   "precisao_dia": 6,
+   "confirmados": 0,
+   "pendentes": 6
+  },
+  {
+   "ano": 1996,
+   "candidatos": 10,
+   "precisao_dia": 8,
+   "confirmados": 1,
+   "pendentes": 7
+  },
+  {
+   "ano": 1997,
+   "candidatos": 7,
+   "precisao_dia": 3,
+   "confirmados": 0,
+   "pendentes": 3
+  },
+  {
+   "ano": 1998,
+   "candidatos": 11,
+   "precisao_dia": 5,
+   "confirmados": 0,
+   "pendentes": 5
+  },
+  {
+   "ano": 1999,
+   "candidatos": 13,
+   "precisao_dia": 7,
+   "confirmados": 0,
+   "pendentes": 7
+  },
+  {
+   "ano": 2000,
+   "candidatos": 17,
+   "precisao_dia": 9,
+   "confirmados": 0,
+   "pendentes": 9
+  },
+  {
+   "ano": 2001,
+   "candidatos": 17,
+   "precisao_dia": 14,
+   "confirmados": 1,
+   "pendentes": 13
+  },
+  {
+   "ano": 2002,
+   "candidatos": 13,
+   "precisao_dia": 5,
+   "confirmados": 0,
+   "pendentes": 5
+  },
+  {
+   "ano": 2003,
+   "candidatos": 13,
+   "precisao_dia": 9,
+   "confirmados": 0,
+   "pendentes": 9
+  },
+  {
+   "ano": 2004,
+   "candidatos": 15,
+   "precisao_dia": 12,
+   "confirmados": 0,
+   "pendentes": 12
+  },
+  {
+   "ano": 2005,
+   "candidatos": 14,
+   "precisao_dia": 7,
+   "confirmados": 0,
+   "pendentes": 7
+  },
+  {
+   "ano": 2006,
+   "candidatos": 15,
+   "precisao_dia": 9,
+   "confirmados": 1,
+   "pendentes": 8
+  },
+  {
+   "ano": 2007,
+   "candidatos": 13,
+   "precisao_dia": 9,
+   "confirmados": 0,
+   "pendentes": 9
+  },
+  {
+   "ano": 2008,
+   "candidatos": 15,
+   "precisao_dia": 12,
+   "confirmados": 0,
+   "pendentes": 12
+  },
+  {
+   "ano": 2009,
+   "candidatos": 15,
+   "precisao_dia": 8,
+   "confirmados": 0,
+   "pendentes": 8
+  },
+  {
+   "ano": 2010,
+   "candidatos": 23,
+   "precisao_dia": 16,
+   "confirmados": 0,
+   "pendentes": 16
+  },
+  {
+   "ano": 2011,
+   "candidatos": 21,
+   "precisao_dia": 8,
+   "confirmados": 0,
+   "pendentes": 8
+  },
+  {
+   "ano": 2012,
+   "candidatos": 23,
+   "precisao_dia": 10,
+   "confirmados": 1,
+   "pendentes": 9
+  },
+  {
+   "ano": 2013,
+   "candidatos": 24,
+   "precisao_dia": 9,
+   "confirmados": 0,
+   "pendentes": 9
+  },
+  {
+   "ano": 2014,
+   "candidatos": 24,
+   "precisao_dia": 10,
+   "confirmados": 0,
+   "pendentes": 10
+  },
+  {
+   "ano": 2015,
+   "candidatos": 22,
+   "precisao_dia": 15,
+   "confirmados": 0,
+   "pendentes": 15
+  },
+  {
+   "ano": 2016,
+   "candidatos": 26,
+   "precisao_dia": 12,
+   "confirmados": 1,
+   "pendentes": 11
+  },
+  {
+   "ano": 2017,
+   "candidatos": 21,
+   "precisao_dia": 14,
+   "confirmados": 0,
+   "pendentes": 14
+  },
+  {
+   "ano": 2018,
+   "candidatos": 24,
+   "precisao_dia": 13,
+   "confirmados": 0,
+   "pendentes": 13
+  },
+  {
+   "ano": 2019,
+   "candidatos": 20,
+   "precisao_dia": 16,
+   "confirmados": 0,
+   "pendentes": 16
+  }
+ ],
+ "estatisticas": {
+  "confirmados": 9,
+  "por_grau": {
+   "A": 4,
+   "B": 5
+  },
+  "candidatos_analisados": 606,
+  "rejeitados_placeholder": 0
+ },
+ "discos": [
+  {
+   "id_projeto": "ex-0001",
+   "artista": "Quarteto Fictício",
+   "titulo": "Noites de Teste",
+   "data": "1966-12-02",
+   "pais_lancamento": "BR",
+   "pais_artista": "BR",
+   "grau": "A",
+   "marcacoes": [],
+   "generos": [
+    "Bossa nova",
+    "MPB"
+   ],
+   "duracao_segundos": 1962,
+   "duracao_fonte": "Rótulo do LP original (exemplo)",
+   "num_faixas": 12,
+   "num_discos": 1,
+   "selo": "Selo Exemplo",
+   "catalogo": "EX-1001",
+   "formato": "LP",
+   "produtor": "Produtor Fictício",
+   "posicao_discografia": "1º álbum de estúdio",
+   "estreia": true,
+   "contexto": [
+    {
+     "texto": "[EXEMPLO] Frase de contexto factual, com fonte registrada.",
+     "fonte": "Jornal fictício, 1966-12-03"
+    }
+   ],
+   "faixas_essenciais": [
+    "Faixa Um",
+    "Faixa Dois"
+   ],
+   "fontes_data": [
+    {
+     "nome": "Anúncio em jornal fictício, 1966-12-01",
+     "classe": "P",
+     "url": null
+    }
+   ],
+   "notas": [],
+   "links": {}
+  },
+  {
+   "id_projeto": "ex-0002",
+   "artista": "The Example Ensemble",
+   "titulo": "Ghost Sessions",
+   "data": "1971-12-02",
+   "pais_lancamento": "GB",
+   "pais_artista": "GB",
+   "grau": "B",
+   "marcacoes": [],
+   "generos": [
+    "Progressive Rock",
+    "Art Rock"
+   ],
+   "duracao_segundos": 2687,
+   "duracao_fonte": "Soma das faixas da edição original (exemplo)",
+   "num_faixas": 6,
+   "num_discos": 1,
+   "selo": "Placeholder Records",
+   "catalogo": "PH 2002",
+   "formato": "LP",
+   "produtor": "—",
+   "posicao_discografia": "3º álbum de estúdio",
+   "contexto": [
+    {
+     "texto": "[EXEMPLO] Segundo a crítica fictícia da época, o disco teve recepção dividida.",
+     "fonte": "Revista fictícia, 1972"
+    }
+   ],
+   "fontes_data": [
+    {
+     "nome": "Base S de exemplo 1",
+     "classe": "S",
+     "url": null
+    },
+    {
+     "nome": "Base S de exemplo 2 (genealogia distinta)",
+     "classe": "S",
+     "url": null
+    }
+   ],
+   "notas": [
+    {
+     "plataforma": "RYM",
+     "tipo": "publico",
+     "valor": 3.71,
+     "escala": "5",
+     "num": 1840,
+     "data": "2026-12-01"
+    }
+   ],
+   "links": {
+    "bandcamp": "https://example.com/",
+    "verificado_em": "2026-12-01"
+   }
+  },
+  {
+   "id_projeto": "ex-0003",
+   "artista": "Banda de Teste",
+   "titulo": "Ao Vivo no Salão Imaginário",
+   "data": "1976-12-02",
+   "pais_lancamento": "BR",
+   "pais_artista": "BR",
+   "grau": "B",
+   "marcacoes": [
+    "AO VIVO"
+   ],
+   "generos": [
+    "Samba"
+   ],
+   "duracao_segundos": 4120,
+   "duracao_fonte": "Soma de dois discos (exemplo)",
+   "num_faixas": 18,
+   "num_discos": 2,
+   "selo": "Gravadora Exemplo",
+   "catalogo": "GE-76",
+   "formato": "2×LP",
+   "produtor": null,
+   "posicao_discografia": "1º álbum ao vivo",
+   "contexto": [],
+   "fontes_data": [
+    {
+     "nome": "Fonte S exemplo",
+     "classe": "S",
+     "url": null
+    },
+    {
+     "nome": "Fonte S exemplo 2",
+     "classe": "S",
+     "url": null
+    }
+   ],
+   "notas": [],
+   "links": {}
+  },
+  {
+   "id_projeto": "ex-0004",
+   "artista": "架空バンド",
+   "artista_original": null,
+   "titulo": "Kakū no Machi",
+   "titulo_original": "架空の街",
+   "titulo_traducao": "A cidade imaginária",
+   "data": "1984-12-02",
+   "pais_lancamento": "JP",
+   "pais_artista": "JP",
+   "grau": "A",
+   "marcacoes": [],
+   "generos": [
+    "City Pop"
+   ],
+   "duracao_segundos": 2391,
+   "duracao_fonte": "Catálogo do selo (exemplo)",
+   "num_faixas": 10,
+   "num_discos": 1,
+   "selo": "Exemplo Japão",
+   "catalogo": "EXJ-28001",
+   "formato": "LP",
+   "produtor": "—",
+   "posicao_discografia": "2º álbum de estúdio",
+   "contexto": [
+    {
+     "texto": "[EXEMPLO] Contexto de exemplo para disco japonês.",
+     "fonte": "Catálogo fictício"
+    }
+   ],
+   "fontes_data": [
+    {
+     "nome": "Lista de lançamentos de revista fictícia",
+     "classe": "P",
+     "url": null
+    }
+   ],
+   "notas": [],
+   "links": {}
+  },
+  {
+   "id_projeto": "ex-0005",
+   "artista": "Noise Collective (exemplo)",
+   "titulo": "Static Bloom",
+   "data": "1996-12-02",
+   "pais_lancamento": "US",
+   "pais_artista": "US",
+   "grau": "B",
+   "marcacoes": [],
+   "generos": [
+    "Noise Rock",
+    "Post-Hardcore"
+   ],
+   "duracao_segundos": 1745,
+   "duracao_fonte": "CD TOC (exemplo)",
+   "num_faixas": 9,
+   "num_discos": 1,
+   "selo": "Independente Exemplo",
+   "catalogo": "IE-30",
+   "formato": "CD",
+   "codigo_barras": "000000000000",
+   "produtor": "—",
+   "posicao_discografia": "1º álbum",
+   "estreia": true,
+   "contexto": [],
+   "fontes_data": [
+    {
+     "nome": "Fonte S",
+     "classe": "S",
+     "url": null
+    },
+    {
+     "nome": "Fonte S 2",
+     "classe": "S",
+     "url": null
+    }
+   ],
+   "notas": [
+    {
+     "plataforma": "AOTY",
+     "tipo": "publico",
+     "valor": 74,
+     "escala": "100",
+     "num": 95,
+     "data": "2026-12-01"
+    }
+   ],
+   "links": {}
+  },
+  {
+   "id_projeto": "ex-0006",
+   "artista": "Artista Solo Fictícia",
+   "titulo": "Cartas que não existem",
+   "data": "2001-12-02",
+   "pais_lancamento": "PT",
+   "pais_artista": "PT",
+   "grau": "B",
+   "marcacoes": [],
+   "generos": [
+    "Singer-Songwriter",
+    "Chamber Folk"
+   ],
+   "duracao_segundos": null,
+   "num_faixas": null,
+   "selo": "Selo Exemplo PT",
+   "catalogo": null,
+   "formato": "CD",
+   "produtor": null,
+   "posicao_discografia": null,
+   "contexto": [],
+   "fontes_data": [
+    {
+     "nome": "Fonte S",
+     "classe": "S",
+     "url": null
+    },
+    {
+     "nome": "Fonte S 2",
+     "classe": "S",
+     "url": null
+    }
+   ],
+   "notas": [],
+   "links": {}
+  },
+  {
+   "id_projeto": "ex-0007",
+   "artista": "DJ Hipotético",
+   "titulo": "Frequências de Teste",
+   "data": "2006-12-02",
+   "pais_lancamento": "DE",
+   "pais_artista": "DE",
+   "grau": "A",
+   "marcacoes": [],
+   "generos": [
+    "Minimal Techno"
+   ],
+   "duracao_segundos": 4655,
+   "duracao_fonte": "Página do selo (exemplo)",
+   "num_faixas": 11,
+   "num_discos": 2,
+   "selo": "Testlabel",
+   "catalogo": "TL-006",
+   "formato": "2×LP / digital",
+   "produtor": "DJ Hipotético",
+   "posicao_discografia": "2º álbum",
+   "contexto": [],
+   "fontes_data": [
+    {
+     "nome": "Comunicado do selo (exemplo)",
+     "classe": "P",
+     "url": null
+    }
+   ],
+   "notas": [],
+   "links": {}
+  },
+  {
+   "id_projeto": "ex-0008",
+   "artista": "Coletivo Exemplo & Convidada Fictícia",
+   "titulo": "Encontro",
+   "data": "2016-12-02",
+   "pais_lancamento": "US",
+   "pais_artista": "US",
+   "grau": "A",
+   "marcacoes": [
+    "COLABORAÇÃO"
+   ],
+   "generos": [
+    "Jazz Rap"
+   ],
+   "duracao_segundos": 2203,
+   "duracao_fonte": "Bandcamp do artista (exemplo)",
+   "num_faixas": 13,
+   "num_discos": 1,
+   "selo": "Exemplo Music",
+   "catalogo": "EXM-16",
+   "formato": "digital",
+   "produtor": "—",
+   "posicao_discografia": "álbum colaborativo",
+   "contexto": [
+    {
+     "texto": "[EXEMPLO] Frase factual de exemplo.",
+     "fonte": "Entrevista fictícia, 2016"
+    }
+   ],
+   "fontes_data": [
+    {
+     "nome": "Página oficial do artista (exemplo)",
+     "classe": "P",
+     "url": null
+    }
+   ],
+   "notas": [
+    {
+     "plataforma": "RYM",
+     "tipo": "publico",
+     "valor": 3.55,
+     "escala": "5",
+     "num": 410,
+     "data": "2026-12-01"
+    }
+   ],
+   "links": {
+    "apple_music": "https://example.com/",
+    "tidal": "https://example.com/",
+    "verificado_em": "2026-12-01"
+   }
+  },
+  {
+   "id_projeto": "ex-0009",
+   "artista": "Orquestra Imaginária",
+   "titulo": "Sinfonia nº 0 (gravação de exemplo)",
+   "data": "2012-12-02",
+   "pais_lancamento": "AT",
+   "pais_artista": "AT",
+   "grau": "B",
+   "marcacoes": [
+    "CLÁSSICO"
+   ],
+   "generos": [
+    "Western Classical Music"
+   ],
+   "duracao_segundos": 3940,
+   "duracao_fonte": "Encarte (exemplo)",
+   "num_faixas": 4,
+   "num_discos": 1,
+   "selo": "Klassik Exemplo",
+   "catalogo": "KE 4800",
+   "formato": "CD",
+   "produtor": null,
+   "posicao_discografia": null,
+   "contexto": [],
+   "fontes_data": [
+    {
+     "nome": "Fonte S",
+     "classe": "S",
+     "url": null
+    },
+    {
+     "nome": "Fonte S 2",
+     "classe": "S",
+     "url": null
+    }
+   ],
+   "notas": [],
+   "links": {}
+  }
+ ],
+ "historicos": [
+  {
+   "artista": "Banda Exemplo (UK)",
+   "titulo": "Disco Regional",
+   "data": "1969-12-02",
+   "pais_lancamento": "US",
+   "nota": "Lançamento americano anterior; data principal britânica em 12/12 (exemplo)"
+  }
+ ],
+ "semanais": [
+  {
+   "artista": "Cantor Exemplo",
+   "titulo": "LP da Semana",
+   "ano": 1963,
+   "pais_lancamento": "US",
+   "semana": "semana de 1963-12-02 (lista de lançamentos, exemplo)"
+  }
+ ],
+ "rankings": {
+  "top_rym": {
+   "disponivel": false,
+   "motivo": "apenas 2 discos com nota consultada"
+  },
+  "joias": {
+   "disponivel": false,
+   "motivo": "notas insuficientes"
+  },
+  "classicos": {
+   "disponivel": false,
+   "motivo": "nenhuma lista histórica documentada"
+  }
+ },
+ "destaques": [
+  {
+   "titulo": "[EXEMPLO] Destaque 1",
+   "texto": "Texto editorial de exemplo, com duas ou três frases, que no produto real cita fatos registrados com fonte."
+  },
+  {
+   "titulo": "[EXEMPLO] Destaque 2",
+   "texto": "Texto editorial de exemplo, com duas ou três frases, que no produto real cita fatos registrados com fonte."
+  },
+  {
+   "titulo": "[EXEMPLO] Destaque 3",
+   "texto": "Texto editorial de exemplo, com duas ou três frases, que no produto real cita fatos registrados com fonte."
+  },
+  {
+   "titulo": "[EXEMPLO] Destaque 4",
+   "texto": "Texto editorial de exemplo, com duas ou três frases, que no produto real cita fatos registrados com fonte."
+  },
+  {
+   "titulo": "[EXEMPLO] Destaque 5",
+   "texto": "Texto editorial de exemplo, com duas ou três frases, que no produto real cita fatos registrados com fonte."
+  }
+ ],
+ "pendencias": [
+  {
+   "artista": "Grupo Exemplo",
+   "titulo": "Disco Pendente",
+   "ano": 1968,
+   "motivo": "Data só confirmada por uma fonte",
+   "proxima_fonte": "Hemeroteca Digital"
+  },
+  {
+   "artista": "Artista Exemplo",
+   "titulo": "Talvez 1º de dezembro",
+   "ano": 1979,
+   "motivo": "Suspeita de placeholder",
+   "proxima_fonte": "Imprensa da época"
+  }
+ ],
+ "lacunas": [
+  {
+   "escopo": "1961 e 1964",
+   "descricao": "Nenhum candidato com data ao dia (exemplo)",
+   "fontes_tentadas": [
+    "MusicBrainz",
+    "Discogs",
+    "World Radio History"
+   ]
+  }
+ ],
+ "correcoes": [
+  {
+   "data": "2026-12-01",
+   "disco": "Disco Exemplo",
+   "campo": "data",
+   "antes": "1975-12-01",
+   "depois": "1975-12-05",
+   "motivo": "Fonte primária (exemplo)"
+  }
+ ],
+ "fontes_consultadas": [
+  "(exemplo) MusicBrainz dump",
+  "(exemplo) Discogs dump"
+ ],
+ "fontes_inacessiveis": [
+  {
+   "fonte": "(exemplo) RYM",
+   "erro": "leitura automatizada bloqueada"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+# Dumps brutos e bases grandes (spec, Módulo 4)
+dados/*
+!dados/.gitkeep
+*.sqlite
+*.sqlite-journal
+*.db
+*.tar.bz2
+*.xml.gz
+*.xml
+
+# Sistema e editores
+.DS_Store
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+.env
