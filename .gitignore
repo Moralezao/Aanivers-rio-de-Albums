@@ -25,3 +25,6 @@ __pycache__/
 *.tar
 *.dump
 *.part
+
+# Arquivos locais de trabalho
+work/

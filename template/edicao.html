@@ -201,6 +201,7 @@ function dataExtenso(iso){
 }
 function fmtDuracao(s){
   if(s === null || s === undefined) return null;
+  s = Math.round(s); // apresentação em segundos; JSON preserva milissegundos
   const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), ss = s%60;
   const p = n => String(n).padStart(2,"0");
   return h ? `${h}:${p(m)}:${p(ss)}` : `${p(m)}:${p(ss)}`;
@@ -225,8 +226,10 @@ try { tema = localStorage.getItem("aa-tema") || (matchMedia("(prefers-color-sche
 aplicarTema(tema);
 
 /* ---------- render ---------- */
+let modoSimples = false;
 function render(E){
   const meta = E.meta || {};
+  modoSimples = meta.status === "SIMPLIFICADA";
   const discos = (E.discos || []).slice().sort((a,b)=> (a.data||"").localeCompare(b.data||"") || (a.artista||"").localeCompare(b.artista||""));
   const anoEdicao = Number((meta.data||"").slice(0,4));
   discos.forEach(d => {
@@ -240,7 +243,7 @@ function render(E){
   if(meta.exemplo) $("#aviso").innerHTML = '<div class="aviso-exemplo">ARQUIVO DE EXEMPLO — todos os discos, datas, números e textos desta página são fictícios e servem só para testar o visual.</div>';
 
   const est = E.estatisticas || {};
-  const confirmados = est.confirmados ?? discos.length;
+  const confirmados = modoSimples ? discos.length : (est.confirmados ?? discos.length);
   const durTotal = est.duracao_total_segundos ?? discos.reduce((s,d)=>s+(d.duracao_segundos||0),0);
   const ate35 = discos.filter(d => d.duracao_segundos != null && d.duracao_segundos <= 35*60);
   const acima60 = discos.filter(d => d.duracao_segundos != null && d.duracao_segundos > 60*60);
@@ -257,6 +260,7 @@ function render(E){
     <div class="linha-status">
       <span class="selo-status ${meta.status === "COMPLETA" ? "completa" : "parcial"}">${esc(meta.status || "PARCIAL")}</span>
       ${meta.motivo_parcial ? `<span>${esc(meta.motivo_parcial)}</span>` : ""}
+      ${(meta.anos_com_falha||[]).length ? `<strong>Consultas com falha: ${meta.anos_com_falha.map(esc).join(", ")}</strong>` : ""}
       <span class="mono">spec ${esc(meta.versao_spec || "?")} · gerada ${esc(meta.gerada_em || "?")}</span>
       <span class="acoes-topo">
         <button type="button" id="bt-csv">Baixar CSV</button>
@@ -267,9 +271,9 @@ function render(E){
   </header>`);
 
   /* Cobertura */
-  const cob = new Map((E.cobertura || []).map(c => [c.ano, c]));
+  const cob = new Map((E.cobertura || []).map(c => [c.ano, modoSimples ? {...c, confirmados:c.incluidos || 0} : c]));
   const maxConf = Math.max(1, ...[...cob.values()].map(c => c.confirmados || 0));
-  partes.push(`<section id="cobertura"><h2 class="secao">Cobertura por ano <span class="mono">confirmados A/B · passe o cursor para detalhes</span></h2><div class="regua">` +
+  partes.push(`<section id="cobertura"><h2 class="secao">Cobertura por ano <span class="mono">${modoSimples ? "incluídos · fonte única" : "confirmados A/B"} · passe o cursor para detalhes</span></h2><div class="regua">` +
     DECADAS.map(dec => {
       let soma = 0;
       const celulas = Array.from({length:10},(_,i)=>{
@@ -277,18 +281,18 @@ function render(E){
         soma += c.confirmados || 0;
         const t = (c.confirmados||0)/maxConf;
         const fundo = (c.confirmados||0) === 0 ? "var(--papel-2)" : `color-mix(in srgb, var(--destaque) ${Math.round(18+t*82)}%, var(--papel))`;
-        const info = `${ano}\nconfirmados   ${c.confirmados ?? "—"}\ncandidatos    ${c.candidatos ?? "—"}\ndata ao dia   ${c.precisao_dia ?? "—"}\npendentes     ${c.pendentes ?? "—"}`;
+        const info = `${ano}\n${modoSimples ? "incluídos" : "confirmados"}   ${c.confirmados ?? "—"}\ncandidatos    ${c.candidatos ?? "—"}\ndata ao dia   ${c.precisao_dia ?? "—"}\npendentes     ${c.pendentes ?? "—"}`;
         return `<button type="button" class="ano-celula" style="background:${fundo}" data-dica="${esc(info)}" aria-label="${esc(info.replace(/\n/g,", ").replace(/ +/g," "))}"></button>`;
       }).join("");
       return `<div class="regua-decada"><h3>${dec}s <span class="mono">${soma}</span></h3><div class="regua-anos">${celulas}</div></div>`;
     }).join("") +
-    `</div><div class="regua-legenda"><span><span class="amostra" style="background:var(--papel-2)"></span>nenhum confirmado</span><span><span class="amostra" style="background:color-mix(in srgb, var(--destaque) 30%, var(--papel))"></span>poucos</span><span><span class="amostra" style="background:var(--destaque)"></span>máximo do dia (${maxConf})</span></div></section>`);
+    `</div><div class="regua-legenda"><span><span class="amostra" style="background:var(--papel-2)"></span>${modoSimples ? "nenhum incluído" : "nenhum confirmado"}</span><span><span class="amostra" style="background:color-mix(in srgb, var(--destaque) 30%, var(--papel))"></span>poucos</span><span><span class="amostra" style="background:var(--destaque)"></span>máximo do dia (${maxConf})</span></div></section>`);
 
   /* Números */
   const pg = est.por_grau || {A: discos.filter(d=>d.grau==="A").length, B: discos.filter(d=>d.grau==="B").length};
   partes.push(`<section id="numeros"><h2 class="secao">Números da edição</h2><div class="numeros">
-    <div class="numero"><b>${confirmados}</b><span>álbuns confirmados</span></div>
-    <div class="numero"><b>${pg.A ?? 0} · ${pg.B ?? 0}</b><span>evidência A · B</span></div>
+    <div class="numero"><b>${confirmados}</b><span>${modoSimples ? "álbuns incluídos · fonte única" : "álbuns confirmados"}</span></div>
+    <div class="numero"><b>${pg.A ?? 0} · ${pg.B ?? 0}</b><span>${modoSimples ? "sem confirmação independente" : "evidência A · B"}</span></div>
     <div class="numero"><b>${est.candidatos_analisados ?? "—"}</b><span>candidatos analisados</span></div>
     <div class="numero"><b>${est.rejeitados_placeholder ?? "—"}</b><span>rejeitados como placeholder</span></div>
     <div class="numero"><b>${fmtDuracao(durTotal) || "—"}</b><span>duração acumulada</span></div>
@@ -308,7 +312,7 @@ function render(E){
     <input type="search" id="f-busca" placeholder="Buscar artista, título, selo, gênero…" aria-label="Buscar">
     <select id="f-decada" aria-label="Década"><option value="">Todas as décadas</option>${DECADAS.map(d=>`<option value="${d}">${d}s</option>`).join("")}</select>
     <select id="f-pais" aria-label="País"><option value="">Todos os países</option>${paises.map(p=>`<option value="${esc(p)}">${esc(nomePais(p))}</option>`).join("")}</select>
-    <select id="f-grau" aria-label="Evidência"><option value="">A e B</option><option value="A">Só A</option><option value="B">Só B</option></select>
+    <select id="f-grau" aria-label="Evidência"><option value="">${modoSimples ? "Fonte única" : "A e B"}</option><option value="A">Só A</option><option value="B">Só B</option></select>
     <select id="f-marc" aria-label="Tipo"><option value="">Todos os tipos</option><option value="__estudio">Estúdio</option>${marcs.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join("")}</select>
     <select id="f-dur" aria-label="Duração"><option value="">Qualquer duração</option><option value="curto">Até 35 min</option><option value="medio">35–60 min</option><option value="longo">Acima de 60 min</option></select>
     <span class="contagem" id="f-contagem"></span>
@@ -321,9 +325,9 @@ function render(E){
     const cobDec = Array.from({length:10},(_,i)=>cob.get(dec+i)).filter(Boolean);
     const cand = cobDec.reduce((s,c)=>s+(c.candidatos||0),0);
     partes.push(`<section id="d${dec}" class="decada" style="--cor-decada:${CORES_DECADA[dec]}">
-      <div class="decada-cabeca"><h2>${dec}s</h2><span class="mono">${lista.length} confirmados${cobDec.length ? ` · ${cand} candidatos analisados` : ""}</span></div>
+      <div class="decada-cabeca"><h2>${dec}s</h2><span class="mono">${lista.length} ${modoSimples ? "incluídos" : "confirmados"}${cobDec.length ? ` · ${cand} candidatos analisados` : ""}</span></div>
       ${lista.length ? anos.map(a => `<div class="bloco-ano" data-ano="${a}"><div class="ano-titulo">${a}</div><div class="grade">${lista.filter(d=>d.ano===a).map(ficha).join("")}</div></div>`).join("")
-        : `<p class="sem-resultado">Nenhum álbum comprovado nesta década para este dia${cobDec.length ? `, após análise de ${cand} candidatos` : ""}. Ver lacunas e pendências.</p>`}
+        : `<p class="sem-resultado">Nenhum álbum ${modoSimples ? "incluído" : "comprovado"} nesta década para este dia${cobDec.length ? `, após análise de ${cand} candidatos` : ""}. Ver lacunas e pendências.</p>`}
     </section>`);
   });
 
@@ -346,7 +350,7 @@ function render(E){
   /* Rankings */
   const R = E.rankings || {};
   const NOMES_R = {joias:"Joias escondidas",classicos:"Clássicos",top_rym:"Top 10 RYM",top_aoty_publico:"Top 10 AOTY (público)",top_aoty_critica:"Top 5 AOTY (crítica)",top_avaliacoes:"Top 10 por número de avaliações",divergencias:"Divergências crítica × público"};
-  partes.push(`<section id="rankings"><h2 class="secao">Seleções e rankings <span class="mono">apenas entre confirmados · só com dados consultados</span></h2><div class="paineis">${
+  partes.push(`<section id="rankings"><h2 class="secao">Seleções e rankings <span class="mono">${modoSimples ? "indisponíveis no modo simples" : "apenas entre confirmados · só com dados consultados"}</span></h2><div class="paineis">${
     Object.keys(NOMES_R).map(k => {
       const r = R[k];
       if(!r || !r.disponivel) return `<div class="painel"><h3>${NOMES_R[k]}</h3><p class="indisponivel">Indisponível nesta edição${r && r.motivo ? `: ${esc(r.motivo)}` : ": dados não consultados"}.</p></div>`;
@@ -367,11 +371,11 @@ function render(E){
 
   /* Metodologia */
   partes.push(`<section id="metodologia"><h2 class="secao">Metodologia e fontes</h2>
-    <p style="max-width:75ch">Data principal: primeiro lançamento comercial no país de origem do artista. Só contam datas com precisão de dia e evidência A (fonte primária) ou B (duas fontes independentes, de origens distintas). Duração da primeira edição nacional, sem faixas bônus. Nenhum dado é estimado: o que não foi consultado aparece como tal.</p>
+    <p style="max-width:75ch">${modoSimples ? "Fonte única: MusicBrainz, sem segunda verificação. Seleção pelo primeiro lançamento nacional oficial documentado na API, com data completa; país conforme área do artista no MusicBrainz. Campos ausentes ficam vazios. Capas consultadas no Cover Art Archive, sem cache de imagens. Não são confirmações A/B." : "Data principal: primeiro lançamento comercial no país de origem do artista. Só contam datas com precisão de dia e evidência A (fonte primária) ou B (duas fontes independentes, de origens distintas). Duração da primeira edição nacional, sem faixas bônus. Nenhum dado é estimado: o que não foi consultado aparece como tal."}</p>
     <div class="paineis"><div class="painel"><h3>Consultadas nesta edição</h3>${(E.fontes_consultadas||[]).length ? `<ul class="lista-compacta" style="columns:1">${E.fontes_consultadas.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>` : `<p class="indisponivel">Não informado.</p>`}</div>
     <div class="painel"><h3>Inacessíveis nesta edição</h3>${(E.fontes_inacessiveis||[]).length ? `<ul class="lista-compacta" style="columns:1">${E.fontes_inacessiveis.map(f=>`<li>${esc(f.fonte)} <span class="mono mudo">${esc(f.erro)}</span></li>`).join("")}</ul>` : `<p class="indisponivel">Nenhuma registrada.</p>`}</div></div>
   </section>
-  <footer>Aniversários de álbuns · projeto de pesquisa documental · Claude e Codex, coordenados por Gabriel. Sem recomendações: todos os discos elegíveis do dia, sem seleção por gosto ou fama.</footer>`);
+  <footer>Aniversários de álbuns · projeto de pesquisa documental · Claude e Codex, coordenados por Gabriel. ${modoSimples ? "Seleção da API MusicBrainz, sem segunda verificação e sem garantia de exaustividade." : "Sem recomendações: todos os discos elegíveis do dia, sem seleção por gosto ou fama."}</footer>`);
 
   $("#principal").innerHTML = partes.join("");
 
@@ -413,7 +417,7 @@ function ficha(d){
     <div>${capa}</div>
     <div>
       <div class="ficha-topo">
-        <span class="etiqueta grau-${esc(d.grau)}" title="Grau de evidência da data">Evidência ${esc(d.grau)}</span>
+        <span class="etiqueta grau-${esc(d.grau)}" title="Grau de evidência da data">${modoSimples ? "MusicBrainz · fonte única" : "Evidência " + esc(d.grau)}</span>
         ${(d.marcacoes||[]).map(m=>`<span class="etiqueta">${esc(m)}</span>`).join("")}
         ${d.redondo ? `<span class="etiqueta redondo">${d.idade} anos</span>` : ""}
         ${d.estreia ? `<span class="etiqueta">estreia</span>` : ""}

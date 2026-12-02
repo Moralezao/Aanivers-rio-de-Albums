@@ -82,3 +82,9 @@ O template lê **um único arquivo**, `edicao.json`. Um exemplo completo, com da
 ```
 
 Campos não consultados ficam `null` e o template mostra "não consultado". Nunca preencher com estimativa.
+
+## Modo SIMPLES — decisão Gabriel, 01/12/2026
+
+Mantém o formato acima, com `meta.status = "SIMPLIFICADA"` e `meta.motivo_parcial = "fonte única: MusicBrainz, sem segunda verificação"`. `discos` contém seleções da API, sem confirmação independente: `grau = null`, `estatisticas.confirmados = 0`, `por_grau = {A:0,B:0}`. As contagens do modo simples são `estatisticas.incluidos`, `estatisticas.por_decada` e `cobertura[].incluidos`. O template usa esses campos quando o status é SIMPLIFICADA. Não preencher cinco destaques, notas, links ou contexto sem dados; listas ficam vazias.
+
+`meta.execucao_concluida` e `meta.anos_com_falha` distinguem consulta concluída de falha; não significam cobertura discográfica completa. `execucao.json` contém as requisições e falhas reais. `capa` é URL retornada pelo Cover Art Archive para a edição selecionada, sem baixar imagem para Git. Falta de capa retorna null.

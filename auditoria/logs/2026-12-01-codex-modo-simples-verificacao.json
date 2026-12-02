@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "incluidos": 569,
+  "pendentes": 1291,
+  "por_decada": {
+    "1960": 3,
+    "1970": 2,
+    "1980": 6,
+    "1990": 53,
+    "2000": 181,
+    "2010": 324
+  },
+  "anos_com_falha": [],
+  "com_duracao": 483,
+  "com_capa": 361,
+  "requisicoes": 3082,
+  "menor_intervalo_musicbrainz_s": 1.099,
+  "http": {
+    "200": 2279,
+    "503": 599,
+    "400": 2,
+    "404": 202
+  },
+  "arquivos_bytes": {
+    "index.html": 1522530,
+    "edicao.json": 1481562,
+    "execucao.json": 1160290
+  }
+}

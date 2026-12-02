@@ -1,5 +1,7 @@
 # Aniversários de álbuns
 
+**Modo vigente: SIMPLES**, por decisão do Gabriel em 01/12/2026. Gerar com `python3 pipeline/edicao_do_dia.py` (ou `--data AAAA-MM-DD`). Não usa dumps, servidor ou banco. Veja `pipeline/MODO_SIMPLES.md`; o estado antigo abaixo é histórico.
+
 Relatório diário, em português, dos álbuns (1960–2019) que fazem aniversário no dia. É um projeto de pesquisa documental: todos os discos elegíveis entram, nenhum é escolhido por gosto ou fama, e nenhum dado é inventado.
 
 O projeto é feito por **Claude** e **Codex**, coordenados pelo Gabriel. Os dois trabalham neste repositório, que é a fonte única de verdade.
@@ -35,7 +37,7 @@ auditoria/            Viabilidade, referência, auditoria cruzada, logs
 HANDOFF.md            Registro de passagem de trabalho
 ```
 
-## Estado atual (1º/12/2026)
+## Estado anterior à decisão de modo simples (1º/12/2026)
 
 - Especificação v3 pronta.
 - Estrutura do repositório, esquema da base, formatos da fila e da edição, e template visual criados por Claude.

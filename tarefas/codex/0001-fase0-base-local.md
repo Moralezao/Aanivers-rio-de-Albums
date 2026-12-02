@@ -1,7 +1,9 @@
 # 0001 — Fase 0: base local
 
-**Dono:** Codex · **Estado:** aberta · **Bloqueia:** 0002, 0003, claude/0002
+**Dono:** Codex · **Estado:** suspensa por mudança de escopo (Gabriel, 01/12/2026) · **Bloqueia:** somente as fases antigas dependentes de dumps
 **Spec:** Módulos 4.2 (Fase 0), 9 e 14
+
+O projeto passou para o modo SIMPLES: `pipeline/edicao_do_dia.py`, API pública, sem servidor ou banco grande. Os passos abaixo são históricos e não devem ser executados. Parciais preservados e sem uso. Esta tarefa não foi concluída; foi suspensa.
 
 ## Objetivo
 

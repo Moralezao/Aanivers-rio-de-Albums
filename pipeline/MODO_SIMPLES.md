@@ -1,0 +1,31 @@
+# Modo SIMPLES
+
+Decisão do Gabriel em 01/12/2026 substitui o plano de dumps. Não requer pip, PostgreSQL, servidor ou SQLite. Usa Python 3.9+ e curl já existentes. Os parciais e bancos antigos permanecem intocados, não são lidos pelo script. Nenhuma transferência estava ativa na conferência de processos desta rodada.
+
+```sh
+python3 pipeline/edicao_do_dia.py                 # hoje em America/Sao_Paulo
+python3 pipeline/edicao_do_dia.py --data 2026-12-02
+python3 -m unittest discover -s pipeline -v
+```
+
+Saídas: `edicoes/AAAA-MM-DD/edicao.json`, `index.html` (template com JSON embutido) e `execucao.json` (requisições/falhas). As capas são URLs retornadas pelo Cover Art Archive, não arquivos baixados. O processo não faz commit/push sozinho; a rodada Scheduled executa esses passos em seguida.
+
+## Seleção e limites honestos
+
+- Consulta os 60 anos, com paginação. Acima de 500 resultados de busca, divide por prefixos de MBID (campo reid), confere a união contra a contagem original e falha explicitamente se houver diferença; álbum de estúdio ou ao vivo (primary type Album e secondary types vazio/Live). Sem compilação, EP, single, demo, remix, DJ-mix ou outros tipos. Deduplica por release-group/data.
+- MusicBrainz busca datas como intervalos: uma data só de ano também corresponde à consulta de um dia. A consulta elimina registros que cobrem todos os dias do mês; depois exige a data completa exata no JSON. Esse filtro pode omitir uma edição extraordinária com eventos explícitos em todos os dias do mês. Não há promessa de exaustividade; essa limitação aparece em lacunas.
+- Resolve país pela área do artista (subáreas via relações part-of), ou country explícito na API; não usa idioma, nome ou selo para adivinhar. Artista sem país ou colaboração com países diferentes vai para pendências. A área atual do MusicBrainz não comprova a sede histórica na data do disco: limitação indicada em cada ficha e na abertura.
+- Percorre todas as edições oficiais do release-group e eventos do país. Exige que a menor data completa nacional seja o aniversário; datas nacionais ausentes/parciais potencialmente anteriores impedem inclusão. Não usa a primeira data mundial para substituir a nacional.
+- Empate entre edições no primeiro dia: MBID em ordem lexical para escolha determinística; lista todos os MBIDs empatados. Não prefere reedição posterior para preencher campos.
+- Soma exclusivamente as durações de todas as faixas de todos os discos da edição selecionada, incluindo pregap quando registrado. Tempo ausente ou lista incompleta deixa duração null; não toma duração de outra gravação/edição. Somam-se milissegundos antes de converter para segundos.
+- Falha no detalhamento de uma edição já elegível mantém o álbum, os dados básicos comprovados na API e campos de enriquecimento vazios, com erro registrado.
+- Busca a capa frontal aprovada pelo CAA para essa edição. Sem capa/HTTP 404 → null; falha → null com erro registrado. Não busca capa de outra edição para preencher a ausência.
+- Graus A/B não são atribuídos. Status sempre SIMPLIFICADA, motivo exato solicitado. Campos sem informação ficam null/listas vazias.
+- Uma requisição de cada vez, intervalo mínimo 1,1 s entre inícios (também retentativas), User-Agent `AniversariosDeAlbums/4.0 (https://github.com/Moralezao)`. Até três tentativas de falhas temporárias com espera progressiva. Cache apenas em memória; lock de processo impede duas rodadas simultâneas neste checkout.
+- Falha de consulta de um ano mantém candidatos null, registra ano/erro e devolve código 2 após salvar o resultado. Código 0 significa que a busca dos anos terminou, não que dados da API estão completos ou que houve verificação independente.
+
+## Publicação diária
+
+Rodada solicitada no Scheduled do app para 06h America/Sao_Paulo; a ativação será registrada no HANDOFF após confirmação da ferramenta. A execução deve usar o checkout local, atualizar main apenas por fast-forward quando limpo, gerar a data local, conferir JSON/HTML, incluir só arquivos dessa edição, fazer commit `[codex] Edição simplificada AAAA-MM-DD` e push sem force. Se houver conflito, autenticação ausente ou erro, preservar trabalho e relatar. Nunca retomar dumps ou instalar pacotes. A execução depende do Mac/app e da rede estarem disponíveis; criar agenda não garante que uma rodada futura já foi executada.
+
+Referência de campos e sintaxe de busca: https://musicbrainz.org/doc/MusicBrainz_API/Search. O limite de 500 foi observado como erro HTTP 400 no teste real, não presumido a partir da documentação.

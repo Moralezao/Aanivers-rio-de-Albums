@@ -1,5 +1,9 @@
 # Instruções para o Claude
 
+## Decisão vigente — modo SIMPLES (Gabriel, 01/12/2026)
+
+O fluxo ativo é `pipeline/edicao_do_dia.py`, via API MusicBrainz e Cover Art Archive, sem dumps, servidor ou banco grande. Edições SIMPLIFICADAS têm fonte única, campos ausentes vazios e nenhum grau A/B. Não iniciar nem retomar downloads/importações antigos; preservar os parciais. As fases de pesquisa abaixo ficam como referência histórica e não são pré-requisitos da edição diária. Ver `pipeline/MODO_SIMPLES.md` e a entrada mais recente do HANDOFF. `spec/` permanece inalterada.
+
 Você trabalha com o Codex neste repositório, num projeto de pesquisa discográfica coordenado pelo Gabriel. As regras completas estão em `spec/ESPECIFICACAO.md`. Este arquivo resume o que você precisa para as suas fases. Responda ao Gabriel sempre em português.
 
 ## Antes de cada sessão

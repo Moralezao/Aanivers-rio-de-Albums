@@ -1,5 +1,9 @@
 # Instruções para o Codex
 
+## Decisão vigente — modo SIMPLES (Gabriel, 01/12/2026)
+
+O fluxo ativo é `python3 pipeline/edicao_do_dia.py`, sem dumps, servidor ou banco grande. Não executar downloads/importadores antigos nem retomar os arquivos parciais; preservá-los. Usar API MusicBrainz a no máximo uma requisição por segundo, contato https://github.com/Moralezao, e Cover Art Archive. Edições têm status SIMPLIFICADA e motivo "fonte única: MusicBrainz, sem segunda verificação"; não atribuir graus A/B. Ver `pipeline/MODO_SIMPLES.md`. As instruções de Fase 0 com dumps abaixo são históricas e ficam suspensas por esta decisão.
+
 Você trabalha com o Claude neste repositório, num projeto de pesquisa discográfica coordenado pelo Gabriel. As regras completas estão em `spec/ESPECIFICACAO.md`. Este arquivo resume o que você precisa para as suas fases.
 
 ## Antes de cada sessão
