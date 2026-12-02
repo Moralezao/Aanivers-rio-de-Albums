@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-12-02T00:21:36.786203+00:00",
+  "active_transfers": false,
+  "musicbrainz_release_group": {
+    "status": "incompleto_nao_importado",
+    "bytes": 112508838,
+    "expected_bytes": 1287686340,
+    "failures": [
+      "timeout 120s",
+      "timeout 180s apos retomada"
+    ]
+  },
+  "discogs_masters": {
+    "status": "verificado_e_importado",
+    "bytes": 638692861,
+    "records": 2619228
+  },
+  "discogs_releases": {
+    "status": "incompleto_nao_importado",
+    "bytes": 8344267804,
+    "expected_bytes": 11416941228,
+    "failures": [
+      "timeout 300s",
+      "retomada recusada: HTTP server does not support byte ranges"
+    ],
+    "next_action": "reiniciar download integral com janela maior; não importar trecho parcial"
+  }
+}

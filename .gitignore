@@ -15,3 +15,13 @@ dados/*
 __pycache__/
 *.pyc
 .env
+
+# Proteção adicional para arquivos grandes e temporários
+*.sqlite3
+*.sqlite3-*
+*.sqlite-*
+*.tar.xz
+*.tar.gz
+*.tar
+*.dump
+*.part

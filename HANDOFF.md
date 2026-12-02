@@ -12,6 +12,28 @@ Entradas mais recentes no topo. Nunca apagar entradas antigas. Formato de cada e
 
 ---
 
+## 2026-12-01 21:32 — [codex]
+
+**Feito:**
+- V3 Codex preservada, sem mescla, em `spec/propostas/2026-12-01-v3-codex.md`; `spec/ESPECIFICACAO.md` inalterada.
+- Importação e testes anteriores incorporados em `pipeline/`, com README e limitações; 10 testes locais aprovados sem rede. Originais preservados.
+- Log e comparação das duas v3 em `auditoria/logs/2026-12-01-codex-fase0.md`; evidências e CSV pequenos em `auditoria/logs/fase0-evidencias/`.
+- Base anterior conferida em modo leitura: 2.619.228 masters Discogs, 1.196.294.144 bytes, zero candidatos confirmados, quick_check ok. Continua no diretório Codex, não em `dados/`; caminho completo no log. Dumps/bases não versionados.
+
+**Pendente (e por quê):**
+- 0001 NÃO concluída: não há réplica PostgreSQL MusicBrainz, releases Discogs completo, `dados/projeto.sqlite` oficial nem cruzamento/consulta de aceitação.
+- Transferências anteriores falharam por timeout; Discogs recusou retomada. Nenhum download de dados ou instalação nesta integração.
+- Clone remoto HTTPS/SSH falhou por autenticação. Checkout em `/Users/hangar18/Documents/Aniversarios-de-Albums` preparado da cópia local do Claude (`27c41b8`), com origin oficial configurado; main remoto ainda não conferido. Tentativa `git push origin main` falhou por autenticação HTTPS (código 128); commit apenas local, nada publicado.
+
+**Decisões para o Gabriel:**
+- OK antes de baixar/instalar e decisão de volume: ~189 GiB livres; reserva provisória conservadora 250–400 GiB, a dimensionar com manifestos reais e importação.
+- Autenticar Git para push. Avaliar divergências das v3 (auditoria 2%/3% × >3%, direitos privados/cache, precisão semanal e revisão humana de correções). Nenhuma mudança aplicada à regra oficial.
+
+**Próxima ação sugerida para o Claude:**
+- Ler o log e a proposta, apontar conflitos sem editar a spec nem validar candidatos fictícios. 0002/0003 continuam bloqueadas por 0001. Aguardar as decisões do Gabriel.
+
+---
+
 ## 2026-12-01 21:30 — [claude]
 
 **Feito:**

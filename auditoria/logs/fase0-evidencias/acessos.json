@@ -1,0 +1,110 @@
+[
+  {
+    "url": "https://data.metabrainz.org/pub/musicbrainz/data/json-dumps/",
+    "http_status": "200",
+    "exit_code": 0,
+    "error": "",
+    "duration_ms": 808,
+    "timestamp": "2026-12-02T00:16:02.744601+00:00",
+    "scope": "acesso HTTP apenas; não comprova leitura útil nem permissão de automação"
+  },
+  {
+    "url": "https://data.discogs.com/",
+    "http_status": "200",
+    "exit_code": 0,
+    "error": "",
+    "duration_ms": 458,
+    "timestamp": "2026-12-02T00:16:02.393748+00:00",
+    "scope": "acesso HTTP apenas; não comprova leitura útil nem permissão de automação"
+  },
+  {
+    "url": "https://musicbrainz.org/",
+    "http_status": "200",
+    "exit_code": 0,
+    "error": "",
+    "duration_ms": 1324,
+    "timestamp": "2026-12-02T00:16:03.263948+00:00",
+    "scope": "acesso HTTP apenas; não comprova leitura útil nem permissão de automação"
+  },
+  {
+    "url": "https://www.discogs.com/",
+    "http_status": "403",
+    "exit_code": 0,
+    "error": "",
+    "duration_ms": 206,
+    "timestamp": "2026-12-02T00:16:02.146450+00:00",
+    "scope": "acesso HTTP apenas; não comprova leitura útil nem permissão de automação"
+  },
+  {
+    "url": "https://rateyourmusic.com/",
+    "http_status": "403",
+    "exit_code": 0,
+    "error": "",
+    "duration_ms": 254,
+    "timestamp": "2026-12-02T00:16:02.400934+00:00",
+    "scope": "acesso HTTP apenas; não comprova leitura útil nem permissão de automação"
+  },
+  {
+    "url": "https://www.albumoftheyear.org/",
+    "http_status": "403",
+    "exit_code": 0,
+    "error": "",
+    "duration_ms": 139,
+    "timestamp": "2026-12-02T00:16:02.532956+00:00",
+    "scope": "acesso HTTP apenas; não comprova leitura útil nem permissão de automação"
+  },
+  {
+    "url": "https://www.cdjapan.co.jp/",
+    "http_status": "200",
+    "exit_code": 0,
+    "error": "",
+    "duration_ms": 2004,
+    "timestamp": "2026-12-02T00:16:04.404939+00:00",
+    "scope": "acesso HTTP apenas; não comprova leitura útil nem permissão de automação"
+  },
+  {
+    "url": "https://worldradiohistory.com/",
+    "http_status": "403",
+    "exit_code": 0,
+    "error": "",
+    "duration_ms": 788,
+    "timestamp": "2026-12-02T00:16:03.321490+00:00",
+    "scope": "acesso HTTP apenas; não comprova leitura útil nem permissão de automação"
+  },
+  {
+    "url": "https://bandcamp.com/",
+    "http_status": "200",
+    "exit_code": 0,
+    "error": "",
+    "duration_ms": 799,
+    "timestamp": "2026-12-02T00:16:03.543452+00:00",
+    "scope": "acesso HTTP apenas; não comprova leitura útil nem permissão de automação"
+  },
+  {
+    "url": "https://coverartarchive.org/",
+    "http_status": "200",
+    "exit_code": 0,
+    "error": "",
+    "duration_ms": 803,
+    "timestamp": "2026-12-02T00:16:04.067014+00:00",
+    "scope": "acesso HTTP apenas; não comprova leitura útil nem permissão de automação"
+  },
+  {
+    "url": "https://itunes.apple.com/search?term=music&entity=album&limit=1&country=BR",
+    "http_status": "200",
+    "exit_code": 0,
+    "error": "",
+    "duration_ms": 377,
+    "timestamp": "2026-12-02T00:16:03.698480+00:00",
+    "scope": "acesso HTTP apenas; não comprova leitura útil nem permissão de automação"
+  },
+  {
+    "url": "https://www.jazzdisco.org/",
+    "http_status": "200",
+    "exit_code": 0,
+    "error": "",
+    "duration_ms": 2952,
+    "timestamp": "2026-12-02T00:16:06.495760+00:00",
+    "scope": "acesso HTTP apenas; não comprova leitura útil nem permissão de automação"
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "implementation_version": "3.1.0",
+  "spec_version": "v3",
+  "spec_sha256": "6f5fb175464e3e2fdd896bb4b6f2382941e7ad193551a3d0db273e374c3d7635",
+  "phase_prompt_sha256": "a055dcfc1a5033767a58dcbd150e3aa74ff9ed74d1bc3b8a88329e1a11cb5622",
+  "agent": "Codex /root",
+  "independent_auditor": null
+}

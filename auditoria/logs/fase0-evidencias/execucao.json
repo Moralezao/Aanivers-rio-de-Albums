@@ -1,0 +1,14 @@
+{
+  "imports": [
+    {
+      "source": "discogs",
+      "status": "complete",
+      "seen": 2619228,
+      "retained": 2619228
+    }
+  ],
+  "confirmed": 0,
+  "teto_documental": null,
+  "national_dates_validated": false,
+  "status": "PARCIAL"
+}
