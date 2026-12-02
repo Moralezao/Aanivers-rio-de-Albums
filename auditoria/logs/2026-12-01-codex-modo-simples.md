@@ -67,4 +67,4 @@ A busca elimina intervalos que cobrem o mês inteiro para remover datas só de a
 
 Referência de campos e sintaxe: [MusicBrainz API Search](https://musicbrainz.org/doc/MusicBrainz_API/Search). O limite de 500 foi observado na resposta real do serviço. A rotina usa somente Python/curl existentes.
 
-Publicação Git e agendamento serão registrados no HANDOFF após confirmação das ferramentas. Nenhuma rodada futura é tratada como já executada.
+Publicação confirmada: commit `a9be1b7` enviado para `origin/main`, sem force. Scheduled criado e conferido como ACTIVE: `anivers-rios-de-lbuns-edi-o-di-ria-s-6h`, diariamente às 06h America/Sao_Paulo, ligado a esta conversa. A primeira chamada de criação falhou por ausência de destination/targetThreadId; a chamada corrigida com destination=thread criou a agenda, depois conferida pela ferramenta e pelo arquivo de configuração. Nenhuma rodada futura é tratada como já executada. Entrada no topo do HANDOFF registra a mudança de modo e esta entrega.

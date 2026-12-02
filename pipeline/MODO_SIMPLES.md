@@ -26,6 +26,6 @@ Saídas: `edicoes/AAAA-MM-DD/edicao.json`, `index.html` (template com JSON embut
 
 ## Publicação diária
 
-Rodada solicitada no Scheduled do app para 06h America/Sao_Paulo; a ativação será registrada no HANDOFF após confirmação da ferramenta. A execução deve usar o checkout local, atualizar main apenas por fast-forward quando limpo, gerar a data local, conferir JSON/HTML, incluir só arquivos dessa edição, fazer commit `[codex] Edição simplificada AAAA-MM-DD` e push sem force. Se houver conflito, autenticação ausente ou erro, preservar trabalho e relatar. Nunca retomar dumps ou instalar pacotes. A execução depende do Mac/app e da rede estarem disponíveis; criar agenda não garante que uma rodada futura já foi executada.
+Rodada criada e conferida como ACTIVE no Scheduled do app em 01/12/2026, diariamente às 06h America/Sao_Paulo; identificador `anivers-rios-de-lbuns-edi-o-di-ria-s-6h`. A execução deve usar o checkout local, atualizar main apenas por fast-forward quando limpo, gerar a data local, conferir JSON/HTML, incluir só arquivos dessa edição, fazer commit `[codex] Edição simplificada AAAA-MM-DD` e push sem force. Se houver conflito, autenticação ausente ou erro, preservar trabalho e relatar. Nunca retomar dumps ou instalar pacotes. A execução depende do Mac/app e da rede estarem disponíveis; criar agenda não garante que uma rodada futura já foi executada.
 
 Referência de campos e sintaxe de busca: https://musicbrainz.org/doc/MusicBrainz_API/Search. O limite de 500 foi observado como erro HTTP 400 no teste real, não presumido a partir da documentação.

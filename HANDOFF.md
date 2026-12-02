@@ -12,6 +12,29 @@ Entradas mais recentes no topo. Nunca apagar entradas antigas. Formato de cada e
 
 ---
 
+## 2026-12-01 23:34 — [codex]
+
+**Feito:**
+- Projeto passou para o **modo SIMPLES**, por decisão do Gabriel: APIs públicas, sem dumps, servidor ou banco grande. Plano anterior de downloads cancelado; não havia transferência ativa na inspeção. Parciais e banco antigo preservados, sem uso. Nada instalado; `spec/` inalterada.
+- Criado `pipeline/edicao_do_dia.py`: padrão hoje em America/Sao_Paulo, 1960–2019, álbuns de estúdio/ao vivo e primeira data nacional documentada. Rate limit mínimo 1,1 s, User-Agent com contato autorizado; duração das faixas e capa da edição selecionada, ausências vazias.
+- Teste real de 02/12/2026: **569 incluídos**, 1.860 candidatos e 1.291 pendências/exclusões. Décadas 1960/70/80/90/2000/2010: **3 / 2 / 6 / 53 / 181 / 324**. Buscas dos 60 anos concluídas após recuperar 2016 com partições abaixo do limite de 500 resultados; falhas anteriores preservadas no log.
+- JSON, HTML e log estruturado em `edicoes/2026-12-02/`; status SIMPLIFICADA, motivo "fonte única: MusicBrainz, sem segunda verificação". Zero confirmações A/B. Duração disponível em 483 fichas e capa em 361; país conforme MusicBrainz, sem verificação histórica independente.
+- 25 testes unitários aprovados; conferência dos dados reais e renderização em DOM simulado aprovadas, sem revisão visual em navegador. Evidências em `auditoria/logs/2026-12-01-codex-modo-simples.md` e arquivo de verificação adjacente.
+- Commit `a9be1b7` enviado com sucesso para `origin/main` por HTTPS, sem force. A falha de autenticação descrita na entrada antiga está superada.
+- Scheduled criado e conferido como **ACTIVE**, diariamente às **06h America/Sao_Paulo**, nesta conversa: `anivers-rios-de-lbuns-edi-o-di-ria-s-6h`. Gera a data local, confere arquivos, faz commit `[codex]` e push sem force. A criação da agenda está confirmada; nenhuma rodada futura foi declarada executada.
+
+**Pendente (e por quê):**
+- Primeira execução futura da agenda; requer disponibilidade do Mac/app e rede. Lacunas de país, datas e duração continuam explícitas; não há promessa de exaustividade ou auditoria independente.
+- 0001 ficou **suspensa por mudança de escopo**, não concluída. Os passos antigos de importação não devem ser retomados; não há aprovação de downloads sendo aguardada para este modo.
+
+**Decisões para o Gabriel:**
+- Nenhuma necessária para a rotina simples já autorizada e ativada.
+
+**Próxima ação sugerida para o Claude:**
+- Conferir apresentação e lacunas da edição real, preservando o rótulo SIMPLIFICADA, campos vazios e fonte única. Não retomar dumps nem alterar `spec/`.
+
+---
+
 ## 2026-12-01 21:32 — [codex]
 
 **Feito:**
