@@ -51,9 +51,11 @@ class DataTests(unittest.TestCase):
         orig, marcas, motivo, _ = classificar_data([rel('a', self.T, 'GB'), rel('b', '1965-12', 'GB')], 'GB', self.T)
         self.assertTrue(orig); self.assertEqual(marcas, ['DATA INCERTA'])
 
-    def test_data_nacional_posterior_vai_para_historicos(self):
-        orig, _, motivo, hist = classificar_data([rel('uk', self.T, 'GB'), rel('us', '1966-01-10', 'US')], 'US', self.T)
-        self.assertFalse(orig); self.assertTrue(hist); self.assertIn('1966-01-10', motivo)
+    def test_primeiro_lancamento_mundial_entra_com_etiqueta(self):
+        # Caso December's Children: banda britânica, disco lançado só nos EUA; edição britânica décadas depois.
+        orig, marcas, motivo, hist = classificar_data([rel('us', self.T, 'US'), rel('uk', '2002-08-27', 'GB')], 'GB', self.T)
+        self.assertEqual([r['id'] for r in orig], ['us']); self.assertEqual(marcas, ['DATA MUNDIAL'])
+        self.assertIn('2002-08-27', motivo); self.assertFalse(hist)
 
     def test_reedicao_nao_entra(self):
         orig, _, motivo, hist = classificar_data([rel('o', '1964-05-01', 'GB'), rel('r', self.T, 'GB')], 'GB', self.T)
@@ -142,8 +144,6 @@ class GenerateTests(unittest.TestCase):
         self.assertEqual(E['meta']['anos_com_falha'], [2016])
 
 
-if __name__ == '__main__':
-    unittest.main()
 
 
 class SinaisExtrasTests(unittest.TestCase):
@@ -196,3 +196,71 @@ class EstatisticaTipoTests(unittest.TestCase):
         discs = [dict(base, marcacoes=['DATA MUNDIAL']), dict(base, marcacoes=['AO VIVO']), dict(base, marcacoes=[])]
         est = statistics({'discos': discs, 'cobertura': []})
         self.assertEqual(est['por_tipo'], {'estudio': 2, 'ao_vivo': 1})
+
+
+class WikidataClient(FakeClient):
+    """MusicBrainz sem data completa para 'yard' (só o ano); o Wikidata data o disco no dia."""
+    def __init__(self, wd_erro=False):
+        super().__init__(); self.wd_erro = wd_erro; self.urls = []
+
+    def get(self, url, missing_ok=False):
+        self.urls.append(url)
+        if url.startswith('https://query.wikidata.org/'):
+            if self.wd_erro:
+                raise APIError('HTTP 503')
+            return {'results': {'bindings': [
+                {'item': {'value': 'http://www.wikidata.org/entity/Q2470820'}, 'date': {'value': '1984-12-03T00:00:00Z'}, 'rg': {'value': 'yard'}},
+                {'item': {'value': 'http://www.wikidata.org/entity/Q9'}, 'date': {'value': '1984-12-03T00:00:00Z'}, 'rg': {'value': 'metal'}},
+                {'item': {'value': 'http://www.wikidata.org/entity/Q8'}, 'date': {'value': '1984-12-03T00:00:00Z'}, 'rg': {'value': 'coletanea'}},
+            ]}}
+        return {}
+
+    def pages(self, path, key, count_key, **kw):
+        if path == 'release' and kw.get('release-group') == 'yard':
+            return [{'id': 'yard-1964', 'status': 'Official', 'release-events': [{'date': '1984', 'area': {'iso-3166-1-codes': ['GB']}}]}]
+        return super().pages(path, key, count_key, **kw)
+
+    def mb(self, path, **kw):
+        if path == 'release-group/yard' and kw.get('inc') == 'artist-credits':
+            return {'id': 'yard', 'title': 'Five Live Yardbirds', 'primary-type': 'Album', 'secondary-types': ['Live'],
+                    'artist-credit': [{'name': 'The Yardbirds', 'artist': {'id': 'a-yard', 'name': 'The Yardbirds'}}]}
+        if path == 'release-group/coletanea' and kw.get('inc') == 'artist-credits':
+            return {'id': 'coletanea', 'title': 'Hits', 'primary-type': 'Album', 'secondary-types': ['Compilation']}
+        if path == 'release-group/yard':
+            return {'genres': [{'name': 'blues rock'}]}
+        return super().mb(path, **kw)
+
+
+class WikidataTests(unittest.TestCase):
+    def gerar(self, client):
+        with contextlib.redirect_stdout(io.StringIO()):
+            return generate(client, dt.date(2026, 12, 3), years=[1984])
+
+    def test_disco_sem_dia_no_musicbrainz_entra_pelo_wikidata(self):
+        E = self.gerar(WikidataClient())
+        fichas = {d['id_projeto']: d for d in E['discos']}
+        self.assertIn('mbrg-yard', fichas)
+        y = fichas['mbrg-yard']
+        self.assertIn('DATA WIKIDATA', y['marcacoes']); self.assertIn('AO VIVO', y['marcacoes'])
+        self.assertEqual(y['data'], '1984-12-03'); self.assertTrue(y['relevancia_historica'])
+        self.assertIn('Q2470820', y['conflitos'])
+        # Já encontrado pelo MusicBrainz: não duplica. Coletânea: não é candidato.
+        self.assertEqual(sum(d['id_projeto'] == 'mbrg-metal' for d in E['discos']), 1)
+        self.assertNotIn('mbrg-coletanea', fichas)
+        self.assertTrue(E['meta']['conferencia']['ok'])
+        self.assertEqual(E['cobertura'][0]['candidatos'], E['meta']['conferencia']['candidatos'])
+
+    def test_wikidata_fora_do_ar_nao_derruba_a_edicao(self):
+        E = self.gerar(WikidataClient(wd_erro=True))
+        self.assertIn('mbrg-metal', {d['id_projeto'] for d in E['discos']})
+        self.assertTrue(E['meta']['conferencia']['ok'])
+
+    def test_consulta_exige_precisao_de_dia(self):
+        from edicao_do_dia import consulta_wikidata
+        q = consulta_wikidata(dt.date(2026, 12, 4), [1964, 2019])
+        self.assertIn('wikibase:timePrecision 11 .', q)
+        self.assertIn('"1964-12-04T00:00:00Z"^^xsd:dateTime', q)
+
+
+if __name__ == '__main__':
+    unittest.main()

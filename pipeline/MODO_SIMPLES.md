@@ -47,3 +47,8 @@ Referência de campos e sintaxe de busca: https://musicbrainz.org/doc/MusicBrain
 - **Lançamentos da semana:** `pipeline/lancamentos_da_semana.py` + `.github/workflows/lancamentos.yml`, toda sexta às 6h10 (São Paulo), sábado a sexta, só álbuns novos (estúdio e ao vivo; sem reedições, EPs, singles ou coletâneas). Resultado em `lancamentos/AAAA-MM-DD/`. Mesma base de gêneros; sem relevância histórica, vale "artista com página na Wikipedia/Wikidata" (ARTISTA RELEVANTE).
 - **Simplicidade (pedido do Gabriel):** no modo simples, seções vazias não aparecem.
 - **Anime, idol e K-pop (decisão do Gabriel, 03/12/2026, 22h45):** saem da lista principal e vão para "Outros", com o motivo. Ficam na principal se também forem de rock, metal, jazz, noise ou cena underground (ex.: idol + heavy metal). J-pop sem essas etiquetas continua. VTubers (hololive, Nijisanji) entram na mesma regra das idols (04/12, 00h).
+
+## Acréscimos de 04/12/2026 (auditoria da edição de 4/12)
+
+- **Wikidata como complemento de datas.** A auditoria mostrou clássicos que o MusicBrainz só data pelo ano (ex.: *Five Live Yardbirds*, 1964). O gerador agora consulta o Wikidata (álbuns com data de publicação de precisão de dia neste dia, com ID do MusicBrainz). Os que o MusicBrainz não trouxe entram como candidatos, com a etiqueta **DATA WIKIDATA** e a data do MusicBrainz anotada em "conflitos". Coletâneas e trilhas continuam fora (mesmo filtro de tipo). Se o Wikidata estiver fora do ar, a edição sai só com o MusicBrainz e a falha fica registrada.
+- **Primeiro lançamento mundial entra na lista.** Quando o disco saiu primeiro em outro país e só depois no país do artista (ex.: *December's Children*, lançado só nos EUA em 1965), ele entra com **DATA MUNDIAL** em vez de ir para "Discos históricos".

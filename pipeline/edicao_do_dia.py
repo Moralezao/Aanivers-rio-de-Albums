@@ -211,9 +211,12 @@ def classificar_data(releases,country,target):
   primeira_nac=min(d for d,r in exatas_nac)
   if primeira_nac==target:
    return edicoes(exatas_nac,target),(['DATA INCERTA'] if incertas_nac else []),None,False
-  # Data nacional é outra; se hoje for o primeiro lançamento mundial, vai para "Discos históricos".
-  historico=primeira_mundo==target and primeira_nac>target
-  return [],[],'primeiro lançamento nacional conhecido em '+primeira_nac,historico
+  # Data nacional é outra. Se hoje for o primeiro lançamento mundial, o disco entra com DATA MUNDIAL
+  # (ex.: December's Children, lançado só nos EUA em 1965); o motivo vira nota de conflito.
+  if primeira_mundo==target and primeira_nac>target:
+   marcas=['DATA MUNDIAL']+(['DATA INCERTA'] if incertas_mundo else [])
+   return edicoes(exatas_mundo,target),marcas,'lançamento no país do artista só em '+primeira_nac,False
+  return [],[],'primeiro lançamento nacional conhecido em '+primeira_nac,False
  # Sem data nacional completa (ou país desconhecido): usa o primeiro lançamento mundial.
  if primeira_mundo==target:
   marcas=['PAÍS INCERTO' if country is None else 'DATA MUNDIAL']
@@ -221,6 +224,37 @@ def classificar_data(releases,country,target):
   return edicoes(exatas_mundo,target),marcas,None,False
  if primeira_mundo:return [],[],'primeiro lançamento conhecido em '+primeira_mundo,False
  return [],[],'sem lançamento oficial com data completa',False
+
+WD='https://query.wikidata.org/sparql'
+TIPOS_WD='wd:Q482994 wd:Q208569 wd:Q209939 wd:Q222910'
+
+def consulta_wikidata(date,years):
+ """SPARQL: álbuns com data de publicação exata (precisão de dia) neste dia, nos anos pedidos, com ID do MusicBrainz."""
+ datas=[]
+ for y in years:
+  try:datas.append('"'+dt.date(y,date.month,date.day).isoformat()+'T00:00:00Z"^^xsd:dateTime')
+  except ValueError:pass
+ return ('SELECT DISTINCT ?item ?date ?rg WHERE { VALUES ?date { '+' '.join(datas)+' } '
+  '?item p:P577 ?st . ?st psv:P577 ?tv . ?tv wikibase:timeValue ?date ; wikibase:timePrecision 11 . '
+  '?item wdt:P31 ?tipo ; wdt:P436 ?rg . VALUES ?tipo { '+TIPOS_WD+' } }')
+
+def buscar_wikidata(client,date,years):
+ """Devolve {(release_group, data): QID} dos álbuns que o Wikidata data neste dia."""
+ if not years or not hasattr(client,'get'):return {}
+ obj=client.get(WD+'?'+urlencode({'format':'json','query':consulta_wikidata(date,years)}))
+ achados={}
+ for b in ((obj or {}).get('results') or {}).get('bindings') or []:
+  rg=(b.get('rg') or {}).get('value');d=((b.get('date') or {}).get('value') or '')[:10];q=((b.get('item') or {}).get('value') or '').rsplit('/',1)[-1]
+  if rg and valid_date(d) and int(d[:4]) in years:achados.setdefault((rg,d),q)
+ return achados
+
+def edicao_mais_antiga(releases):
+ """Edição oficial mais antiga (por data, mesmo incompleta); serve de base para a ficha quando a data vem do Wikidata."""
+ oficiais=[r for r in releases if r.get('status')=='Official'] or list(releases)
+ def chave(r):
+  ds=[e.get('date') for e in (r.get('release-events') or [{'date':r.get('date')}]) if e.get('date')]
+  return (min(ds) if ds else '9999',r['id'])
+ return min(oficiais,key=chave) if oficiais else None
 
 def detalhes_grupo(client,gid,artist_cache_tags):
  """Gêneros (grupo > artista), relevância histórica (Wikipedia/Wikidata) e nota no MusicBrainz."""
@@ -314,7 +348,7 @@ def buscar_ano(client,year,date,groups,scanned):
 
 def generate(client,date,years=range(1960,2020),retry_waits=(),base=None):
  years=tuple(years);base=base if base is not None else carregar_base()
- edition={'meta':{'data':date.isoformat(),'data_extenso':None,'status':'SIMPLIFICADA','motivo_parcial':REASON,'versao_spec':'modo simples v2 — gêneros da lista do Gabriel + relevância histórica + incertos recuperados (Gabriel 2026-12-03)','gerada_em':dt.datetime.now(ZoneInfo('America/Sao_Paulo')).isoformat(),'exemplo':False},'abertura':'Álbuns dos gêneros da lista do Gabriel e seus subgêneros, mais discos de relevância histórica (página na Wikipedia/Wikidata), segundo o MusicBrainz, sem segunda verificação. Discos com data ou país incertos aparecem com etiqueta. Os demais lançamentos do dia estão em "Outros lançamentos".','cobertura':[],'discos':[],'outros':[],'historicos':[],'semanais':[],'nascidos_29_fev':[],'rankings':{},'destaques':[],'pendencias':[],'lacunas':[],'correcoes':[],'fontes_consultadas':['MusicBrainz API'],'fontes_inacessiveis':[]}
+ edition={'meta':{'data':date.isoformat(),'data_extenso':None,'status':'SIMPLIFICADA','motivo_parcial':REASON,'versao_spec':'modo simples v2 — gêneros da lista do Gabriel + relevância histórica + incertos recuperados (Gabriel 2026-12-03)','gerada_em':dt.datetime.now(ZoneInfo('America/Sao_Paulo')).isoformat(),'exemplo':False},'abertura':'Álbuns dos gêneros da lista do Gabriel e seus subgêneros, mais discos de relevância histórica (página na Wikipedia/Wikidata), segundo o MusicBrainz, com o Wikidata cobrindo discos que o MusicBrainz não data no dia (etiqueta DATA WIKIDATA), sem segunda verificação. Discos com data ou país incertos aparecem com etiqueta. Os demais lançamentos do dia estão em "Outros lançamentos".','cobertura':[],'discos':[],'outros':[],'historicos':[],'semanais':[],'nascidos_29_fev':[],'rankings':{},'destaques':[],'pendencias':[],'lacunas':[],'correcoes':[],'fontes_consultadas':['MusicBrainz API','Wikidata (datas de publicação)'],'fontes_inacessiveis':[]}
  groups={};scanned={};falhas={}
  for year in years:
   try:dt.date(year,date.month,date.day)
@@ -331,6 +365,22 @@ def generate(client,date,years=range(1960,2020),retry_waits=(),base=None):
    except APIError as e:falhas[year]=str(e)
    print(json.dumps({'fase':'nova_tentativa','ano':year,'ok':year not in falhas}),flush=True)
  failures=[{'fonte':'MusicBrainz '+str(y),'erro':e} for y,e in sorted(falhas.items())]
+ # Wikidata: álbuns com data exata neste dia que o MusicBrainz não tem com data completa (ex.: Five Live Yardbirds).
+ so_wd={};erro_wd={}
+ try:wd=buscar_wikidata(client,date,years)
+ except APIError as e:wd={};failures.append({'fonte':'Wikidata','erro':str(e)})
+ ja={gid for gid,_ in groups}
+ for (gid,target),qid in sorted(wd.items()):
+  if gid in ja:continue
+  ja.add(gid)
+  try:rg_wd=client.mb('release-group/'+gid,inc='artist-credits')
+  except APIError as e:rg_wd={'id':gid,'title':None,'primary-type':'Album'};erro_wd[gid]='Wikidata '+qid+': '+str(e)
+  if not rg_wd.get('id'):rg_wd=dict(rg_wd,id=gid)
+  if not eligible(rg_wd):continue
+  groups[(gid,target)]={'release-group':rg_wd,'artist-credit':rg_wd.get('artist-credit',[])};so_wd[gid]=qid
+  ano=int(target[:4])
+  if scanned.get(ano) is not None:scanned[ano]=sorted(set(scanned[ano])|{gid})
+ print(json.dumps({'fase':'wikidata','datas_no_wikidata':len(wd),'novos_candidatos':len(so_wd)}),flush=True)
  artist_ids=sorted({a['artist']['id'] for r in groups.values() for a in r.get('artist-credit',[]) if isinstance(a,dict) and a.get('artist',{}).get('id')})
  tags_artista={}
  for start in range(0,len(artist_ids),50):
@@ -348,14 +398,20 @@ def generate(client,date,years=range(1960,2020),retry_waits=(),base=None):
   try:
    try:country=artist_country(client,seed.get('artist-credit',[]))
    except APIError:country=None
+   if gid in erro_wd:raise APIError(erro_wd[gid])
    releases=client.pages('release','releases','release-count',**{'release-group':gid,'inc':'release-groups','status':'official'})
    originals,marcas,reason,historico=classificar_data(releases,country,target)
+   if not originals and gid in so_wd:
+    base_rel=edicao_mais_antiga(releases)
+    if base_rel is None:raise APIError('Wikidata '+so_wd[gid]+' data o disco neste dia, mas o MusicBrainz não tem edições')
+    originals=[base_rel];marcas=['DATA WIKIDATA']
+    reason='data do Wikidata ('+so_wd[gid]+'); MusicBrainz: '+(reason or 'sem data completa')
    if not originals:
-    if historico:edition['historicos'].append({'artista':artist or None,'titulo':rg.get('title'),'data':target,'ano':int(target[:4]),'pais_lancamento':None,'nota':reason+'; nesta data saiu o primeiro lançamento mundial','mbid_release_group':gid})
     raise APIError(reason)
    ids_artista=[a['artist']['id'] for a in seed.get('artist-credit',[]) if isinstance(a,dict) and a.get('artist',{}).get('id')]
    tags=[t for i in ids_artista for t in tags_artista.get(i,[])]
    generos,fonte_gen,importante,url_hist,nota=detalhes_grupo(client,gid,tags)
+   if gid in so_wd:importante=True;url_hist=url_hist or 'https://www.wikidata.org/wiki/'+so_wd[gid]
    na_base=generos_na_base(generos,base)
    metallum=None
    if not na_base:
@@ -382,7 +438,10 @@ def generate(client,date,years=range(1960,2020),retry_waits=(),base=None):
    card['num_edicoes']=len([r for r in releases if r.get('status')=='Official'])
    card['nota_mb']=nota
    if nota:card['notas']=[{'plataforma':'MusicBrainz','tipo':'publico','valor':nota['valor'],'escala':'5','num':nota['votos'],'data':date.isoformat()}]
-   if marcas:card['conflitos']='; '.join({'DATA INCERTA':'há edição com data incompleta que pode ser anterior','DATA MUNDIAL':'sem data nacional completa: usada a data do primeiro lançamento mundial','PAÍS INCERTO':'país do artista ausente ou artistas de países diferentes'}[m] for m in marcas)
+   if marcas:card['conflitos']='; '.join({'DATA INCERTA':'há edição com data incompleta que pode ser anterior','DATA MUNDIAL':'usada a data do primeiro lançamento mundial','PAÍS INCERTO':'país do artista ausente ou artistas de países diferentes','DATA WIKIDATA':'o dia vem do Wikidata; o MusicBrainz não tem essa data completa'}[m] for m in marcas)
+   if reason:card['conflitos']=((card.get('conflitos') or '')+'; '+reason).lstrip('; ')
+   if gid in so_wd:
+    card['data']=target;card['fontes_data']=card['fontes_data']+[{'nome':'Wikidata — data de publicação','classe':'T','url':'https://www.wikidata.org/wiki/'+so_wd[gid]}]
    card['idade']=date.year-int(target[:4]);card['redondo']=card['idade'] in (10,20,25,30,40,50,60)
    edition['discos'].append(card)
   except APIError as e:edition['pendencias'].append({'artista':artist or None,'titulo':rg.get('title'),'ano':int(target[:4]),'motivo':str(e),'proxima_fonte':None,'mbid_release_group':gid})
