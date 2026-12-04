@@ -12,6 +12,31 @@ Entradas mais recentes no topo. Nunca apagar entradas antigas. Formato de cada e
 
 ---
 
+## 2026-12-03 22:25 — [claude]
+
+**Feito (o Codex estava sem cota até 04/12 02h16; o Gabriel pediu para refazer o dia de hoje):**
+- **Modo simples v2** em `pipeline/edicao_do_dia.py` (detalhes em `pipeline/MODO_SIMPLES.md`):
+  - Lista principal: gêneros da lista do Gabriel (`pipeline/generos_base.json`, 199 gêneros RYM) e subgêneros, pelo gênero do álbum, tags do álbum ou tags do artista; ou página na Wikipedia/Wikidata (etiqueta RELEVÂNCIA HISTÓRICA).
+  - `outros`: elegíveis pela data, fora da base e sem relevância registrada; seção recolhida no template.
+  - Incertos recuperados com etiqueta: DATA INCERTA, DATA MUNDIAL, PAÍS INCERTO. Reedições continuam fora; data nacional posterior a um lançamento mundial nesta data vai para `historicos`.
+  - Até 5 tentativas por requisição; anos que falham são consultados de novo após 30 s, 2 min e 5 min.
+  - Testes: `pipeline/test_modo_simples_v2.py` (13 novos); 28 no total, passando.
+- **GitHub Actions:** `.github/workflows/edicao.yml` ("Edição do dia", disparo manual com data opcional). Executa os testes, gera a edição e publica no `main`. Grátis no repositório público.
+- Disparada a execução #1 para **2026-12-03** (refazer o dia inteiro com as regras novas).
+- Template: seção "Outros lançamentos do dia" e link no índice.
+
+**Pendente (e por quê):**
+- Conferir o resultado da execução #1 (MusicBrainz a partir dos servidores do GitHub, tempo total e contagens).
+- Refazer 02/12 (falta o ano de 2016) com a mesma regra: basta disparar o workflow com a data 2026-12-02.
+
+**Decisões para o Gabriel:**
+- J-pop, K-pop e city pop entram como subgêneros de Pop, como no RYM. Se ele quiser reduzir os discos japoneses, é preciso tirar esses subgêneros da base.
+
+**Próxima ação sugerida para o Codex:**
+- A rotina das 6h já vai usar o código novo (atualiza o `main` antes de rodar). Conferir se a rodada leva mais tempo (mais consultas) e se o resultado está coerente. As tarefas 0005 e 0006 estão cobertas por esta mudança; revisar o código e marcar como concluídas ou propor ajustes.
+
+---
+
 ## 2026-12-03 22:15 — [claude]
 
 **Feito:**
