@@ -35,11 +35,11 @@ jobs:
           set +e
           if [ -n "$DATA" ]; then
             if ! [[ "$DATA" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then echo "Data inválida: $DATA"; exit 1; fi
-            python3 pipeline/edicao_do_dia.py --data "$DATA" | tail -n 5
+            python3 pipeline/edicao_do_dia.py --data "$DATA"
           else
-            python3 pipeline/edicao_do_dia.py | tail -n 5
+            python3 pipeline/edicao_do_dia.py
           fi
-          codigo=${PIPESTATUS[0]}
+          codigo=$?
           echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
           # 0 = todos os anos consultados; 2 = algum ano falhou mesmo após novas tentativas (fica visível na página).
           if [ "$codigo" != "0" ] && [ "$codigo" != "2" ]; then exit "$codigo"; fi

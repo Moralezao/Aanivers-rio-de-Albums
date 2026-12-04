@@ -38,3 +38,11 @@ Referência de campos e sintaxe de busca: https://musicbrainz.org/doc/MusicBrain
 - **Sem cortes por limite:** até 5 tentativas por requisição e novas rodadas dos anos que falharem (após 30 s, 2 min e 5 min) antes de publicar. Se ainda falhar, o ano aparece listrado como "consulta falhou".
 - **Na nuvem:** `.github/workflows/edicao.yml` gera qualquer data pelo GitHub Actions (Actions → "Edição do dia" → Run workflow).
 - Subgêneros: igualdade, sufixo mais específico (ex.: "symphonic black metal" → Black Metal) ou raiz no fim da palavra (ex.: krautrock → Rock, deathcore → Hardcore). J-pop, K-pop e city pop contam como subgêneros de Pop, como no RYM.
+
+## Acréscimos de 03/12/2026 (noite)
+
+- **Disco do dia:** maior pontuação objetiva = 3×log2(1+edições oficiais) + 4 se tiver página na Wikipedia/Wikidata + (nota−3)×votos/10 no MusicBrainz (até 50 votos) + 2 se aniversário redondo − 1 se data incerta. A página mostra os motivos.
+- **Cena underground:** antes de mandar um disco para "Outros", o gerador consulta os gêneros cadastrados no artista e o link no Encyclopaedia Metallum (que vale como Metal).
+- **Filtro por gênero:** etiquetas clicáveis com os gêneros da lista presentes no dia. A busca também procura em "Outros lançamentos".
+- **Lançamentos da semana:** `pipeline/lancamentos_da_semana.py` + `.github/workflows/lancamentos.yml`, toda sexta às 6h10 (São Paulo), sábado a sexta, só álbuns novos (estúdio e ao vivo; sem reedições, EPs, singles ou coletâneas). Resultado em `lancamentos/AAAA-MM-DD/`. Mesma base de gêneros; sem relevância histórica, vale "artista com página na Wikipedia/Wikidata" (ARTISTA RELEVANTE).
+- **Simplicidade (pedido do Gabriel):** no modo simples, seções vazias não aparecem.

@@ -37,8 +37,11 @@ footer{margin-top:48px;font-size:13px;color:var(--tinta-3)}
   <h1>Aniversários de álbuns</h1>
   <p class="intro">Os álbuns que fazem aniversário em cada dia do ano, de 1960 a 2019. Gerado toda manhã a partir do MusicBrainz, com capas do Cover Art Archive. Fonte única, sem segunda verificação.</p>
   <div id="hoje"><p class="aviso">Procurando edições…</p></div>
-  <h2>Todas as edições</h2>
+  <div id="semana"></div>
+  <h2>Aniversários: todas as edições</h2>
   <ol id="lista"></ol>
+  <h2 style="margin-top:40px">Lançamentos da semana</h2>
+  <ol id="lista-lanc"></ol>
   <footer>Projeto de pesquisa de Gabriel, feito com Claude e Codex. Sem recomendações: todos os discos encontrados para o dia.</footer>
 </main>
 <script>
@@ -62,6 +65,20 @@ footer{margin-top:48px;font-size:13px;color:var(--tinta-3)}
     const ultima = achadas[0];
     hoje.innerHTML = `<a class="hoje" href="edicoes/${ultima}/index.html"><small>${ultima === hojeIso ? "Edição de hoje" : "Edição mais recente"}</small><b>${esc(extenso(ultima))}</b><span>Abrir edição →</span></a>`;
     lista.innerHTML = achadas.map(d => `<li><a href="edicoes/${d}/index.html"><span>${esc(extenso(d))}</span><span class="mono">${d}</span></a></li>`).join("");
+  })();
+  // Lançamentos: uma edição por sexta-feira, em lancamentos/AAAA-MM-DD/
+  (async () => {
+    const sextas = [];
+    const d0 = new Date(); d0.setDate(d0.getDate() - ((d0.getDay() - 5 + 7) % 7));
+    for (let i = 0; i < 60; i++) { const d = new Date(d0); d.setDate(d0.getDate() - 7 * i); sextas.push(iso(d)); }
+    const ok = await Promise.all(sextas.map(d => fetch(`lancamentos/${d}/index.html`, {method:"HEAD", cache:"no-store"}).then(r => r.ok).catch(() => false)));
+    const achadas = sextas.filter((d, i) => ok[i]);
+    const ini = d => { const [a,m,dd] = d.split("-").map(Number); const x = new Date(a, m-1, dd); x.setDate(x.getDate() - 6); return x.toLocaleDateString("pt-BR", {day:"numeric", month:"long"}); };
+    const fim = d => { const [a,m,dd] = d.split("-").map(Number); return new Date(a, m-1, dd).toLocaleDateString("pt-BR", {day:"numeric", month:"long", year:"numeric"}); };
+    document.getElementById("lista-lanc").innerHTML = achadas.length
+      ? achadas.map(d => `<li><a href="lancamentos/${d}/index.html"><span>${esc(ini(d))} a ${esc(fim(d))}</span><span class="mono">${d}</span></a></li>`).join("")
+      : `<li class="aviso" style="padding:11px 0">A primeira edição sai na sexta, às 6h.</li>`;
+    if (achadas.length) document.getElementById("semana").innerHTML = `<a class="hoje" href="lancamentos/${achadas[0]}/index.html"><small>Lançamentos da semana</small><b>${esc(ini(achadas[0]))} a ${esc(fim(achadas[0]))}</b><span>Abrir lançamentos →</span></a>`;
   })();
 }
 </script>

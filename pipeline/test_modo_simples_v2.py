@@ -144,3 +144,24 @@ class GenerateTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class SinaisExtrasTests(unittest.TestCase):
+    def test_metallum_e_generos_do_artista(self):
+        from edicao_do_dia import sinais_do_artista
+
+        class C:
+            def mb(self, path, **kw):
+                return {'art-m': {'genres': [], 'relations': [{'url': {'resource': 'https://www.metal-archives.com/bands/x/1'}}]},
+                        'art-g': {'genres': [{'name': 'shoegaze'}], 'relations': []}}[path.split('/')[1]]
+        self.assertEqual(sinais_do_artista(C(), ['art-m'], BASE)[0], ['Metal'])
+        self.assertEqual(sinais_do_artista(C(), ['art-g'], BASE)[0], ['Shoegaze'])
+
+    def test_disco_do_dia_objetivo(self):
+        from edicao_do_dia import escolher_disco_do_dia
+        a = {'id_projeto': 'a', 'num_edicoes': 2, 'marcacoes': [], 'ano': 1990}
+        b = {'id_projeto': 'b', 'num_edicoes': 60, 'relevancia_historica': True, 'redondo': True, 'idade': 60,
+             'nota_mb': {'valor': 4.6, 'votos': 40}, 'marcacoes': [], 'ano': 1966}
+        dd = escolher_disco_do_dia([a, b])
+        self.assertEqual(dd['id_projeto'], 'b')
+        self.assertTrue(any('60 edições' in m for m in dd['motivos']))

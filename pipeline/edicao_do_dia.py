@@ -212,9 +212,9 @@ def classificar_data(releases,country,target):
  return [],[],'sem lançamento oficial com data completa',False
 
 def detalhes_grupo(client,gid,artist_cache_tags):
- """Gêneros (grupo > artista) e relevância histórica (Wikipedia/Wikidata)."""
- try:rg=client.mb('release-group/'+gid,inc='genres+tags+url-rels')
- except APIError as e:return [],'erro: '+str(e)[:80],False,None
+ """Gêneros (grupo > artista), relevância histórica (Wikipedia/Wikidata) e nota no MusicBrainz."""
+ try:rg=client.mb('release-group/'+gid,inc='genres+tags+url-rels+ratings')
+ except APIError as e:return [],'erro: '+str(e)[:80],False,None,None
  gen=[g['name'] for g in rg.get('genres') or [] if g.get('name')]
  fonte='MusicBrainz: gêneros do álbum' if gen else None
  if not gen:
@@ -227,7 +227,48 @@ def detalhes_grupo(client,gid,artist_cache_tags):
   res=((rel.get('url') or {}).get('resource')) or ''
   if rel.get('type') in ('wikidata','wikipedia') or 'wikidata.org' in res or 'wikipedia.org' in res:
    url=res;break
- return gen,fonte,url is not None,url
+ r=rg.get('rating') or {}
+ nota={'valor':r.get('value'),'votos':r.get('votes-count') or 0} if r.get('votes-count') else None
+ return gen,fonte,url is not None,url,nota
+
+def sinais_do_artista(client,artist_ids,base):
+ """Para discos sem gênero da base: gêneros cadastrados no artista e link no Encyclopaedia Metallum."""
+ achados=[];fonte=None;metallum=None
+ for aid in artist_ids:
+  try:a=client.mb('artist/'+aid,inc='genres+url-rels')
+  except APIError:continue
+  gen=[g['name'] for g in a.get('genres') or [] if g.get('name')]
+  m=generos_na_base(gen,base)
+  if m:
+   achados+= [x for x in m if x not in achados];fonte='MusicBrainz: gêneros do artista'
+  for rel in a.get('relations') or []:
+   res=((rel.get('url') or {}).get('resource')) or ''
+   if 'metal-archives.com' in res:metallum=res
+ if not achados and metallum and 'Metal' in base.values():
+  achados=['Metal'];fonte='Encyclopaedia Metallum (link no MusicBrainz)'
+ return achados,fonte,metallum
+
+def pontuacao_disco_do_dia(card):
+ """Critério objetivo e visível para o "disco do dia": edições oficiais, relevância, nota e aniversário redondo."""
+ import math
+ ed=card.get('num_edicoes') or 0;nota=card.get('nota_mb') or {}
+ pts=3*math.log2(1+ed)+(4 if card.get('relevancia_historica') else 0)
+ if nota.get('valor') and nota.get('votos'):pts+=(nota['valor']-3)*min(nota['votos'],50)/10
+ if card.get('redondo'):pts+=2
+ if 'DATA INCERTA' in card.get('marcacoes',[]):pts-=1
+ return round(pts,2)
+
+def escolher_disco_do_dia(discos):
+ if not discos:return None
+ melhor=max(discos,key=lambda d:(pontuacao_disco_do_dia(d),d.get('num_edicoes') or 0,-(d.get('ano') or 0)))
+ motivos=[]
+ if melhor.get('num_edicoes'):motivos.append(f"{melhor['num_edicoes']} {'edição oficial' if melhor['num_edicoes']==1 else 'edições oficiais'} no MusicBrainz")
+ if melhor.get('relevancia_historica'):motivos.append('página na Wikipedia/Wikidata')
+ n=melhor.get('nota_mb') or {}
+ if n.get('votos'):motivos.append(f"nota {n['valor']}/5 no MusicBrainz ({n['votos']} votos)")
+ if melhor.get('redondo'):motivos.append(f"{melhor['idade']} anos")
+ return {'id_projeto':melhor['id_projeto'],'pontuacao':pontuacao_disco_do_dia(melhor),'motivos':motivos,
+         'criterio':'Maior pontuação do dia: 3×log2(1+edições oficiais) + 4 se tiver página na Wikipedia/Wikidata + (nota−3)×votos/10 (até 50 votos) + 2 se aniversário redondo − 1 se data incerta.'}
 
 def make_card(client,rg,country,target,edition,credits=None):
  detail_error=None
@@ -303,8 +344,12 @@ def generate(client,date,years=range(1960,2020),retry_waits=(),base=None):
     raise APIError(reason)
    ids_artista=[a['artist']['id'] for a in seed.get('artist-credit',[]) if isinstance(a,dict) and a.get('artist',{}).get('id')]
    tags=[t for i in ids_artista for t in tags_artista.get(i,[])]
-   generos,fonte_gen,importante,url_hist=detalhes_grupo(client,gid,tags)
+   generos,fonte_gen,importante,url_hist,nota=detalhes_grupo(client,gid,tags)
    na_base=generos_na_base(generos,base)
+   metallum=None
+   if not na_base:
+    extra,fonte_extra,metallum=sinais_do_artista(client,ids_artista,base)
+    if extra:na_base=extra;fonte_gen=fonte_extra
    pais=country
    if not pais:
     codes=[c for e in (originals[0].get('release-events') or []) if e.get('date')==target for c in (e.get('area') or {}).get('iso-3166-1-codes',[])]
@@ -318,6 +363,10 @@ def generate(client,date,years=range(1960,2020),retry_waits=(),base=None):
    card['marcacoes']=card['marcacoes']+marcas+([] if na_base else ['RELEVÂNCIA HISTÓRICA'])
    card['generos']=generos[:6];card['generos_fonte']=fonte_gen;card['generos_base']=na_base
    card['relevancia_historica']=importante;card['link_wikidata_wikipedia']=url_hist
+   if metallum:card['link_metallum']=metallum
+   card['num_edicoes']=len([r for r in releases if r.get('status')=='Official'])
+   card['nota_mb']=nota
+   if nota:card['notas']=[{'plataforma':'MusicBrainz','tipo':'publico','valor':nota['valor'],'escala':'5','num':nota['votos'],'data':date.isoformat()}]
    if marcas:card['conflitos']='; '.join({'DATA INCERTA':'há edição com data incompleta que pode ser anterior','DATA MUNDIAL':'sem data nacional completa: usada a data do primeiro lançamento mundial','PAÍS INCERTO':'país do artista ausente ou artistas de países diferentes'}[m] for m in marcas)
    card['idade']=date.year-int(target[:4]);card['redondo']=card['idade'] in (10,20,25,30,40,50,60)
    edition['discos'].append(card)
@@ -328,6 +377,7 @@ def generate(client,date,years=range(1960,2020),retry_waits=(),base=None):
  for year in years:
   n=sum(d['ano']==year for d in discs);pending=sum(d['ano']==year for d in edition['pendencias']);outros=sum(d['ano']==year for d in edition['outros'])
   edition['cobertura'].append({'ano':year,'candidatos':None if scanned[year] is None else len(scanned[year]),'confirmados':0,'incluidos':n,'outros':outros,'pendentes':pending,'precisao_dia':None if scanned[year] is None else len(scanned[year]),'consulta_concluida':scanned[year] is not None})
+ edition['disco_do_dia']=escolher_disco_do_dia(discs)
  edition['estatisticas']=statistics(edition)
  edition['estatisticas']['outros']=len(edition['outros'])
  edition['estatisticas']['recuperados_com_etiqueta']=sum(bool(set(d['marcacoes'])&{'DATA INCERTA','DATA MUNDIAL','PAÍS INCERTO'}) for d in discs)

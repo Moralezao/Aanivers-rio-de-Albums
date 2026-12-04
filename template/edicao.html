@@ -22,6 +22,15 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+.disco-dia{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start;padding:26px;background:var(--papel-2);border-radius:3px;border-left:4px solid var(--destaque)}
+@media (max-width:640px){.disco-dia{grid-template-columns:1fr}}
+.disco-dia h3{font:700 34px/1.05 var(--serif);margin:6px 0 4px;letter-spacing:-.01em}
+.disco-dia .artista{font:500 18px/1.3 var(--sans);margin-bottom:10px}
+.disco-dia ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--tinta-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 4px}
+.chip{font:500 12px/1 var(--sans);padding:6px 9px;border:1px solid var(--linha);border-radius:99px;background:transparent;color:var(--tinta-2);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.chip .mono{color:inherit;opacity:.7;margin-left:4px}
 .grupo-pend{border-top:1px solid var(--linha);padding:12px 0}
 .grupo-pend>summary{cursor:pointer;font-size:15px;list-style:none}
 .grupo-pend>summary::before{content:"+ ";font-family:var(--mono);color:var(--tinta-3)}
@@ -211,6 +220,12 @@ function fmtDuracao(s){
   const p = n => String(n).padStart(2,"0");
   return h ? `${h}:${p(m)}:${p(ss)}` : `${p(m)}:${p(ss)}`;
 }
+/* capa_miniatura (data URI) tem prioridade; senão Cover Art Archive em https e miniatura de 250 px */
+function urlCapa(d){
+  if (/^data:image\//.test(d.capa_miniatura || "")) return d.capa_miniatura;
+  if (!d.capa) return null;
+  return String(d.capa).replace(/^http:\/\//i, "https://").replace(/^(https:\/\/coverartarchive\.org\/release\/[0-9a-f-]+\/\d+)\.(jpe?g|png|gif)$/i, "$1-250.jpg");
+}
 function iniciais(t){ return (t||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase(); }
 
 /* ---------- carregamento ---------- */
@@ -231,10 +246,13 @@ try { tema = localStorage.getItem("aa-tema") || (matchMedia("(prefers-color-sche
 aplicarTema(tema);
 
 /* ---------- render ---------- */
-let modoSimples = false;
+let modoSimples = false, modoLanc = false;
 function render(E){
   const meta = E.meta || {};
   modoSimples = meta.status === "SIMPLIFICADA";
+  modoLanc = meta.tipo === "lancamentos";
+  const per = meta.periodo || {};
+  const periodoExtenso = modoLanc && per.inicio ? `${dataExtenso(per.inicio).replace(/ de \d{4}$/, "")} a ${dataExtenso(per.fim)}` : "";
   const discos = (E.discos || []).slice().sort((a,b)=> (a.data||"").localeCompare(b.data||"") || (a.artista||"").localeCompare(b.artista||""));
   const anoEdicao = Number((meta.data||"").slice(0,4));
   discos.forEach(d => {
@@ -243,7 +261,7 @@ function render(E){
     d.redondo = d.redondo ?? REDONDOS.has(d.idade);
     d.decada = Math.floor(d.ano/10)*10;
   });
-  document.title = `Aniversários de álbuns — ${meta.data_extenso || dataExtenso(meta.data) || ""}`;
+  document.title = modoLanc ? `Lançamentos da semana — ${periodoExtenso}` : `Aniversários de álbuns — ${meta.data_extenso || dataExtenso(meta.data) || ""}`;
 
   if(meta.exemplo) $("#aviso").innerHTML = '<div class="aviso-exemplo">ARQUIVO DE EXEMPLO — todos os discos, datas, números e textos desta página são fictícios e servem só para testar o visual.</div>';
 
@@ -259,9 +277,10 @@ function render(E){
   /* Abertura */
   partes.push(`
   <header class="cabeca" id="topo">
-    <div class="sobretitulo">Edição diária · discografia documental · 1960–2019</div>
-    <h1>Aniversários de álbuns</h1>
-    <div class="data-edicao">${esc(meta.data_extenso || dataExtenso(meta.data) || "")}</div>
+    <div class="sobretitulo">${modoLanc ? "Edição semanal · álbuns novos · sábado a sexta" : "Edição diária · discografia documental · 1960–2019"}</div>
+    <h1>${modoLanc ? "Lançamentos da semana" : "Aniversários de álbuns"}</h1>
+    <div class="data-edicao">${esc(modoLanc ? periodoExtenso : (meta.data_extenso || dataExtenso(meta.data) || ""))}</div>
+    <p class="mono" style="margin:8px 0 0"><a href="../../index.html">← todas as edições</a></p>
     <div class="linha-status">
       <span class="selo-status ${meta.status === "COMPLETA" ? "completa" : "parcial"}">${esc(meta.status || "PARCIAL")}</span>
       ${meta.motivo_parcial ? `<span>${esc(meta.motivo_parcial)}</span>` : ""}
@@ -275,9 +294,32 @@ function render(E){
     ${E.abertura ? `<p class="abertura-texto">${esc(E.abertura)}</p>` : ""}
   </header>`);
 
+  /* Disco do dia: critério objetivo calculado pelo gerador */
+  const dd = E.disco_do_dia && discos.find(d => d.id_projeto === E.disco_do_dia.id_projeto);
+  if (dd) {
+    const cu = urlCapa(dd);
+    partes.push(`<section id="disco-do-dia"><h2 class="secao">${modoLanc ? "Disco da semana" : "Disco do dia"} <span class="mono">critério objetivo · ver abaixo</span></h2>
+      <div class="disco-dia">
+        <div>${cu ? `<img class="capa" src="${esc(cu)}" alt="Capa de ${esc(dd.titulo)}, ${esc(dd.artista)}" width="220" height="220" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="capa-vazia" hidden><b>${esc(iniciais(dd.titulo))}</b><span>capa não carregou</span></div>` : `<div class="capa-vazia"><b>${esc(iniciais(dd.titulo))}</b><span>capa não disponível</span></div>`}</div>
+        <div>
+          <div class="ficha-topo">${(dd.marcacoes||[]).map(m=>`<span class="etiqueta">${esc(m)}</span>`).join("")}${dd.redondo ? `<span class="etiqueta redondo">${dd.idade} anos</span>` : ""}</div>
+          <h3><a href="#${esc(dd.id_projeto)}" style="text-decoration:none">${esc(dd.titulo)}</a></h3>
+          <div class="artista">${esc(dd.artista)}</div>
+          <div class="quando">${esc(dataExtenso(dd.data))}${modoLanc ? "" : ` · ${dd.idade} anos`} · ${esc(nomePais(dd.pais_lancamento) || "país não documentado")}${dd.duracao_segundos != null ? ` · ${fmtDuracao(dd.duracao_segundos)}` : ""}</div>
+          ${(dd.generos||[]).length ? `<div class="generos">${dd.generos.map(esc).join(" · ")}</div>` : ""}
+          <ul>${(E.disco_do_dia.motivos||[]).map(m=>`<li>${esc(m)}</li>`).join("")}</ul>
+          <p class="mudo" style="font-size:12px;margin:10px 0 0">${esc(E.disco_do_dia.criterio || "")}</p>
+        </div>
+      </div></section>`);
+  }
+
   /* Cobertura */
   const cob = new Map((E.cobertura || []).map(c => [c.ano, modoSimples ? {...c, confirmados:c.incluidos || 0} : c]));
   const maxConf = Math.max(1, ...[...cob.values()].map(c => c.confirmados || 0));
+  if (modoLanc) {
+    const maxD = Math.max(1, ...(E.cobertura||[]).map(c => (c.incluidos||0)));
+    partes.push(`<section id="cobertura"><h2 class="secao">Por dia <span class="mono">incluídos · outros</span></h2><table><tbody>${(E.cobertura||[]).map(c => `<tr><td style="width:150px"><a href="#dia-${esc(c.dia)}">${esc(c.dia_semana)}</a> <span class="mono mudo">${esc(c.dia.slice(8))}/${esc(c.dia.slice(5,7))}</span></td><td><div class="barra" style="height:10px"><i style="width:${Math.round((c.incluidos||0)/maxD*100)}%"></i></div></td><td class="num">${c.consulta_concluida === false ? "consulta falhou" : `${c.incluidos} · ${c.outros}`}</td></tr>`).join("")}</tbody></table></section>`);
+  } else
   partes.push(`<section id="cobertura"><h2 class="secao">Cobertura por ano <span class="mono">${modoSimples ? "incluídos · fonte única" : "confirmados A/B"} · passe o cursor para detalhes</span></h2><div class="regua">` +
     DECADAS.map(dec => {
       let soma = 0;
@@ -309,7 +351,7 @@ function render(E){
 
   /* Destaques logo na abertura */
   const dest = E.destaques || [];
-  partes.push(`<section id="destaques"><h2 class="secao">Cinco destaques <span class="mono">${dest.length === 5 || (modoSimples && !dest.length) ? "" : "atenção: " + dest.length + " destaques no arquivo"}</span></h2>${
+  if ((E.destaques||[]).length || !modoSimples) partes.push(`<section id="destaques"><h2 class="secao">Cinco destaques <span class="mono">${dest.length === 5 || (modoSimples && !dest.length) ? "" : "atenção: " + dest.length + " destaques no arquivo"}</span></h2>${
     dest.length ? `<div class="destaques">${dest.map(d=>`<div class="destaque"><h3>${esc(d.titulo)}</h3><p>${esc(d.texto)}</p></div>`).join("")}</div>` : `<p class="indisponivel">${modoSimples ? "Não escritos no modo simples: textos editoriais só entram com fonte registrada." : "Destaques ainda não escritos."}</p>`
   }</section>`);
 
@@ -324,9 +366,21 @@ function render(E){
     <select id="f-marc" aria-label="Tipo"><option value="">Todos os tipos</option><option value="__estudio">Estúdio</option>${marcs.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join("")}</select>
     <select id="f-dur" aria-label="Duração"><option value="">Qualquer duração</option><option value="curto">Até 35 min</option><option value="medio">35–60 min</option><option value="longo">Acima de 60 min</option></select>
     <span class="contagem" id="f-contagem"></span>
+    ${(() => { const cont = {}; discos.forEach(d => (d.generos_base||[]).forEach(g => cont[g] = (cont[g]||0) + 1));
+      const lista = Object.entries(cont).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0]));
+      return lista.length ? `<div class="chips" role="group" aria-label="Filtrar por gênero" style="flex-basis:100%">${lista.map(([g,n]) => `<button type="button" class="chip" data-genero="${esc(g)}" aria-pressed="false">${esc(g)}<span class="mono">${n}</span></button>`).join("")}</div>` : ""; })()}
   </div>`);
 
-  /* Décadas */
+  /* Décadas (aniversários) ou dias (lançamentos) */
+  if (modoLanc) {
+    const dias = (E.cobertura||[]).map(c => c.dia);
+    dias.forEach(dia => {
+      const lista = discos.filter(d => d.data === dia);
+      const c = (E.cobertura||[]).find(x => x.dia === dia) || {};
+      partes.push(`<section id="dia-${esc(dia)}" class="decada"><div class="decada-cabeca"><h2 style="font-size:34px">${esc(c.dia_semana || dia)}</h2><span class="mono">${esc(dataExtenso(dia))} · ${lista.length} incluídos</span></div>
+        ${lista.length ? `<div class="bloco-ano"><div class="grade">${lista.map(ficha).join("")}</div></div>` : `<p class="sem-resultado">Nenhum álbum incluído neste dia.</p>`}</section>`);
+    });
+  } else
   DECADAS.forEach(dec => {
     const lista = discos.filter(d => d.decada === dec);
     const anos = [...new Set(lista.map(d=>d.ano))].sort();
@@ -344,15 +398,17 @@ function render(E){
     ? `<ul class="lista-compacta">${arr.map(d=>`<li><b>${esc(d.artista)}</b> — <i>${esc(d.titulo)}</i> <span class="mono">${esc(d.data || d.ano || "")}${d.pais_lancamento ? " · " + esc(d.pais_lancamento) : ""}</span>${extra ? extra(d) : ""}</li>`).join("")}</ul>`
     : `<p class="indisponivel">Nenhum nesta edição.</p>`;
 
-  partes.push(`<section id="historicos"><h2 class="secao">Discos históricos <span class="mono">data regional anterior · fora da contagem</span></h2>${listaCompacta(E.historicos, d=> d.nota ? `<br><span class="mudo">${esc(d.nota)}</span>` : "")}</section>`);
+  if ((E.historicos||[]).length || !modoSimples) partes.push(`<section id="historicos"><h2 class="secao">Discos históricos <span class="mono">data regional anterior · fora da contagem</span></h2>${listaCompacta(E.historicos, d=> d.nota ? `<br><span class="mudo">${esc(d.nota)}</span>` : "")}</section>`);
   /* Outros lançamentos: elegíveis pela data, fora dos gêneros-base e sem relevância histórica registrada */
   const outros = E.outros || [];
   if (outros.length || E.outros) {
-    const porDec = DECADAS.map(dec => [dec, outros.filter(o => Math.floor(o.ano/10)*10 === dec)]).filter(([, l]) => l.length);
+    const porDec = modoLanc
+      ? [...new Set(outros.map(o => o.data))].sort().map(d => [d, outros.filter(o => o.data === d)])
+      : DECADAS.map(dec => [dec, outros.filter(o => Math.floor(o.ano/10)*10 === dec)]).filter(([, l]) => l.length);
     partes.push(`<section id="outros"><h2 class="secao">Outros lançamentos do dia <span class="mono">${outros.length} · fora dos gêneros da lista · resumidos</span></h2>${
-      outros.length ? `<p class="mudo" style="max-width:75ch">Álbuns que também fazem aniversário hoje, mas sem gênero da lista no MusicBrainz e sem página na Wikipedia/Wikidata. Ficam aqui para nada sumir sem registro.</p>` + porDec.map(([dec, l]) => `<details class="grupo-pend"><summary><b>${dec}s</b> <span class="mono mudo">${l.length}</span></summary><ul class="lista-compacta">${l.map(o => `<li><b>${esc(o.artista)}</b> — <i>${esc(o.titulo)}</i> <span class="mono">${esc(o.ano)}${o.pais_lancamento ? " · " + esc(o.pais_lancamento) : ""}</span>${(o.generos||[]).length ? `<br><span class="mudo">${o.generos.map(esc).join(" · ")}</span>` : ""}${(o.marcacoes||[]).length ? `<br><span class="mudo">${o.marcacoes.map(esc).join(" · ")}</span>` : ""}</li>`).join("")}</ul></details>`).join("") : `<p class="indisponivel">Nenhum.</p>`}</section>`);
+      outros.length ? `<p class="mudo" style="max-width:75ch">Álbuns que também fazem aniversário hoje, mas sem gênero da lista no MusicBrainz e sem página na Wikipedia/Wikidata. Ficam aqui para nada sumir sem registro.</p>` + porDec.map(([dec, l]) => `<details class="grupo-pend"><summary><b>${modoLanc ? esc(dataExtenso(dec)) : dec + "s"}</b> <span class="mono mudo">${l.length}</span></summary><ul class="lista-compacta">${l.map(o => `<li data-busca="${esc([o.artista,o.titulo,o.pais_lancamento,(o.generos||[]).join(" ")].join(" ").toLowerCase())}"><b>${esc(o.artista)}</b> — <i>${esc(o.titulo)}</i> <span class="mono">${esc(o.ano)}${o.pais_lancamento ? " · " + esc(o.pais_lancamento) : ""}</span>${(o.generos||[]).length ? `<br><span class="mudo">${o.generos.map(esc).join(" · ")}</span>` : ""}${(o.marcacoes||[]).length ? `<br><span class="mudo">${o.marcacoes.map(esc).join(" · ")}</span>` : ""}</li>`).join("")}</ul></details>`).join("") : `<p class="indisponivel">Nenhum.</p>`}</section>`);
   }
-  partes.push(`<section id="semanais"><h2 class="secao">Lançados nesta semana <span class="mono">data com precisão semanal · fora da contagem</span></h2>${listaCompacta(E.semanais, d=> d.semana ? `<br><span class="mudo">semana documentada: ${esc(d.semana)}</span>` : "")}</section>`);
+  if ((E.semanais||[]).length || !modoSimples) partes.push(`<section id="semanais"><h2 class="secao">Lançados nesta semana <span class="mono">data com precisão semanal · fora da contagem</span></h2>${listaCompacta(E.semanais, d=> d.semana ? `<br><span class="mudo">semana documentada: ${esc(d.semana)}</span>` : "")}</section>`);
   if(E.nascidos_29_fev && E.nascidos_29_fev.length) partes.push(`<section id="fev29"><h2 class="secao">Nascidos em 29 de fevereiro</h2>${listaCompacta(E.nascidos_29_fev)}</section>`);
 
   /* Painéis */
@@ -365,7 +421,7 @@ function render(E){
   /* Rankings */
   const R = E.rankings || {};
   const NOMES_R = {joias:"Joias escondidas",classicos:"Clássicos",top_rym:"Top 10 RYM",top_aoty_publico:"Top 10 AOTY (público)",top_aoty_critica:"Top 5 AOTY (crítica)",top_avaliacoes:"Top 10 por número de avaliações",divergencias:"Divergências crítica × público"};
-  partes.push(`<section id="rankings"><h2 class="secao">Seleções e rankings <span class="mono">${modoSimples ? "indisponíveis no modo simples" : "apenas entre confirmados · só com dados consultados"}</span></h2><div class="paineis">${
+  if (Object.values(E.rankings||{}).some(r => r && r.disponivel) || !modoSimples) partes.push(`<section id="rankings"><h2 class="secao">Seleções e rankings <span class="mono">${modoSimples ? "indisponíveis no modo simples" : "apenas entre confirmados · só com dados consultados"}</span></h2><div class="paineis">${
     Object.keys(NOMES_R).map(k => {
       const r = R[k];
       if(!r || !r.disponivel) return `<div class="painel"><h3>${NOMES_R[k]}</h3><p class="indisponivel">Indisponível nesta edição${r && r.motivo ? `: ${esc(r.motivo)}` : ": dados não consultados"}.</p></div>`;
@@ -394,7 +450,7 @@ function render(E){
   partes.push(`<section id="lacunas"><h2 class="secao">Lacunas <span class="mono">sem resultado após busca real</span></h2>${
     lac.length ? `<table><thead><tr><th>Escopo</th><th>Descrição</th><th>Fontes tentadas</th></tr></thead><tbody>${lac.map(l=>`<tr><td>${esc(l.escopo)}</td><td>${esc(l.descricao)}</td><td>${esc((l.fontes_tentadas||[]).join(", "))}</td></tr>`).join("")}</tbody></table>` : `<p class="indisponivel">Nenhuma registrada.</p>`}</section>`);
   const cor = E.correcoes || [];
-  partes.push(`<section id="correcoes"><h2 class="secao">Correções</h2>${
+  if ((E.correcoes||[]).length || !modoSimples) partes.push(`<section id="correcoes"><h2 class="secao">Correções</h2>${
     cor.length ? `<table><thead><tr><th>Data</th><th>Disco</th><th>Campo</th><th>Antes → depois</th><th>Motivo</th></tr></thead><tbody>${cor.map(c=>`<tr><td class="mono">${esc(c.data)}</td><td>${esc(c.disco)}</td><td>${esc(c.campo)}</td><td class="mono">${esc(c.antes)} → ${esc(c.depois)}</td><td>${esc(c.motivo)}</td></tr>`).join("")}</tbody></table>` : `<p class="indisponivel">Nenhuma.</p>`}</section>`);
 
   /* Metodologia */
@@ -410,17 +466,19 @@ function render(E){
   /* Lateral */
   $("#lateral").innerHTML = `
     <h2>Edição</h2><ol>
-      <li><a href="#topo">Abertura</a></li><li><a href="#cobertura">Cobertura</a></li><li><a href="#destaques">Destaques</a></li>
+      <li><a href="#topo">Abertura</a></li><li><a href="#cobertura">Cobertura</a></li>${((E.destaques||[]).length || !modoSimples) ? `<li><a href="#destaques">Destaques</a></li>` : ""}
     </ol>
-    <h2>Décadas</h2><ol>${DECADAS.map(d=>`<li><a href="#d${d}">${d}s <span class="mono" data-cont-dec="${d}">${discos.filter(x=>x.decada===d).length}</span></a></li>`).join("")}</ol>
+    ${modoLanc ? `<h2>Dias</h2><ol>${(E.cobertura||[]).map(c=>`<li><a href="#dia-${esc(c.dia)}">${esc(c.dia_semana)} <span class="mono">${discos.filter(x=>x.data===c.dia).length}</span></a></li>`).join("")}</ol>` : ""}
+    ${E.disco_do_dia ? `<h2>Destaque</h2><ol><li><a href="#disco-do-dia">${modoLanc ? "Disco da semana" : "Disco do dia"}</a></li></ol>` : ""}
+    ${modoLanc ? "" : `<h2>Décadas</h2>`}<ol ${modoLanc ? "hidden" : ""}>${DECADAS.map(d=>`<li><a href="#d${d}">${d}s <span class="mono" data-cont-dec="${d}">${discos.filter(x=>x.decada===d).length}</span></a></li>`).join("")}</ol>
     <h2>Mais</h2><ol>
-      <li><a href="#historicos">Históricos <span class="mono">${(E.historicos||[]).length}</span></a></li>
+      ${((E.historicos||[]).length || !modoSimples) ? `<li><a href="#historicos">Históricos <span class="mono">${(E.historicos||[]).length}</span></a></li>` : ""}
       ${E.outros ? `<li><a href="#outros">Outros lançamentos <span class="mono">${(E.outros||[]).length}</span></a></li>` : ""}
-      <li><a href="#semanais">Semanais <span class="mono">${(E.semanais||[]).length}</span></a></li>
-      <li><a href="#paineis">Duração</a></li><li><a href="#rankings">Rankings</a></li>
+      ${((E.semanais||[]).length || !modoSimples) ? `<li><a href="#semanais">Semanais <span class="mono">${(E.semanais||[]).length}</span></a></li>` : ""}
+      <li><a href="#paineis">Duração</a></li>${(Object.values(E.rankings||{}).some(r => r && r.disponivel) || !modoSimples) ? `<li><a href="#rankings">Rankings</a></li>` : ""}
       <li><a href="#pendencias">Pendências <span class="mono">${pend.length}</span></a></li>
       <li><a href="#lacunas">Lacunas <span class="mono">${lac.length}</span></a></li>
-      <li><a href="#correcoes">Correções <span class="mono">${cor.length}</span></a></li>
+      ${((E.correcoes||[]).length || !modoSimples) ? `<li><a href="#correcoes">Correções <span class="mono">${cor.length}</span></a></li>` : ""}
       <li><a href="#metodologia">Fontes</a></li>
     </ol>`;
 
@@ -436,10 +494,7 @@ function ficha(d){
   const linksHtml = Object.keys(nomesLinks).filter(k=>links[k]).map(k=>`<a href="${esc(links[k])}" target="_blank" rel="noopener">${nomesLinks[k]}</a>`).join("");
   const busca = [d.artista,d.titulo,d.artista_original,d.titulo_original,d.selo,d.catalogo,(d.generos||[]).join(" "),d.produtor].join(" ").toLowerCase();
   /* Cover Art Archive: força https (http é bloqueado em páginas seguras) e usa a miniatura de 250 px em vez do original */
-  /* capa_miniatura (data: URI embutida pelo pipeline) tem prioridade: visualizadores do Claude bloqueiam imagens remotas */
-  const capaUrl = /^data:image\//.test(d.capa_miniatura || "") ? d.capa_miniatura
-    : d.capa ? String(d.capa).replace(/^http:\/\//i, "https://")
-    .replace(/^(https:\/\/coverartarchive\.org\/release\/[0-9a-f-]+\/\d+)\.(jpe?g|png|gif)$/i, "$1-250.jpg") : null;
+  const capaUrl = urlCapa(d);
   const capa = capaUrl
     ? `<img class="capa" src="${esc(capaUrl)}" data-original="${esc(d.capa)}" alt="Capa de ${esc(d.titulo)}, ${esc(d.artista)}, ${d.ano}" loading="lazy" width="160" height="160" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="capa-vazia" role="img" aria-label="Capa não carregou" hidden><b>${esc(iniciais(d.titulo))}</b><span>capa não carregou</span></div>`
     : `<div class="capa-vazia" role="img" aria-label="Capa não disponível"><b>${esc(iniciais(d.titulo))}</b><span>capa não disponível</span></div>`;
@@ -447,7 +502,7 @@ function ficha(d){
 
   return `<article class="ficha" id="${esc(d.id_projeto)}"
     data-busca="${esc(busca)}" data-decada="${d.decada}" data-pais="${esc(d.pais_lancamento||"")}" data-grau="${esc(d.grau)}"
-    data-marc="${esc((d.marcacoes||[]).join("|"))}" data-dur="${dur ?? ""}">
+    data-marc="${esc((d.marcacoes||[]).join("|"))}" data-dur="${dur ?? ""}" data-generos="${esc((d.generos_base||[]).join("|"))}">
     <div>${capa}</div>
     <div>
       <div class="ficha-topo">
@@ -460,7 +515,7 @@ function ficha(d){
       <h3>${esc(d.titulo)}</h3>
       ${d.titulo_original ? `<div class="original">${esc(d.titulo_original)}${d.titulo_traducao ? ` · <i>${esc(d.titulo_traducao)}</i>` : ""}</div>` : (d.titulo_traducao ? `<div class="original"><i>${esc(d.titulo_traducao)}</i></div>` : "")}
       <div class="artista">${esc(d.artista)}${d.artista_original ? ` <span class="mudo">${esc(d.artista_original)}</span>` : ""}</div>
-      <div class="quando">${esc(dataExtenso(d.data))} · ${d.idade} anos · ${esc(nomePais(d.pais_lancamento) || "país não documentado")}</div>
+      <div class="quando">${esc(dataExtenso(d.data))}${modoLanc ? "" : ` · ${d.idade} anos`} · ${esc(nomePais(d.pais_lancamento) || "país não documentado")}</div>
       <div class="duracao">
         <b>${dur != null ? fmtDuracao(dur) : "—"}</b>
         <div class="barra ${dur > 80*60 ? "alem" : ""}" aria-hidden="true"><i style="width:${pct}%"></i></div>
@@ -539,20 +594,32 @@ function ligarInteracoes(E, discos, meta){
   });
 
   const fs = ["#f-busca","#f-decada","#f-pais","#f-grau","#f-marc","#f-dur"].map(s=>$(s));
+  const generosAtivos = new Set();
+  document.querySelectorAll(".chip[data-genero]").forEach(ch => ch.addEventListener("click", () => {
+    const g = ch.dataset.genero; generosAtivos.has(g) ? generosAtivos.delete(g) : generosAtivos.add(g);
+    ch.setAttribute("aria-pressed", generosAtivos.has(g)); filtrar();
+  }));
   const filtrar = () => {
     const [q, dec, pais, grau, marc, dur] = fs.map(f => f.value.trim().toLowerCase());
     let n = 0;
+    /* "Outros lançamentos" também respondem à busca: abre os grupos com resultado */
+    let nOutros = 0;
+    document.querySelectorAll("#outros li[data-busca]").forEach(li => {
+      const ok = !q || li.dataset.busca.includes(q); li.hidden = !ok; if (ok) nOutros++;
+    });
+    document.querySelectorAll("#outros details").forEach(dt => { const vis = dt.querySelector("li:not([hidden])"); dt.hidden = !vis; if (q) dt.open = !!vis; });
     document.querySelectorAll(".ficha").forEach(f => {
       const ds = f.dataset, s = Number(ds.dur);
       const m = ds.marc.toLowerCase();
       const ok = (!q || ds.busca.includes(q)) && (!dec || ds.decada === dec) && (!pais || ds.pais.toLowerCase() === pais)
         && (!grau || ds.grau.toLowerCase() === grau)
         && (!marc || (marc === "__estudio" ? m === "" : m.split("|").includes(marc)))
-        && (!dur || (ds.dur !== "" && ((dur === "curto" && s <= 2100) || (dur === "medio" && s > 2100 && s <= 3600) || (dur === "longo" && s > 3600))));
+        && (!dur || (ds.dur !== "" && ((dur === "curto" && s <= 2100) || (dur === "medio" && s > 2100 && s <= 3600) || (dur === "longo" && s > 3600))))
+        && (!generosAtivos.size || (ds.generos || "").split("|").some(g => generosAtivos.has(g)));
       f.hidden = !ok; if(ok) n++;
     });
     document.querySelectorAll(".bloco-ano").forEach(b => b.hidden = !b.querySelector(".ficha:not([hidden])"));
-    $("#f-contagem").textContent = `${n} de ${discos.length} fichas`;
+    $("#f-contagem").textContent = `${n} de ${discos.length} fichas` + ((E.outros||[]).length && q ? ` · ${nOutros} em outros lançamentos` : "");
   };
   fs.forEach(f => f.addEventListener("input", filtrar));
   filtrar();
