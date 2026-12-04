@@ -21,6 +21,11 @@
   --linha:#34302a; --destaque:#e0866b; --destaque-claro:#3a221a; --ok:#8fc49a; --alerta:#d9b45a;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
+.grupo-pend{border-top:1px solid var(--linha);padding:12px 0}
+.grupo-pend>summary{cursor:pointer;font-size:15px;list-style:none}
+.grupo-pend>summary::before{content:"+ ";font-family:var(--mono);color:var(--tinta-3)}
+.grupo-pend[open]>summary::before{content:"– "}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--papel);color:var(--tinta);font:15.5px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration-color:var(--tinta-3);text-underline-offset:2px}
@@ -280,13 +285,16 @@ function render(E){
         const ano = dec+i, c = cob.get(ano) || {ano, candidatos:null, confirmados:0, pendentes:null, precisao_dia:null};
         soma += c.confirmados || 0;
         const t = (c.confirmados||0)/maxConf;
-        const fundo = (c.confirmados||0) === 0 ? "var(--papel-2)" : `color-mix(in srgb, var(--destaque) ${Math.round(18+t*82)}%, var(--papel))`;
-        const info = `${ano}\n${modoSimples ? "incluídos" : "confirmados"}   ${c.confirmados ?? "—"}\ncandidatos    ${c.candidatos ?? "—"}\ndata ao dia   ${c.precisao_dia ?? "—"}\npendentes     ${c.pendentes ?? "—"}`;
+        const falhou = c.consulta_concluida === false;
+        const fundo = falhou ? "repeating-linear-gradient(135deg, var(--alerta) 0 2px, var(--papel-2) 2px 5px)"
+          : (c.confirmados||0) === 0 ? "var(--papel-2)" : `color-mix(in srgb, var(--destaque) ${Math.round(18+t*82)}%, var(--papel))`;
+        const info = falhou ? `${ano}\nCONSULTA FALHOU\nzero aqui não quer dizer\nque não houve lançamentos`
+          : `${ano}\n${modoSimples ? "incluídos" : "confirmados"}   ${c.confirmados ?? "—"}\ncandidatos    ${c.candidatos ?? "—"}\ndata ao dia   ${c.precisao_dia ?? "—"}\npendentes     ${c.pendentes ?? "—"}`;
         return `<button type="button" class="ano-celula" style="background:${fundo}" data-dica="${esc(info)}" aria-label="${esc(info.replace(/\n/g,", ").replace(/ +/g," "))}"></button>`;
       }).join("");
       return `<div class="regua-decada"><h3>${dec}s <span class="mono">${soma}</span></h3><div class="regua-anos">${celulas}</div></div>`;
     }).join("") +
-    `</div><div class="regua-legenda"><span><span class="amostra" style="background:var(--papel-2)"></span>${modoSimples ? "nenhum incluído" : "nenhum confirmado"}</span><span><span class="amostra" style="background:color-mix(in srgb, var(--destaque) 30%, var(--papel))"></span>poucos</span><span><span class="amostra" style="background:var(--destaque)"></span>máximo do dia (${maxConf})</span></div></section>`);
+    `</div><div class="regua-legenda"><span><span class="amostra" style="background:var(--papel-2)"></span>${modoSimples ? "nenhum incluído" : "nenhum confirmado"}</span><span><span class="amostra" style="background:color-mix(in srgb, var(--destaque) 30%, var(--papel))"></span>poucos</span><span><span class="amostra" style="background:var(--destaque)"></span>máximo do dia (${maxConf})</span>${[...cob.values()].some(c => c.consulta_concluida === false) ? `<span><span class="amostra" style="background:repeating-linear-gradient(135deg, var(--alerta) 0 2px, var(--papel-2) 2px 5px)"></span>consulta falhou</span>` : ""}</div></section>`);
 
   /* Números */
   const pg = est.por_grau || {A: discos.filter(d=>d.grau==="A").length, B: discos.filter(d=>d.grau==="B").length};
@@ -301,8 +309,8 @@ function render(E){
 
   /* Destaques logo na abertura */
   const dest = E.destaques || [];
-  partes.push(`<section id="destaques"><h2 class="secao">Cinco destaques <span class="mono">${dest.length === 5 ? "" : "atenção: " + dest.length + " destaques no arquivo"}</span></h2>${
-    dest.length ? `<div class="destaques">${dest.map(d=>`<div class="destaque"><h3>${esc(d.titulo)}</h3><p>${esc(d.texto)}</p></div>`).join("")}</div>` : `<p class="indisponivel">Destaques ainda não escritos.</p>`
+  partes.push(`<section id="destaques"><h2 class="secao">Cinco destaques <span class="mono">${dest.length === 5 || (modoSimples && !dest.length) ? "" : "atenção: " + dest.length + " destaques no arquivo"}</span></h2>${
+    dest.length ? `<div class="destaques">${dest.map(d=>`<div class="destaque"><h3>${esc(d.titulo)}</h3><p>${esc(d.texto)}</p></div>`).join("")}</div>` : `<p class="indisponivel">${modoSimples ? "Não escritos no modo simples: textos editoriais só entram com fonte registrada." : "Destaques ainda não escritos."}</p>`
   }</section>`);
 
   /* Filtros */
@@ -360,8 +368,21 @@ function render(E){
 
   /* Pendências, lacunas, correções */
   const pend = E.pendencias || [];
-  partes.push(`<section id="pendencias"><h2 class="secao">Pendências <span class="mono">grau C · não contam como confirmados</span></h2>${
-    pend.length ? `<table><thead><tr><th>Disco</th><th>Motivo</th><th>Próxima fonte</th></tr></thead><tbody>${pend.map(p=>`<tr><td><b>${esc(p.artista)}</b> — <i>${esc(p.titulo)}</i> <span class="mono mudo">${esc(p.ano)}</span></td><td>${esc(p.motivo)}</td><td>${esc(p.proxima_fonte)}</td></tr>`).join("")}</tbody></table>` : `<p class="indisponivel">Nenhuma.</p>`}</section>`);
+  /* Pendências agrupadas por motivo, recolhidas: listas longas não empurram o resto da página */
+  const GRUPOS_PEND = [
+    {chave:"incerta", titulo:"Possíveis aniversários: data nacional incerta", nota:"Há edição no país do artista com data incompleta que pode ser anterior. São os casos com mais chance de serem aniversários reais e merecem verificação.", teste:m=>/ausente\/parcial/.test(m)},
+    {chave:"anterior", titulo:"Primeiro lançamento nacional em outra data", nota:"O país do artista teve edição anterior; a data de hoje é de outro país ou de reedição.", teste:m=>/^primeiro lançamento nacional conhecido em|data nacional anterior/.test(m)},
+    {chave:"sem-evento", titulo:"Sem lançamento no país do artista nesta data", nota:"Edição encontrada nesta data, mas em outro país (ou só “mundial”/“Europa”).", teste:m=>/nenhum evento no país/.test(m)},
+    {chave:"pais", titulo:"País do artista ausente ou colaboração entre países", nota:"Sem país cadastrado para o artista, ou artistas de países diferentes.", teste:m=>/país do artista ausente|colaboração/.test(m)},
+  ];
+  const grupoDe = p => (GRUPOS_PEND.find(g => g.teste(p.motivo || "")) || {chave:"outros"}).chave;
+  const blocosPend = GRUPOS_PEND.concat([{chave:"outros", titulo:"Outros motivos", nota:""}]).map(g => {
+    const itens = pend.filter(p => grupoDe(p) === g.chave).sort((a,b)=>(a.ano||0)-(b.ano||0) || String(a.artista).localeCompare(String(b.artista)));
+    if(!itens.length) return "";
+    return `<details class="grupo-pend"${g.chave === "incerta" ? " open" : ""}><summary><b>${esc(g.titulo)}</b> <span class="mono mudo">${itens.length}</span></summary>${g.nota ? `<p class="mudo" style="margin:6px 0 10px">${esc(g.nota)}</p>` : ""}<ul class="lista-compacta">${itens.map(p=>`<li><b>${esc(p.artista)}</b> — <i>${esc(p.titulo)}</i> <span class="mono">${esc(p.ano)}</span>${g.chave === "outros" || g.chave === "anterior" ? `<br><span class="mudo">${esc(p.motivo)}</span>` : ""}${p.proxima_fonte ? `<br><span class="mudo">próxima fonte: ${esc(p.proxima_fonte)}</span>` : ""}</li>`).join("")}</ul></details>`;
+  }).join("");
+  partes.push(`<section id="pendencias"><h2 class="secao">Pendências <span class="mono">${modoSimples ? "fora da lista principal · por motivo" : "grau C · não contam como confirmados"}</span></h2>${
+    pend.length ? blocosPend : `<p class="indisponivel">Nenhuma.</p>`}</section>`);
   const lac = E.lacunas || [];
   partes.push(`<section id="lacunas"><h2 class="secao">Lacunas <span class="mono">sem resultado após busca real</span></h2>${
     lac.length ? `<table><thead><tr><th>Escopo</th><th>Descrição</th><th>Fontes tentadas</th></tr></thead><tbody>${lac.map(l=>`<tr><td>${esc(l.escopo)}</td><td>${esc(l.descricao)}</td><td>${esc((l.fontes_tentadas||[]).join(", "))}</td></tr>`).join("")}</tbody></table>` : `<p class="indisponivel">Nenhuma registrada.</p>`}</section>`);
@@ -407,7 +428,7 @@ function ficha(d){
   const linksHtml = Object.keys(nomesLinks).filter(k=>links[k]).map(k=>`<a href="${esc(links[k])}" target="_blank" rel="noopener">${nomesLinks[k]}</a>`).join("");
   const busca = [d.artista,d.titulo,d.artista_original,d.titulo_original,d.selo,d.catalogo,(d.generos||[]).join(" "),d.produtor].join(" ").toLowerCase();
   const capa = d.capa
-    ? `<img class="capa" src="${esc(d.capa)}" alt="Capa de ${esc(d.titulo)}, ${esc(d.artista)}, ${d.ano}" loading="lazy" width="160" height="160">`
+    ? `<img class="capa" src="${esc(d.capa)}" alt="Capa de ${esc(d.titulo)}, ${esc(d.artista)}, ${d.ano}" loading="lazy" width="160" height="160" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="capa-vazia" role="img" aria-label="Capa não carregou" hidden><b>${esc(iniciais(d.titulo))}</b><span>capa não carregou</span></div>`
     : `<div class="capa-vazia" role="img" aria-label="Capa não disponível"><b>${esc(iniciais(d.titulo))}</b><span>capa não disponível</span></div>`;
   const anterior = d.data_anterior ? `<dt>anterior</dt><dd>${esc(dataExtenso(d.data_anterior.data) || d.data_anterior.data)} · ${esc(nomePais(d.data_anterior.pais))}</dd>` : "";
 

@@ -12,6 +12,25 @@ Entradas mais recentes no topo. Nunca apagar entradas antigas. Formato de cada e
 
 ---
 
+## 2026-12-03 22:10 — [claude]
+
+**Feito:**
+- Revisão visual e de lacunas das edições de 02/12 e 03/12 (`auditoria/logs/2026-12-03-claude-revisao-modo-simples.md`).
+- Template: ano com busca falha aparece listrado ("consulta falhou"); capa que não carrega vira quadro com iniciais; pendências agrupadas por motivo e recolhidas ("data nacional incerta" primeiro); destaques vazios no modo simples com nota em vez de alerta.
+- `index.html` de 02/12 e 03/12 regenerados com o template novo, a partir do mesmo `edicao.json`. Nenhum dado alterado.
+
+**Pendente (e por quê):**
+- Edição de 02/12 sem a busca de 2016 (falhou na rodada agendada). Correção pedida ao Codex na tarefa 0005.
+- Taxa de HTTP 503 alta (~16–17% das requisições). Também na 0005.
+
+**Decisões para o Gabriel:**
+- As décadas de 1960 a 1980 ficam quase vazias, em parte porque clássicos com edição nacional de data incompleta vão para pendências (ex.: *Rubber Soul*, 03/12/1965). Hoje eles aparecem no bloco "Possíveis aniversários: data nacional incerta", fora das décadas. Opção: mostrá-los também dentro das décadas, com etiqueta "data incerta" e sem contar nos números. Isso muda o critério de apresentação e depende de você.
+
+**Próxima ação sugerida para o Codex:**
+- `tarefas/codex/0005-robustez-modo-simples.md`.
+
+---
+
 ## 2026-12-01 23:34 — [codex]
 
 **Feito:**
