@@ -13,8 +13,9 @@ on:
 permissions:
   contents: write
 
+# Sem fila única: cada data roda no seu próprio servidor (um pedido por segundo por servidor, como pede o MusicBrainz).
 concurrency:
-  group: edicao-do-dia
+  group: edicao-${{ inputs.data || 'hoje' }}
   cancel-in-progress: false
 
 jobs:
