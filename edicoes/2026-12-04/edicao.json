@@ -5,12 +5,12 @@
     "status": "SIMPLIFICADA",
     "motivo_parcial": "fonte única: MusicBrainz, sem segunda verificação",
     "versao_spec": "modo simples v2 — gêneros da lista do Gabriel + relevância histórica + incertos recuperados (Gabriel 2026-12-03)",
-    "gerada_em": "2026-12-04T01:53:18.716908-03:00",
+    "gerada_em": "2026-12-04T05:58:07.271082-03:00",
     "exemplo": false,
     "conferencia": {
-      "candidatos": 1852,
+      "candidatos": 1851,
       "na_lista": 1062,
-      "outros": 500,
+      "outros": 499,
       "fora_com_motivo": 290,
       "ok": true
     },
@@ -543,12 +543,12 @@
     },
     {
       "ano": 2006,
-      "candidatos": 95,
+      "candidatos": 96,
       "confirmados": 0,
       "incluidos": 58,
       "outros": 18,
-      "pendentes": 19,
-      "precisao_dia": 95,
+      "pendentes": 20,
+      "precisao_dia": 96,
       "consulta_concluida": true
     },
     {
@@ -613,12 +613,12 @@
     },
     {
       "ano": 2013,
-      "candidatos": 155,
+      "candidatos": 154,
       "confirmados": 0,
       "incluidos": 55,
-      "outros": 52,
+      "outros": 51,
       "pendentes": 48,
-      "precisao_dia": 155,
+      "precisao_dia": 154,
       "consulta_concluida": true
     },
     {
@@ -663,12 +663,12 @@
     },
     {
       "ano": 2018,
-      "candidatos": 89,
+      "candidatos": 88,
       "confirmados": 0,
       "incluidos": 50,
       "outros": 30,
-      "pendentes": 9,
-      "precisao_dia": 89,
+      "pendentes": 8,
+      "precisao_dia": 88,
       "consulta_concluida": true
     },
     {
@@ -90675,23 +90675,6 @@
     },
     {
       "artista": "Various Artists",
-      "titulo": "EXIT TRANCE PRESENTS SPEED アニメトランス BEST 20",
-      "data": "2013-12-04",
-      "ano": 2013,
-      "pais_lancamento": "JP",
-      "generos": [
-        "soundtrack",
-        "special purpose artist",
-        "compilation",
-        "special purpose"
-      ],
-      "marcacoes": [
-        "PAÍS INCERTO"
-      ],
-      "mbid_release_group": "10aa3f71-d51b-47fc-9c8a-c849b8d71928"
-    },
-    {
-      "artista": "Various Artists",
       "titulo": "『蒼き鋼のアルペジオ –アルス・ノヴァ-』 キャラクターSongs「Blue Field」",
       "data": "2013-12-04",
       "ano": 2013,
@@ -93943,6 +93926,14 @@
       "mbid_release_group": "d516fab2-65e2-3c4b-b576-9c30a5b94d00"
     },
     {
+      "artista": "Against Me!",
+      "titulo": "Reinventing Axl Rose",
+      "ano": 2006,
+      "motivo": "primeiro lançamento nacional conhecido em 2002-02-02",
+      "proxima_fonte": null,
+      "mbid_release_group": "dedca491-6f16-3041-acb7-5ff6dfe1b8f6"
+    },
+    {
       "artista": "Andrea Bocelli",
       "titulo": "Amore",
       "ano": 2006,
@@ -94047,20 +94038,20 @@
       "mbid_release_group": "50de8764-692d-386e-9c4a-aa4caeb84a86"
     },
     {
-      "artista": "Jay‐Z",
-      "titulo": "American Gangster",
-      "ano": 2007,
-      "motivo": "primeiro lançamento nacional conhecido em 2007-11-06",
-      "proxima_fonte": null,
-      "mbid_release_group": "4632d7ca-8813-303b-b85d-c1125cb05671"
-    },
-    {
       "artista": "Nelly Furtado",
       "titulo": "Loose: The Concert",
       "ano": 2007,
       "motivo": "primeiro lançamento nacional conhecido em 2007-11-16",
       "proxima_fonte": null,
       "mbid_release_group": "16a7f9a2-fee0-3f5e-bc45-b39865550955"
+    },
+    {
+      "artista": "Jay‐Z",
+      "titulo": "American Gangster",
+      "ano": 2007,
+      "motivo": "primeiro lançamento nacional conhecido em 2007-11-06",
+      "proxima_fonte": null,
+      "mbid_release_group": "4632d7ca-8813-303b-b85d-c1125cb05671"
     },
     {
       "artista": "Songs: Ohia",
@@ -94479,12 +94470,12 @@
       "mbid_release_group": "1af599c9-0b44-3a5a-a06b-39e8db6b2b4e"
     },
     {
-      "artista": "Alice Cooper",
-      "titulo": "Along Came a Spider",
+      "artista": "Jawbreaker",
+      "titulo": "Bivouac",
       "ano": 2012,
-      "motivo": "primeiro lançamento nacional conhecido em 2008-07-29",
+      "motivo": "primeiro lançamento nacional conhecido em 1992-12-01",
       "proxima_fonte": null,
-      "mbid_release_group": "57a01829-f966-37e0-876a-422191e461f1"
+      "mbid_release_group": "184a2492-774f-3a4d-97d4-492967d16d57"
     },
     {
       "artista": "Scott Walker",
@@ -94495,20 +94486,12 @@
       "mbid_release_group": "a4c2a53c-c14b-453b-a7d5-f60790d3f0a4"
     },
     {
-      "artista": "Jawbreaker",
-      "titulo": "Bivouac",
+      "artista": "Alice Cooper",
+      "titulo": "Along Came a Spider",
       "ano": 2012,
-      "motivo": "primeiro lançamento nacional conhecido em 1992-12-01",
+      "motivo": "primeiro lançamento nacional conhecido em 2008-07-29",
       "proxima_fonte": null,
-      "mbid_release_group": "184a2492-774f-3a4d-97d4-492967d16d57"
-    },
-    {
-      "artista": "2NE1",
-      "titulo": "2012 2NE1 Global Tour: New Evolution in Seoul",
-      "ano": 2012,
-      "motivo": "primeiro lançamento nacional conhecido em 2012-12-03",
-      "proxima_fonte": null,
-      "mbid_release_group": "0bbca93f-8ea6-4859-8094-02601afd97b3"
+      "mbid_release_group": "57a01829-f966-37e0-876a-422191e461f1"
     },
     {
       "artista": "Poco",
@@ -94517,6 +94500,14 @@
       "motivo": "primeiro lançamento nacional conhecido em 1993-01-12",
       "proxima_fonte": null,
       "mbid_release_group": "d46adddc-d1ef-3b56-a1b1-87d0ed95babd"
+    },
+    {
+      "artista": "2NE1",
+      "titulo": "2012 2NE1 Global Tour: New Evolution in Seoul",
+      "ano": 2012,
+      "motivo": "primeiro lançamento nacional conhecido em 2012-12-03",
+      "proxima_fonte": null,
+      "mbid_release_group": "0bbca93f-8ea6-4859-8094-02601afd97b3"
     },
     {
       "artista": "THE SQUARE",
@@ -94767,20 +94758,20 @@
       "mbid_release_group": "31fbff45-40b3-42e5-af5f-46e1e717dbca"
     },
     {
+      "artista": "Ayreon",
+      "titulo": "The Theory of Everything",
+      "ano": 2013,
+      "motivo": "primeiro lançamento conhecido em 2013-09-25",
+      "proxima_fonte": null,
+      "mbid_release_group": "6281bcfe-058e-4cd3-85bc-66f47c28960b"
+    },
+    {
       "artista": "FENCE OF DEFENSE",
       "titulo": "FENCE OF DEFENSE III - 2235 Zero Generation",
       "ano": 2013,
       "motivo": "primeiro lançamento nacional conhecido em 1988-09-21",
       "proxima_fonte": null,
       "mbid_release_group": "836aec89-0844-37ad-879b-5ba7dd0ca6c7"
-    },
-    {
-      "artista": "THE YELLOW MONKEY",
-      "titulo": "FOUR SEASONS",
-      "ano": 2013,
-      "motivo": "primeiro lançamento nacional conhecido em 1995-11-01",
-      "proxima_fonte": null,
-      "mbid_release_group": "218d87d0-36de-39ee-8ea3-093d4a821779"
     },
     {
       "artista": "THE YELLOW MONKEY",
@@ -94791,12 +94782,12 @@
       "mbid_release_group": "1ccc871a-d426-35ba-aed8-9bb81002a415"
     },
     {
-      "artista": "Ayreon",
-      "titulo": "The Theory of Everything",
+      "artista": "THE YELLOW MONKEY",
+      "titulo": "FOUR SEASONS",
       "ano": 2013,
-      "motivo": "primeiro lançamento conhecido em 2013-09-25",
+      "motivo": "primeiro lançamento nacional conhecido em 1995-11-01",
       "proxima_fonte": null,
-      "mbid_release_group": "6281bcfe-058e-4cd3-85bc-66f47c28960b"
+      "mbid_release_group": "218d87d0-36de-39ee-8ea3-093d4a821779"
     },
     {
       "artista": "My Morning Jacket",
@@ -94816,54 +94807,6 @@
     },
     {
       "artista": "庄野真代",
-      "titulo": "ぱすてる 33 1/3",
-      "ano": 2013,
-      "motivo": "primeiro lançamento nacional conhecido em 1977-09-01",
-      "proxima_fonte": null,
-      "mbid_release_group": "d4587b9e-f1e2-4be0-b9a8-c50923c2f810"
-    },
-    {
-      "artista": "庄野真代",
-      "titulo": "Masquerade",
-      "ano": 2013,
-      "motivo": "primeiro lançamento nacional conhecido em 1978-12-10",
-      "proxima_fonte": null,
-      "mbid_release_group": "3f1526bb-a79a-4084-a87f-44db043b7101"
-    },
-    {
-      "artista": "モーニング娘。",
-      "titulo": "モーニング娘。コンサートツアー 2009 秋 〜ナインスマイル〜",
-      "ano": 2013,
-      "motivo": "primeiro lançamento nacional conhecido em 2010-02-24",
-      "proxima_fonte": null,
-      "mbid_release_group": "a29fbf0a-ba17-4722-972e-e2de7bd565da"
-    },
-    {
-      "artista": "モーニング娘。",
-      "titulo": "モーニング娘。コンサートツアー2008秋 リゾナント LIVE",
-      "ano": 2013,
-      "motivo": "primeiro lançamento nacional conhecido em 2009-01-28",
-      "proxima_fonte": null,
-      "mbid_release_group": "1fdb6f7d-6ccd-4635-a7ed-6f4ae8f94bf0"
-    },
-    {
-      "artista": "モーニング娘。",
-      "titulo": "モーニング娘。コンサートツアー2009春 〜プラチナ 9 DISCO〜",
-      "ano": 2013,
-      "motivo": "primeiro lançamento nacional conhecido em 2009-07-15",
-      "proxima_fonte": null,
-      "mbid_release_group": "c1d5ecaf-0910-44e4-9944-c9edb8833b5b"
-    },
-    {
-      "artista": "モーニング娘。",
-      "titulo": "モーニング娘。コンサートツアー 2008 春 〜シングル大全集!!〜",
-      "ano": 2013,
-      "motivo": "primeiro lançamento nacional conhecido em 2008-07-30",
-      "proxima_fonte": null,
-      "mbid_release_group": "65c38cd9-8a1d-4299-b7a1-457931ec99ad"
-    },
-    {
-      "artista": "庄野真代",
       "titulo": "るなぱあく",
       "ano": 2013,
       "motivo": "primeiro lançamento nacional conhecido em 1976-12-25",
@@ -94877,6 +94820,54 @@
       "motivo": "primeiro lançamento nacional conhecido em 1978-06-25",
       "proxima_fonte": null,
       "mbid_release_group": "cd235745-3f23-48a0-ab64-e45dfd3419cc"
+    },
+    {
+      "artista": "庄野真代",
+      "titulo": "Masquerade",
+      "ano": 2013,
+      "motivo": "primeiro lançamento nacional conhecido em 1978-12-10",
+      "proxima_fonte": null,
+      "mbid_release_group": "3f1526bb-a79a-4084-a87f-44db043b7101"
+    },
+    {
+      "artista": "庄野真代",
+      "titulo": "ぱすてる 33 1/3",
+      "ano": 2013,
+      "motivo": "primeiro lançamento nacional conhecido em 1977-09-01",
+      "proxima_fonte": null,
+      "mbid_release_group": "d4587b9e-f1e2-4be0-b9a8-c50923c2f810"
+    },
+    {
+      "artista": "モーニング娘。",
+      "titulo": "モーニング娘。コンサートツアー 2008 春 〜シングル大全集!!〜",
+      "ano": 2013,
+      "motivo": "primeiro lançamento nacional conhecido em 2008-07-30",
+      "proxima_fonte": null,
+      "mbid_release_group": "65c38cd9-8a1d-4299-b7a1-457931ec99ad"
+    },
+    {
+      "artista": "モーニング娘。",
+      "titulo": "モーニング娘。コンサートツアー2009春 〜プラチナ 9 DISCO〜",
+      "ano": 2013,
+      "motivo": "primeiro lançamento nacional conhecido em 2009-07-15",
+      "proxima_fonte": null,
+      "mbid_release_group": "c1d5ecaf-0910-44e4-9944-c9edb8833b5b"
+    },
+    {
+      "artista": "モーニング娘。",
+      "titulo": "モーニング娘。コンサートツアー2008秋 リゾナント LIVE",
+      "ano": 2013,
+      "motivo": "primeiro lançamento nacional conhecido em 2009-01-28",
+      "proxima_fonte": null,
+      "mbid_release_group": "1fdb6f7d-6ccd-4635-a7ed-6f4ae8f94bf0"
+    },
+    {
+      "artista": "モーニング娘。",
+      "titulo": "モーニング娘。コンサートツアー 2009 秋 〜ナインスマイル〜",
+      "ano": 2013,
+      "motivo": "primeiro lançamento nacional conhecido em 2010-02-24",
+      "proxima_fonte": null,
+      "mbid_release_group": "a29fbf0a-ba17-4722-972e-e2de7bd565da"
     },
     {
       "artista": "Rachmaninov, Prokofiev; Yuja Wang, Simón Bolívar Symphony Orchestra of Venezuela, Gustavo Dudamel",
@@ -94999,20 +94990,20 @@
       "mbid_release_group": "611a001d-dae3-390c-babf-bba33ee4ba31"
     },
     {
-      "artista": "Mantra Machine",
-      "titulo": "Nitrogen",
-      "ano": 2014,
-      "motivo": "primeiro lançamento conhecido em 2014-11-29",
-      "proxima_fonte": null,
-      "mbid_release_group": "27533f26-57c8-46e6-b2bd-4e0c8afa1c33"
-    },
-    {
       "artista": "Sinistre",
       "titulo": "Historik",
       "ano": 2014,
       "motivo": "primeiro lançamento nacional conhecido em 2009-03-09",
       "proxima_fonte": null,
       "mbid_release_group": "ff3565b0-21d4-411a-a3b6-d8f96276522b"
+    },
+    {
+      "artista": "Mantra Machine",
+      "titulo": "Nitrogen",
+      "ano": 2014,
+      "motivo": "primeiro lançamento conhecido em 2014-11-29",
+      "proxima_fonte": null,
+      "mbid_release_group": "27533f26-57c8-46e6-b2bd-4e0c8afa1c33"
     },
     {
       "artista": "Mesrime",
@@ -95719,14 +95710,6 @@
       "mbid_release_group": "e0a259d6-da00-459c-b939-8e5408eed743"
     },
     {
-      "artista": "GOT7",
-      "titulo": "Present : YOU",
-      "ano": 2018,
-      "motivo": "primeiro lançamento nacional conhecido em 2018-09-17",
-      "proxima_fonte": null,
-      "mbid_release_group": "8e8601b9-cfd2-485e-9dd2-ff7b7fdc0ce2"
-    },
-    {
       "artista": "空中泥棒",
       "titulo": "무너지기",
       "ano": 2018,
@@ -95735,12 +95718,12 @@
       "mbid_release_group": "6365c820-46ec-41ba-9421-3a200116ed5b"
     },
     {
-      "artista": "Aphex Twin",
-      "titulo": "Drukqs",
+      "artista": "GOT7",
+      "titulo": "Present : YOU",
       "ano": 2018,
-      "motivo": "primeiro lançamento nacional conhecido em 2001-10-22",
+      "motivo": "primeiro lançamento nacional conhecido em 2018-09-17",
       "proxima_fonte": null,
-      "mbid_release_group": "87f1a316-510f-36c3-9f2c-38230b0e56e0"
+      "mbid_release_group": "8e8601b9-cfd2-485e-9dd2-ff7b7fdc0ce2"
     },
     {
       "artista": "Deison / KK Null",
@@ -95791,20 +95774,20 @@
       "mbid_release_group": "b1af9c6c-8332-3d02-b47f-7b47ca8c7a67"
     },
     {
-      "artista": "Various Artists",
-      "titulo": "LAMUNATION! VOCAL COLLECTION",
-      "ano": 2019,
-      "motivo": "primeiro lançamento conhecido em 2016-06-24",
-      "proxima_fonte": null,
-      "mbid_release_group": "4aeb0215-7dbc-424b-b4ea-23ed3e52c3f4"
-    },
-    {
       "artista": "Helado Negro",
       "titulo": "This Is How You Smile",
       "ano": 2019,
       "motivo": "primeiro lançamento nacional conhecido em 2019-03-08",
       "proxima_fonte": null,
       "mbid_release_group": "8f15d44a-5ee7-442e-ab53-e99b6d45adb3"
+    },
+    {
+      "artista": "Various Artists",
+      "titulo": "LAMUNATION! VOCAL COLLECTION",
+      "ano": 2019,
+      "motivo": "primeiro lançamento conhecido em 2016-06-24",
+      "proxima_fonte": null,
+      "mbid_release_group": "4aeb0215-7dbc-424b-b4ea-23ed3e52c3f4"
     },
     {
       "artista": "Alexander O’Neal",
@@ -95818,7 +95801,7 @@
       "artista": null,
       "titulo": null,
       "ano": 2013,
-      "motivo": "Wikidata Q17225082: HTTP 404, curl 0: {\"error\":\"Not Found\",\"help\":\"For usage, please see: https://musicbrainz.org/development/mmd\"}",
+      "motivo": "Wikidata Q17225082: HTTP 404, curl 0: {\"help\":\"For usage, please see: https://musicbrainz.org/development/mmd\",\"error\":\"Not Found\"}",
       "proxima_fonte": null,
       "mbid_release_group": "ede9bdc3-1c9e-4e27-83a5-a91ca184eee6"
     }
@@ -95836,8 +95819,8 @@
   "fontes_consultadas": [
     "MusicBrainz API",
     "Wikidata (datas de publicação)",
-    "Cover Art Archive — metadados de capas",
-    "Wikidata (Wikipedias por álbum)"
+    "Wikidata (Wikipedias por álbum)",
+    "Cover Art Archive — metadados de capas"
   ],
   "fontes_inacessiveis": [],
   "disco_do_dia": {
@@ -95849,6 +95832,12 @@
       "nota 3.8/5 no MusicBrainz (37 votos)"
     ],
     "criterio": "Maior pontuação entre os clássicos: 3×log2(1+edições oficiais) + 3×log2(1+Wikipedias) + (nota−3)×votos/10 (até 50 votos) + 2 se aniversário redondo − 1 se data incerta."
+  },
+  "camadas": {
+    "classico": 35,
+    "generos": 125,
+    "arquivo": 1401,
+    "criterio": "Clássico: página em 3+ Wikipedias ou 5+ edições oficiais (antes de 1990); 5+ ou 8+ (anos 90); 8+ ou 10+ (2000 em diante); ou nota 3,5+ com 10+ votos no MusicBrainz. Seus gêneros: gênero da sua lista e algum sinal (2+ Wikipedias, 4+ edições, 2+ votos, Metal Archives; antes de 1990 basta um sinal qualquer). Reedições com outro ano no Wikidata vão para o arquivo."
   },
   "estatisticas": {
     "confirmados": 0,
@@ -95930,19 +95919,13 @@
       "estudio": 961,
       "ao_vivo": 101
     },
-    "candidatos_analisados": 1852,
+    "candidatos_analisados": 1851,
     "rejeitados_placeholder": null,
-    "duracao_total_segundos": 3187717.771,
+    "duracao_total_segundos": 3187717.7709999993,
     "ate_35_min": 167,
     "acima_60_min": 264,
-    "outros": 500,
+    "outros": 499,
     "recuperados_com_etiqueta": 602,
     "por_relevancia_historica": 13
-  },
-  "camadas": {
-    "classico": 35,
-    "generos": 125,
-    "arquivo": 1402,
-    "criterio": "Clássico: página em 3+ Wikipedias ou 5+ edições oficiais (antes de 1990); 5+ ou 8+ (anos 90); 8+ ou 10+ (2000 em diante); ou nota 3,5+ com 10+ votos no MusicBrainz. Seus gêneros: gênero da sua lista e algum sinal (2+ Wikipedias, 4+ edições, 2+ votos, Metal Archives; antes de 1990 basta um sinal qualquer). Reedições com outro ano no Wikidata vão para o arquivo."
   }
 }
