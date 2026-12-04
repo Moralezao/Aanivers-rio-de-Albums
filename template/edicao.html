@@ -428,9 +428,11 @@ function ficha(d){
   const linksHtml = Object.keys(nomesLinks).filter(k=>links[k]).map(k=>`<a href="${esc(links[k])}" target="_blank" rel="noopener">${nomesLinks[k]}</a>`).join("");
   const busca = [d.artista,d.titulo,d.artista_original,d.titulo_original,d.selo,d.catalogo,(d.generos||[]).join(" "),d.produtor].join(" ").toLowerCase();
   /* Cover Art Archive: força https (http é bloqueado em páginas seguras) e usa a miniatura de 250 px em vez do original */
-  const capaUrl = d.capa ? String(d.capa).replace(/^http:\/\//i, "https://")
+  /* capa_miniatura (data: URI embutida pelo pipeline) tem prioridade: visualizadores do Claude bloqueiam imagens remotas */
+  const capaUrl = /^data:image\//.test(d.capa_miniatura || "") ? d.capa_miniatura
+    : d.capa ? String(d.capa).replace(/^http:\/\//i, "https://")
     .replace(/^(https:\/\/coverartarchive\.org\/release\/[0-9a-f-]+\/\d+)\.(jpe?g|png|gif)$/i, "$1-250.jpg") : null;
-  const capa = d.capa
+  const capa = capaUrl
     ? `<img class="capa" src="${esc(capaUrl)}" data-original="${esc(d.capa)}" alt="Capa de ${esc(d.titulo)}, ${esc(d.artista)}, ${d.ano}" loading="lazy" width="160" height="160" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="capa-vazia" role="img" aria-label="Capa não carregou" hidden><b>${esc(iniciais(d.titulo))}</b><span>capa não carregou</span></div>`
     : `<div class="capa-vazia" role="img" aria-label="Capa não disponível"><b>${esc(iniciais(d.titulo))}</b><span>capa não disponível</span></div>`;
   const anterior = d.data_anterior ? `<dt>anterior</dt><dd>${esc(dataExtenso(d.data_anterior.data) || d.data_anterior.data)} · ${esc(nomePais(d.data_anterior.pais))}</dd>` : "";

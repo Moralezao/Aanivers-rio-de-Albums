@@ -88,3 +88,7 @@ Campos não consultados ficam `null` e o template mostra "não consultado". Nunc
 Mantém o formato acima, com `meta.status = "SIMPLIFICADA"` e `meta.motivo_parcial = "fonte única: MusicBrainz, sem segunda verificação"`. `discos` contém seleções da API, sem confirmação independente: `grau = null`, `estatisticas.confirmados = 0`, `por_grau = {A:0,B:0}`. As contagens do modo simples são `estatisticas.incluidos`, `estatisticas.por_decada` e `cobertura[].incluidos`. O template usa esses campos quando o status é SIMPLIFICADA. Não preencher cinco destaques, notas, links ou contexto sem dados; listas ficam vazias.
 
 `meta.execucao_concluida` e `meta.anos_com_falha` distinguem consulta concluída de falha; não significam cobertura discográfica completa. `execucao.json` contém as requisições e falhas reais. `capa` é URL retornada pelo Cover Art Archive para a edição selecionada, sem baixar imagem para Git. Falta de capa retorna null.
+
+## Capas embutidas (03/12/2026)
+
+Os visualizadores do Claude (chat e páginas publicadas) só exibem imagens embutidas no arquivo; imagens de outros sites não carregam. Por isso cada ficha pode ter `capa_miniatura`: data URI JPEG (`data:image/jpeg;base64,...`) da miniatura de 250 px do Cover Art Archive, reduzida a 160 px. O template usa `capa_miniatura` quando existe e, senão, `capa` (convertida para https e miniatura de 250 px). `capa` continua guardando a URL original. Imagens soltas não vão para o Git.
