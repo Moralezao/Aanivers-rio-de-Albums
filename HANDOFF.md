@@ -12,6 +12,33 @@ Entradas mais recentes no topo. Nunca apagar entradas antigas. Formato de cada e
 
 ---
 
+## 2026-12-04 04:55 — [claude]
+
+**Feito (madrugada de 03 para 04/12, com o Gabriel acompanhando):**
+- **Rodadas no Actions:** 3/12 refeita (1.572 candidatos, conferência ok, nenhum ano com falha, disco do dia *Rubber Soul*); lançamentos da semana 28/11–04/12 (258 candidatos, conferência ok); 4/12 gerada duas vezes, a segunda já com o Wikidata (1.852 candidatos, conferência ok, nenhum ano com falha).
+- **Regras novas pedidas pelo Gabriel:** anime, idol, K-pop e VTubers vão para "Outros", exceto se também forem rock, metal, jazz, noise ou underground.
+- **Auditoria de omissões de 4/12** (log em `auditoria/logs/2026-12-04-claude-auditoria.md`): o Wikidata tem 132 álbuns com data exata em 4/12; 61 não apareciam. Correções:
+  - Wikidata como complemento de datas: discos que o MusicBrainz só data pelo ano entram com DATA WIKIDATA (ex.: *Five Live Yardbirds*, *Stephen Stills Live*).
+  - Primeiro lançamento mundial com data nacional posterior entra com DATA MUNDIAL, em vez de "Discos históricos" (ex.: *December's Children*).
+  - Resultado: 92 dos 132 na lista (antes 60). Os 31 ausentes são coletâneas, trilhas, remixes ou IDs quebrados no Wikidata.
+- **Site novo e camadas** (pedido do Gabriel às 02h48: "design muito ruim e pouco intuitivo"; "muito disco que não dou a mínima"): `pipeline/camadas.py`, template reescrito, workflow "Camadas". Critérios em `pipeline/MODO_SIMPLES.md`. 4/12 ficou com 35 clássicos e 125 nos seus gêneros; 3/12 com 23 e 73.
+- Correção: estatística ao vivo/estúdio contava qualquer etiqueta como "ao vivo".
+- Testes: 55, passando.
+
+**Pendente (e por quê):**
+- 02/12 está no formato antigo (sem gêneros): o site novo mostra tudo no arquivo. Precisa gerar de novo (workflow "Edição do dia" com 2026-12-02, ~2h30).
+- A partir de 05/12, `generate` já grava as camadas; edições geradas sem rede para o Wikidata ficam sem `wikipedias` (o template usa só edições e Metal Archives nesse caso).
+
+**Decisões para o Gabriel:**
+- Se os clássicos ainda trouxerem pop demais (S Club 7, Florida Georgia Line), dá para exigir mais Wikipedias para discos fora de rock, metal e jazz.
+- Se quer os aniversários diários rodando no Actions às 6h (hoje é a rotina do Codex no Mac).
+
+**Próxima ação sugerida para o Codex:**
+- A rotina das 6h vai usar o código novo (Wikidata + camadas). Conferir se o Mac alcança `query.wikidata.org`; se não alcançar, a edição sai sem as Wikipedias e o registro fica em `fontes_inacessiveis`.
+- Não sobrescrever `template/edicao.html` com a versão antiga.
+
+---
+
 ## 2026-12-03 22:25 — [claude]
 
 **Feito (o Codex estava sem cota até 04/12 02h16; o Gabriel pediu para refazer o dia de hoje):**

@@ -38310,7 +38310,10 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   const diaSemana = s => { const [a,m,d] = s.split("-").map(Number); return new Date(a, m-1, d).toLocaleDateString("pt-BR", {weekday:"long"}); };
   const duracao = s => { if (s == null) return ""; const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return h ? `${h}h${String(m).padStart(2,"0")}` : `${m}:${String(x).padStart(2,"0")}`; };
   function urlCapa(d) {
-    let u = d.capa_miniatura || d.capa; if (!u) return null;
+    let u = d.capa_miniatura || d.capa;
+    // Sem capa na edição escolhida: usa a capa do álbum (grupo de lançamentos) no Cover Art Archive.
+    const rg = d.mbid_release_group || (d.id_projeto || "").replace(/^mbrg-/, "");
+    if (!u) return rg ? `https://coverartarchive.org/release-group/${rg}/front-250` : null;
     if (u.startsWith("data:")) return u;
     u = u.replace(/^http:/, "https:");
     if (/coverartarchive\.org\/release\/[^/]+\/\d+\.(jpg|jpeg|png|gif)$/i.test(u)) u = u.replace(/\.(jpg|jpeg|png|gif)$/i, "-250.jpg");
