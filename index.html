@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aniversários de álbuns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#f6f3ec;--papel-2:#ede8dc;--tinta:#1b1a17;--tinta-2:#55514a;--tinta-3:#8a857b;--linha:#d9d2c3;--destaque:#8c2f1b;
+  --serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root{--papel:#151412;--papel-2:#1e1c19;--tinta:#ece7dc;--tinta-2:#b5ae9f;--tinta-3:#857f73;--linha:#34302a;--destaque:#e0866b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.55 var(--sans)}
+main{max-width:860px;margin:0 auto;padding:56px 24px 80px}
+.sobre{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--destaque)}
+h1{font:700 clamp(40px,7vw,68px)/1 var(--serif);letter-spacing:-.02em;margin:12px 0 14px}
+.intro{font:400 18px/1.55 var(--serif);color:var(--tinta-2);max-width:60ch;margin:0 0 36px}
+.hoje{display:block;text-decoration:none;color:inherit;border-top:3px double var(--tinta);border-bottom:1px solid var(--linha);padding:22px 0;margin-bottom:36px}
+.hoje small{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-3)}
+.hoje b{display:block;font:700 32px/1.15 var(--serif);margin:8px 0 4px}
+.hoje span{color:var(--destaque);font-weight:500}
+.hoje:hover b{color:var(--destaque)}
+h2{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--tinta-2);border-top:1px solid var(--tinta);padding-top:12px;margin:0 0 8px}
+ol{list-style:none;margin:0;padding:0}
+li a{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--linha);text-decoration:none;color:inherit}
+li a:hover{color:var(--destaque)}
+li .mono{font-family:var(--mono);font-size:13px;color:var(--tinta-3)}
+.aviso{color:var(--tinta-3);font-style:italic}
+footer{margin-top:48px;font-size:13px;color:var(--tinta-3)}
+</style>
+</head>
+<body>
+<main>
+  <div class="sobre">Edição diária · discografia documental · 1960–2019</div>
+  <h1>Aniversários de álbuns</h1>
+  <p class="intro">Os álbuns que fazem aniversário em cada dia do ano, de 1960 a 2019. Gerado toda manhã a partir do MusicBrainz, com capas do Cover Art Archive. Fonte única, sem segunda verificação.</p>
+  <div id="hoje"><p class="aviso">Procurando edições…</p></div>
+  <h2>Todas as edições</h2>
+  <ol id="lista"></ol>
+  <footer>Projeto de pesquisa de Gabriel, feito com Claude e Codex. Sem recomendações: todos os discos encontrados para o dia.</footer>
+</main>
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const extenso = s => { const [a,m,d] = s.split("-").map(Number); return new Date(a, m-1, d).toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long", year:"numeric"}); };
+  const hojeIso = iso(new Date());
+  // Procura as edições dos últimos 400 dias pelo caminho fixo edicoes/AAAA-MM-DD/index.html (sem precisar de lista mantida à mão)
+  const datas = Array.from({length:400}, (_, i) => { const d = new Date(); d.setDate(d.getDate() - i); return iso(d); });
+  const existe = d => fetch(`edicoes/${d}/index.html`, {method:"HEAD", cache:"no-store"}).then(r => r.ok).catch(() => false);
+  (async () => {
+    const achadas = [];
+    for (let i = 0; i < datas.length; i += 25) {
+      const lote = datas.slice(i, i + 25);
+      const res = await Promise.all(lote.map(existe));
+      lote.forEach((d, k) => res[k] && achadas.push(d));
+    }
+    const lista = document.getElementById("lista"), hoje = document.getElementById("hoje");
+    if (!achadas.length) { hoje.innerHTML = `<p class="aviso">Nenhuma edição encontrada.</p>`; return; }
+    const ultima = achadas[0];
+    hoje.innerHTML = `<a class="hoje" href="edicoes/${ultima}/index.html"><small>${ultima === hojeIso ? "Edição de hoje" : "Edição mais recente"}</small><b>${esc(extenso(ultima))}</b><span>Abrir edição →</span></a>`;
+    lista.innerHTML = achadas.map(d => `<li><a href="edicoes/${d}/index.html"><span>${esc(extenso(d))}</span><span class="mono">${d}</span></a></li>`).join("");
+  })();
+}
+</script>
+</body>
+</html>

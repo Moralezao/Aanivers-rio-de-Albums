@@ -1,5 +1,7 @@
 # Aniversários de álbuns
 
+**Site:** https://moralezao.github.io/Aanivers-rio-de-Albums/ (GitHub Pages, ramo main, raiz).
+
 **Modo vigente: SIMPLES**, por decisão do Gabriel em 01/12/2026. Gerar com `python3 pipeline/edicao_do_dia.py` (ou `--data AAAA-MM-DD`). Não usa dumps, servidor ou banco. Veja `pipeline/MODO_SIMPLES.md`; o estado antigo abaixo é histórico.
 
 Relatório diário, em português, dos álbuns (1960–2019) que fazem aniversário no dia. É um projeto de pesquisa documental: todos os discos elegíveis entram, nenhum é escolhido por gosto ou fama, e nenhum dado é inventado.

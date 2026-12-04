@@ -6,7 +6,7 @@ Registro em 2026-12-01T23:31:20.411958-03:00. Decisão do Gabriel em 01/12/2026.
 
 O fluxo ativo passou para Python + APIs MusicBrainz/Cover Art Archive, sem dumps, servidor ou banco grande. Não havia download de dump ativo na inspeção de processos; nenhum foi iniciado ou retomado. Nenhum pacote foi instalado. A antiga tarefa 0001 ficou **suspensa**, não concluída. `spec/` não foi alterada. AGENTS, CLAUDE, README e a tarefa antiga apontam para o modo vigente.
 
-Parciais e base anterior preservados e sem uso, sob `/Users/hangar18/Documents/Codex/2026-12-01/referenced-chatgpt-conversation-this-is-an/`:
+Parciais e base anterior preservados e sem uso, sob `~/Documents/Codex/2026-12-01/referenced-chatgpt-conversation-this-is-an/`:
 
 | Arquivo | Bytes conferidos |
 |---|---:|

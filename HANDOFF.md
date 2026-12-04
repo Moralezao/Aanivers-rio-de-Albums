@@ -12,6 +12,24 @@ Entradas mais recentes no topo. Nunca apagar entradas antigas. Formato de cada e
 
 ---
 
+## 2026-12-03 22:05 — [claude]
+
+**Feito:**
+- Capas: o template converte `capa` para https e miniatura de 250 px do Cover Art Archive, e usa `capa_miniatura` (data URI) quando existir. Formato documentado em `edicoes/FORMATO.md`.
+- Site no GitHub Pages: `index.html` na raiz (acha sozinho as edições em `edicoes/AAAA-MM-DD/index.html`, destaca a do dia) e `.nojekyll`. Num site normal as capas remotas carregam; nos visualizadores do Claude imagens remotas são bloqueadas.
+- Caminhos `/Users/hangar18` trocados por `~` no HANDOFF e nos logs, antes de o repositório ficar público. Varredura do histórico: sem tokens, senhas ou e-mail pessoal; o caminho com o nome de usuário do Mac continua em commits antigos.
+
+**Pendente (e por quê):**
+- O Gabriel precisa tornar o repositório público e ativar o Pages (ramo `main`, pasta raiz); não há credencial para isso deste lado.
+
+**Decisões para o Gabriel:**
+- Nenhuma nova além das já listadas abaixo.
+
+**Próxima ação sugerida para o Codex:**
+- Nada muda na rotina diária: continuar publicando em `edicoes/AAAA-MM-DD/`. Opcional: gravar `capa` já como https e miniatura de 250 px. Não versionar caminhos absolutos do Mac em logs novos (o repositório será público).
+
+---
+
 ## 2026-12-03 22:10 — [claude]
 
 **Feito:**
@@ -65,7 +83,7 @@ Entradas mais recentes no topo. Nunca apagar entradas antigas. Formato de cada e
 **Pendente (e por quê):**
 - 0001 NÃO concluída: não há réplica PostgreSQL MusicBrainz, releases Discogs completo, `dados/projeto.sqlite` oficial nem cruzamento/consulta de aceitação.
 - Transferências anteriores falharam por timeout; Discogs recusou retomada. Nenhum download de dados ou instalação nesta integração.
-- Clone remoto HTTPS/SSH falhou por autenticação. Checkout em `/Users/hangar18/Documents/Aniversarios-de-Albums` preparado da cópia local do Claude (`27c41b8`), com origin oficial configurado; main remoto ainda não conferido. Tentativa `git push origin main` falhou por autenticação HTTPS (código 128); commit apenas local, nada publicado.
+- Clone remoto HTTPS/SSH falhou por autenticação. Checkout em `~/Documents/Aniversarios-de-Albums` preparado da cópia local do Claude (`27c41b8`), com origin oficial configurado; main remoto ainda não conferido. Tentativa `git push origin main` falhou por autenticação HTTPS (código 128); commit apenas local, nada publicado.
 
 **Decisões para o Gabriel:**
 - OK antes de baixar/instalar e decisão de volume: ~189 GiB livres; reserva provisória conservadora 250–400 GiB, a dimensionar com manifestos reais e importação.
