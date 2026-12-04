@@ -135,6 +135,7 @@ def gerar_semana(client, fim, retry_waits=(), base=None):
         card['marcacoes'] = marcas + ([] if na_base else ['ARTISTA RELEVANTE'])
         card['generos'] = generos[:6]; card['generos_fonte'] = fonte; card['generos_base'] = na_base
         card['link_wikidata_wikipedia'] = relevante
+        card['artistas_mbid'] = ids_art
         card['idade'] = 0; card['redondo'] = False
         card['fontes_data'] = [{'nome': 'MusicBrainz — edição lançada nesta semana', 'classe': 'S', 'url': 'https://musicbrainz.org/release/' + seed['id']}]
         if incerta:
@@ -161,6 +162,8 @@ def gerar_semana(client, fim, retry_waits=(), base=None):
     E['lacunas'] = [{'escopo': 'Cobertura da API', 'descricao': 'Depende do cadastro no MusicBrainz: discos grandes costumam aparecer antes do lançamento; discos pequenos podem ser cadastrados dias depois e ficar de fora desta edição. Sem garantia de exaustividade. Não há confirmação A/B.', 'fontes_tentadas': ['MusicBrainz API']}]
     E['meta']['execucao_concluida'] = not falhas
     E['meta']['dias_com_falha'] = [d.isoformat() for d in sorted(falhas)]
+    from camadas import aplicar_camadas
+    aplicar_camadas(client, E)
     return E
 
 

@@ -264,3 +264,57 @@ class WikidataTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CamadasTests(unittest.TestCase):
+    def ficha(self, **kw):
+        base = {'id_projeto': 'x', 'ano': 2005, 'num_edicoes': 1, 'wikipedias': 0, 'nota_mb': None,
+                'generos_base': ['Rock'], 'marcacoes': [], 'suspeita_reedicao': False}
+        base.update(kw)
+        return base
+
+    def test_classico_por_epoca(self):
+        from camadas import camada_do_disco
+        self.assertEqual(camada_do_disco(self.ficha(ano=1984, wikipedias=3)), 'classico')
+        self.assertEqual(camada_do_disco(self.ficha(ano=2005, wikipedias=3)), 'generos')
+        self.assertEqual(camada_do_disco(self.ficha(ano=2005, wikipedias=8)), 'classico')
+        self.assertEqual(camada_do_disco(self.ficha(ano=2015, num_edicoes=10, generos_base=[])), 'classico')
+
+    def test_generos_precisa_de_sinal(self):
+        from camadas import camada_do_disco
+        self.assertEqual(camada_do_disco(self.ficha()), 'arquivo')
+        self.assertEqual(camada_do_disco(self.ficha(link_metallum='https://www.metal-archives.com/x')), 'generos')
+        self.assertEqual(camada_do_disco(self.ficha(ano=1985, num_edicoes=2)), 'generos')
+        self.assertEqual(camada_do_disco(self.ficha(num_edicoes=4, generos_base=[])), 'arquivo')
+
+    def test_reedicao_vai_para_o_arquivo(self):
+        from camadas import camada_do_disco
+        self.assertEqual(camada_do_disco(self.ficha(ano=2015, wikipedias=16, suspeita_reedicao=True)), 'arquivo')
+
+    def test_aplicar_camadas_usa_wikidata_e_escolhe_disco_do_dia(self):
+        from camadas import aplicar_camadas
+
+        class C:
+            def get(self, url, missing_ok=False):
+                return {'results': {'bindings': [
+                    {'item': {'value': 'http://www.wikidata.org/entity/Q1'}, 'n': {'value': '40'}, 'ano': {'value': '1964'}},
+                    {'item': {'value': 'http://www.wikidata.org/entity/Q2'}, 'n': {'value': '16'}, 'ano': {'value': '1979'}}]}}
+        E = {'meta': {}, 'outros': [{}], 'discos': [
+            self.ficha(id_projeto='a', ano=1964, link_wikidata_wikipedia='https://www.wikidata.org/wiki/Q1', num_edicoes=44),
+            self.ficha(id_projeto='b', ano=2015, link_wikidata_wikipedia='https://www.wikidata.org/wiki/Q2', num_edicoes=28),
+            self.ficha(id_projeto='c')]}
+        aplicar_camadas(C(), E)
+        camadas = {d['id_projeto']: d['camada'] for d in E['discos']}
+        self.assertEqual(camadas, {'a': 'classico', 'b': 'arquivo', 'c': 'arquivo'})
+        self.assertTrue(E['discos'][1]['suspeita_reedicao'])
+        self.assertEqual(E['disco_do_dia']['id_projeto'], 'a')
+        self.assertEqual(E['camadas']['arquivo'], 3)
+
+
+class CamadasLancamentoTests(unittest.TestCase):
+    def test_destaque_da_semana_pelo_artista(self):
+        from camadas import camada_lancamento
+        self.assertEqual(camada_lancamento({'wikipedias_artista': 6, 'generos_base': ['Rock']}), 'classico')
+        self.assertEqual(camada_lancamento({'wikipedias_artista': 6, 'generos_base': []}), 'arquivo')
+        self.assertEqual(camada_lancamento({'wikipedias_artista': 20, 'generos_base': []}), 'classico')
+        self.assertEqual(camada_lancamento({'wikipedias_artista': 0, 'generos_base': ['Metal']}), 'generos')

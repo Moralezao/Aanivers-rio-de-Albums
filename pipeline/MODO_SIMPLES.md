@@ -52,3 +52,16 @@ Referência de campos e sintaxe de busca: https://musicbrainz.org/doc/MusicBrain
 
 - **Wikidata como complemento de datas.** A auditoria mostrou clássicos que o MusicBrainz só data pelo ano (ex.: *Five Live Yardbirds*, 1964). O gerador agora consulta o Wikidata (álbuns com data de publicação de precisão de dia neste dia, com ID do MusicBrainz). Os que o MusicBrainz não trouxe entram como candidatos, com a etiqueta **DATA WIKIDATA** e a data do MusicBrainz anotada em "conflitos". Coletâneas e trilhas continuam fora (mesmo filtro de tipo). Se o Wikidata estiver fora do ar, a edição sai só com o MusicBrainz e a falha fica registrada.
 - **Primeiro lançamento mundial entra na lista.** Quando o disco saiu primeiro em outro país e só depois no país do artista (ex.: *December's Children*, lançado só nos EUA em 1965), ele entra com **DATA MUNDIAL** em vez de ir para "Discos históricos".
+
+## Site novo e camadas (Gabriel, 04/12/2026, 02h48)
+
+Pedido: "o design do site tá muito ruim e pouco intuitivo"; "muito disco que não dou a mínima está dando lugar para discos realmente históricos". Escolhas do Gabriel: página com **clássicos + seus gêneros**, clássicos em **grade de capas**.
+
+- `pipeline/camadas.py` grava em cada ficha `wikipedias` (sitelinks do Wikidata), `suspeita_reedicao` e `camada`:
+  - **clássico**: 3+ Wikipedias ou 5+ edições (antes de 1990); 5+ ou 8+ (anos 90); 8+ ou 10+ (2000 em diante); ou nota 3,5+ com 10+ votos;
+  - **seus gêneros**: gênero da lista e algum sinal (2+ Wikipedias, 4+ edições, 2+ votos, Metal Archives; antes de 1990, qualquer sinal);
+  - **arquivo**: o resto, mais "Outros". Reedição detectada pelo ano do Wikidata vai para o arquivo.
+  - Lançamentos da semana: destaque = artista em 5+ Wikipedias (15+ se fora dos seus gêneros).
+- O disco do dia é escolhido entre os clássicos e passa a contar as Wikipedias.
+- `template/edicao.html` foi reescrito: disco do dia, grade de clássicos, lista dos seus gêneros por década com filtro, arquivo recolhido com busca, ficha em janela com links para ouvir. Sem régua de cobertura, painéis e tabelas técnicas; conferência e critérios ficam no rodapé.
+- Workflow **Camadas** reclassifica edições já geradas sem refazer a busca no MusicBrainz.

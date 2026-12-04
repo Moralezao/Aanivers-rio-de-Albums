@@ -6,188 +6,121 @@
 <title>Aniversários de álbuns</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --papel:#f6f3ec; --papel-2:#ede8dc; --tinta:#1b1a17; --tinta-2:#55514a; --tinta-3:#8a857b;
-  --linha:#d9d2c3; --destaque:#8c2f1b; --destaque-claro:#f1ddd5; --ok:#2f5d3a; --alerta:#8a6a12;
-  --serif:"Fraunces", Georgia, "Times New Roman", serif;
-  --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --d60:#6b4e2e; --d70:#8c5a1b; --d80:#2b5a6b; --d90:#4b4a7a; --d00:#3f6b45; --d10:#7a3b55;
+  --fundo:#f6f3ec; --fundo-2:#ece7db; --cartao:#fffdf8; --tinta:#1b1a17; --tinta-2:#55514a; --tinta-3:#8a857b;
+  --linha:#ddd6c7; --destaque:#9a3412; --destaque-2:#fde8dc;
+  --serif:"Fraunces", Georgia, serif; --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-[data-tema="escuro"]{
-  --papel:#151412; --papel-2:#1e1c19; --tinta:#ece7dc; --tinta-2:#b5ae9f; --tinta-3:#857f73;
-  --linha:#34302a; --destaque:#e0866b; --destaque-claro:#3a221a; --ok:#8fc49a; --alerta:#d9b45a;
-}
+@media (prefers-color-scheme:dark){:root{
+  --fundo:#141311; --fundo-2:#1d1b18; --cartao:#201e1a; --tinta:#eee9de; --tinta-2:#b7b0a2; --tinta-3:#857f73;
+  --linha:#35312b; --destaque:#f0936f; --destaque-2:#3a2219;
+}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-.disco-dia{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start;padding:26px;background:var(--papel-2);border-radius:3px;border-left:4px solid var(--destaque)}
-@media (max-width:640px){.disco-dia{grid-template-columns:1fr}}
-.disco-dia h3{font:700 34px/1.05 var(--serif);margin:6px 0 4px;letter-spacing:-.01em}
-.disco-dia .artista{font:500 18px/1.3 var(--sans);margin-bottom:10px}
-.disco-dia ul{margin:10px 0 0;padding-left:18px;font-size:14px;color:var(--tinta-2)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 4px}
-.chip{font:500 12px/1 var(--sans);padding:6px 9px;border:1px solid var(--linha);border-radius:99px;background:transparent;color:var(--tinta-2);cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
-.chip .mono{color:inherit;opacity:.7;margin-left:4px}
-.grupo-pend{border-top:1px solid var(--linha);padding:12px 0}
-.grupo-pend>summary{cursor:pointer;font-size:15px;list-style:none}
-.grupo-pend>summary::before{content:"+ ";font-family:var(--mono);color:var(--tinta-3)}
-.grupo-pend[open]>summary::before{content:"– "}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--papel);color:var(--tinta);font:15.5px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration-color:var(--tinta-3);text-underline-offset:2px}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
 a:hover{color:var(--destaque)}
-.mono{font-family:var(--mono);font-size:.86em}
-.mudo{color:var(--tinta-2)}
-.vazio{color:var(--tinta-3);font-style:italic}
+.pagina{max-width:1100px;margin:0 auto;padding:0 20px 80px}
 
-/* Estrutura */
-.pagina{display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px;max-width:1320px;margin:0 auto;padding:0 32px 96px}
-@media (max-width:980px){.pagina{grid-template-columns:1fr;gap:0;padding:0 18px 64px}}
-.lateral{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:32px 0}
-@media (max-width:980px){.lateral{position:static;max-height:none;padding:12px 0;border-bottom:1px solid var(--linha)}}
-.lateral h2{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-3);margin:22px 0 10px}
-.lateral ol{list-style:none;margin:0;padding:0}
-.lateral li a{display:flex;justify-content:space-between;padding:4px 0;text-decoration:none;color:var(--tinta-2);font-size:13.5px}
-.lateral li a:hover{color:var(--destaque)}
-.lateral li a .mono{color:var(--tinta-3)}
-@media (max-width:980px){.lateral ol{display:flex;flex-wrap:wrap;gap:4px 14px}.lateral h2{margin-top:10px}}
-
-/* Cabeçalho */
-.aviso-exemplo{background:var(--alerta);color:#fff;font:600 13px/1.4 var(--sans);padding:10px 16px;text-align:center;letter-spacing:.02em}
-header.cabeca{padding:44px 0 26px;border-bottom:3px double var(--tinta)}
-.sobretitulo{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--destaque)}
-h1{font:700 clamp(40px,6vw,74px)/0.98 var(--serif);letter-spacing:-.02em;margin:12px 0 10px}
-.data-edicao{font:400 22px/1.3 var(--serif);color:var(--tinta-2)}
-.linha-status{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px;font-size:13.5px;color:var(--tinta-2)}
-.selo-status{font:600 11px/1 var(--sans);letter-spacing:.12em;padding:6px 9px;border:1.5px solid currentColor;border-radius:2px}
-.selo-status.parcial{color:var(--alerta)} .selo-status.completa{color:var(--ok)}
-.acoes-topo{margin-left:auto;display:flex;gap:8px}
-button,.botao{font:500 12.5px/1 var(--sans);background:transparent;color:var(--tinta);border:1px solid var(--linha);padding:8px 11px;border-radius:3px;cursor:pointer}
-button:hover,.botao:hover{border-color:var(--tinta-2)}
-.abertura-texto{font:400 18px/1.55 var(--serif);max-width:68ch;margin:22px 0 0;color:var(--tinta)}
+/* Topo */
+.topo{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--linha);font-size:14px}
+.topo a{text-decoration:none;color:var(--tinta-2);font-weight:500}
+.marca{font:700 15px/1 var(--serif);letter-spacing:.01em;color:var(--tinta)!important}
+header.dia{padding:36px 0 8px}
+header.dia h1{font:700 clamp(38px,7vw,64px)/1 var(--serif);letter-spacing:-.02em;margin:0}
+header.dia p{margin:10px 0 0;color:var(--tinta-2);font-size:17px;max-width:60ch}
+.alerta{margin:18px 0 0;padding:12px 14px;border-radius:8px;background:var(--destaque-2);color:var(--tinta);font-size:14px}
 
 /* Seções */
-section{padding:40px 0 8px}
-h2.secao{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--tinta-2);border-top:1px solid var(--tinta);padding-top:12px;margin:0 0 22px;display:flex;justify-content:space-between;gap:12px}
-h2.secao .mono{letter-spacing:0;text-transform:none;color:var(--tinta-3);font-weight:400}
+section{margin-top:44px}
+.secao{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.secao h2{font:700 26px/1.1 var(--serif);margin:0}
+.secao .conta{color:var(--tinta-3);font-size:14px}
+.secao p{margin:4px 0 0;color:var(--tinta-2);font-size:14px;flex-basis:100%}
 
-/* Régua de cobertura */
-.regua{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-@media (max-width:700px){.regua{grid-template-columns:repeat(2,1fr)}}
-.regua-decada h3{font:600 13px/1 var(--serif);margin:0 0 6px;display:flex;justify-content:space-between}
-.regua-decada h3 .mono{color:var(--tinta-3);font-weight:400}
-.regua-anos{display:grid;grid-template-columns:repeat(10,1fr);gap:2px}
-.ano-celula{aspect-ratio:1/1.6;border-radius:1px;background:var(--papel-2);position:relative;cursor:default;border:none;padding:0}
-.ano-celula:focus-visible{outline:2px solid var(--destaque);outline-offset:1px}
-.regua-legenda{display:flex;gap:16px;align-items:center;font-size:12px;color:var(--tinta-3);margin-top:12px;flex-wrap:wrap}
-.regua-legenda span.amostra{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:4px}
-.dica{position:fixed;z-index:20;pointer-events:none;background:var(--tinta);color:var(--papel);font:12px/1.45 var(--mono);padding:8px 10px;border-radius:3px;white-space:pre;opacity:0;transition:opacity .1s}
+/* Disco do dia */
+.destaque{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center;background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:22px;cursor:pointer}
+@media (max-width:640px){.destaque{grid-template-columns:1fr;padding:16px}}
+.destaque .rotulo{font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--destaque)}
+.destaque h3{font:700 clamp(28px,4.5vw,42px)/1.05 var(--serif);margin:10px 0 6px}
+.destaque .artista{font-size:20px;font-weight:500}
+.destaque .info{color:var(--tinta-2);margin-top:8px}
+.destaque ul{margin:14px 0 0;padding-left:18px;color:var(--tinta-2);font-size:14px}
 
-/* Estatísticas */
-.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:1px solid var(--linha);border-left:1px solid var(--linha)}
-.numero{padding:16px 16px 14px;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha)}
-.numero b{display:block;font:600 30px/1.1 var(--serif)}
-.numero span{font-size:12.5px;color:var(--tinta-2)}
+/* Capas */
+.capa{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--fundo-2)}
+.capa img{width:100%;height:100%;object-fit:cover;display:block}
+.capa .sem{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font:700 22px/1.1 var(--serif);color:var(--tinta-3)}
+.selo-idade{position:absolute;left:8px;top:8px;background:var(--destaque);color:#fff;font:600 12px/1 var(--sans);padding:5px 7px;border-radius:99px}
 
-/* Filtros */
-.filtros{position:sticky;top:0;z-index:5;background:var(--papel);padding:12px 0;border-bottom:1px solid var(--linha);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.filtros input,.filtros select{font:13px var(--sans);background:var(--papel);color:var(--tinta);border:1px solid var(--linha);border-radius:3px;padding:7px 9px}
-.filtros input{flex:1 1 200px;min-width:160px}
-.filtros .contagem{font-size:12.5px;color:var(--tinta-3);margin-left:auto}
-@media (max-width:700px){.filtros{position:static}}
+/* Grade de clássicos */
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:22px 18px}
+@media (max-width:480px){.grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}}
+.grade{align-items:start}
+.item{display:flex;flex-direction:column;justify-content:flex-start;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.item .t{font-weight:600;margin-top:8px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .a{color:var(--tinta-2);font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.item .m{color:var(--tinta-3);font-size:13px;margin-top:2px}
+.item:hover .t{color:var(--destaque)}
 
-/* Décadas */
-.decada-cabeca{display:flex;align-items:baseline;gap:16px;border-top:3px solid var(--cor-decada,var(--tinta));padding-top:12px;margin-bottom:6px}
-.decada-cabeca h2{font:700 44px/1 var(--serif);margin:0;letter-spacing:-.02em}
-.decada-cabeca .mono{color:var(--tinta-3)}
-.ano-titulo{font:600 18px/1 var(--serif);color:var(--tinta-2);margin:28px 0 12px;display:flex;align-items:center;gap:12px}
-.ano-titulo::after{content:"";flex:1;height:1px;background:var(--linha)}
+/* Lista dos seus gêneros */
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+select,input[type=search]{font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--linha);border-radius:8px;background:var(--cartao);color:var(--tinta)}
+input[type=search]{flex:1;min-width:200px}
+.decada{font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-3);margin:22px 0 4px}
+.linha{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:8px 0;border:0;border-bottom:1px solid var(--linha);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.linha .capa{border-radius:5px}
+.linha .capa .sem{font-size:13px}
+.linha .t{font-weight:600;line-height:1.3}
+.linha .t span{font-weight:400;color:var(--tinta-2)}
+.linha .m{color:var(--tinta-3);font-size:13.5px}
+.linha:hover .t{color:var(--destaque)}
+.tag{display:inline-block;font:600 10.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;border-radius:4px;background:var(--fundo-2);color:var(--tinta-2);margin-left:6px;vertical-align:1px}
 
-/* Fichas */
-.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-@media (max-width:1100px){.grade{grid-template-columns:1fr}}
-.ficha{display:grid;grid-template-columns:160px minmax(0,1fr);gap:18px;padding:18px;background:var(--papel-2);border-radius:3px}
-@media (max-width:520px){.ficha{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:14px}}
-.capa{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:var(--linha);border-radius:1px}
-.capa-vazia{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;background:var(--linha);color:var(--tinta-2);text-align:center;padding:10px;border-radius:1px}
-.capa-vazia b{font:700 32px/1 var(--serif)}
-.capa-vazia span{font-size:10.5px;margin-top:6px;letter-spacing:.06em;text-transform:uppercase}
-.ficha-topo{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.etiqueta{font:600 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:4px 6px;border:1px solid var(--tinta-3);color:var(--tinta-2);border-radius:2px}
-.etiqueta.grau-A{border-color:var(--ok);color:var(--ok)}
-.etiqueta.grau-B{border-color:var(--tinta-2)}
-.etiqueta.redondo{background:var(--destaque);border-color:var(--destaque);color:#fff}
-.ficha h3{font:600 22px/1.15 var(--serif);margin:0;letter-spacing:-.01em}
-.ficha .original{font:400 14px/1.3 var(--serif);color:var(--tinta-2);margin-top:2px}
-.ficha .artista{font:500 15px/1.3 var(--sans);margin:4px 0 8px}
-.ficha .quando{font-size:13.5px;color:var(--tinta-2)}
-.duracao{display:flex;align-items:center;gap:10px;margin:12px 0 10px}
-.duracao b{font:500 19px/1 var(--mono);min-width:62px}
-.barra{flex:1;height:6px;background:var(--linha);border-radius:3px;position:relative;overflow:hidden}
-.barra i{position:absolute;inset:0 auto 0 0;background:var(--tinta);border-radius:3px}
-.barra.alem i{background:var(--destaque)}
-.duracao small{font-size:11.5px;color:var(--tinta-3)}
-dl.meta{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0 0;font:12.5px/1.45 var(--mono)}
-dl.meta dt{color:var(--tinta-3)}
-dl.meta dd{margin:0;word-break:break-word}
-.generos{font-size:13px;color:var(--tinta-2);margin-top:8px}
-.contexto{grid-column:1/-1;font:400 15px/1.6 var(--serif);margin:4px 0 0}
-.contexto p{margin:0 0 8px}
-.contexto sup{font:500 10px var(--mono);color:var(--tinta-3)}
-.rodape-ficha{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;align-items:center;border-top:1px solid var(--linha);padding-top:10px}
-.rodape-ficha .links a{margin-right:12px}
-details{grid-column:1/-1;font-size:13px;border-top:1px solid var(--linha);padding-top:8px}
-details summary{cursor:pointer;color:var(--tinta-2);font-weight:500;list-style:none}
-details summary::before{content:"+ ";font-family:var(--mono)}
-details[open] summary::before{content:"– "}
-details ul{margin:8px 0 2px;padding-left:18px}
-.apontar{font-size:12px;padding:5px 8px}
-.form-apontar{grid-column:1/-1;display:none;gap:8px;flex-direction:column;background:var(--papel);padding:10px;border:1px solid var(--linha);border-radius:3px}
-.form-apontar.aberto{display:flex}
-.form-apontar textarea,.form-apontar select{font:13px var(--sans);background:var(--papel);color:var(--tinta);border:1px solid var(--linha);padding:6px}
-.sem-resultado{padding:18px;background:var(--papel-2);border-radius:3px;color:var(--tinta-2)}
+/* Arquivo */
+details.arquivo{margin-top:44px;border-top:1px solid var(--linha);padding-top:18px}
+details.arquivo>summary{cursor:pointer;font:700 22px/1.2 var(--serif);list-style:none}
+details.arquivo>summary::-webkit-details-marker{display:none}
+details.arquivo>summary::before{content:"▸ ";color:var(--tinta-3)}
+details.arquivo[open]>summary::before{content:"▾ "}
+details.arquivo>summary small{font:400 14px var(--sans);color:var(--tinta-3);margin-left:6px}
+.compacta{list-style:none;margin:12px 0 0;padding:0}
+.compacta li{padding:6px 0;border-bottom:1px solid var(--linha);font-size:14.5px}
+.compacta li .ano{display:inline-block;width:3.2em;color:var(--tinta-3);font-variant-numeric:tabular-nums}
+.compacta li .g{color:var(--tinta-3)}
+.mais{margin-top:12px;font:inherit;padding:9px 14px;border-radius:8px;border:1px solid var(--linha);background:var(--cartao);color:var(--tinta);cursor:pointer}
 
-/* Listas e tabelas */
-.lista-compacta{list-style:none;padding:0;margin:0;columns:2;column-gap:36px}
-@media (max-width:700px){.lista-compacta{columns:1}}
-.lista-compacta li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--linha);font-size:14px}
-.lista-compacta li .mono{color:var(--tinta-3)}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{text-align:left;font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-3);padding:8px 8px 8px 0;border-bottom:1px solid var(--tinta)}
-td{padding:7px 8px 7px 0;border-bottom:1px solid var(--linha);vertical-align:top}
-td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
-.paineis{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
-.painel h3{font:600 17px/1.2 var(--serif);margin:0 0 10px}
-.indisponivel{font-size:13.5px;color:var(--tinta-3);font-style:italic}
-.destaques{counter-reset:d;display:grid;gap:22px;max-width:78ch}
-.destaque{counter-increment:d;display:grid;grid-template-columns:44px 1fr;gap:6px 14px}
-.destaque::before{content:counter(d);font:700 38px/1 var(--serif);color:var(--destaque)}
-.destaque h3{font:600 20px/1.2 var(--serif);margin:0}
-.destaque p{font:400 16px/1.6 var(--serif);margin:6px 0 0;grid-column:2}
-footer{margin-top:56px;border-top:3px double var(--tinta);padding-top:16px;font-size:12.5px;color:var(--tinta-3)}
+/* Rodapé */
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--linha);color:var(--tinta-2);font-size:14px}
+footer details{margin:8px 0}
+footer summary{cursor:pointer;font-weight:600;color:var(--tinta)}
+footer ul{padding-left:18px}
 
-/* Impressão */
-@media print{
-  .lateral,.filtros,.acoes-topo,.apontar,.form-apontar,.dica{display:none!important}
-  .pagina{display:block;padding:0}
-  body{background:#fff;color:#000;font-size:10.5pt}
-  .ficha{break-inside:avoid;background:none;border:1px solid #ccc}
-  .grade{grid-template-columns:1fr 1fr}
-  details{display:block} details>*{display:block}
-  section{padding-top:18px}
-}
+/* Ficha (janela) */
+dialog{border:0;border-radius:14px;padding:0;max-width:640px;width:calc(100% - 24px);background:var(--cartao);color:var(--tinta);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.ficha{display:grid;grid-template-columns:180px minmax(0,1fr);gap:20px;padding:22px}
+@media (max-width:560px){.ficha{grid-template-columns:1fr}.ficha .capa{max-width:240px}}
+.ficha h3{font:700 28px/1.1 var(--serif);margin:0 0 4px}
+.ficha .artista{font-size:18px;font-weight:500}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:14px 0 0;font-size:14px}
+.ficha dt{color:var(--tinta-3)}
+.ficha dd{margin:0}
+.ficha .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ficha .links a{font-size:14px;padding:7px 11px;border:1px solid var(--linha);border-radius:99px;text-decoration:none}
+.ficha .obs{font-size:13px;color:var(--tinta-2);margin-top:12px}
+.fechar{position:absolute;right:10px;top:8px;border:0;background:none;font-size:26px;line-height:1;color:var(--tinta-3);cursor:pointer}
 </style>
 </head>
 <body>
-<div id="aviso"></div>
 <div class="pagina">
-  <nav class="lateral" id="lateral" aria-label="Índice"></nav>
-  <main id="principal"><p class="vazio" style="padding:40px 0">Carregando edição…</p></main>
+  <nav class="topo"><a class="marca" id="link-inicio" href="../../index.html">Aniversários de álbuns</a><a id="link-todas" href="../../index.html">Todas as edições</a></nav>
+  <div id="app"><p style="padding:40px 0;color:var(--tinta-3)">Carregando edição…</p></div>
 </div>
-<div class="dica" id="dica" role="tooltip"></div>
+<dialog id="janela"><div style="position:relative"><button class="fechar" aria-label="Fechar" onclick="this.closest('dialog').close()">×</button><div id="janela-corpo"></div></div></dialog>
 
 <!-- O pipeline embute aqui o edicao.json. Para testes, use ?dados=caminho.json -->
 <script id="dados-edicao" type="application/json">{
@@ -9119,445 +9052,217 @@ footer{margin-top:56px;border-top:3px double var(--tinta);padding-top:16px;font-
 </script>
 
 <script>
-(function(){
-"use strict";
-
-/* ---------- utilidades ---------- */
-const $ = (s, el=document) => el.querySelector(s);
-const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const NC = '<span class="vazio">não consultado</span>';
-const val = v => (v === null || v === undefined || v === "") ? NC : esc(v);
-const CORES_DECADA = {1960:"var(--d60)",1970:"var(--d70)",1980:"var(--d80)",1990:"var(--d90)",2000:"var(--d00)",2010:"var(--d10)"};
-const DECADAS = [1960,1970,1980,1990,2000,2010];
-const REDONDOS = new Set([10,20,25,30,40,50,60]);
-const PAISES = (()=>{ try { return new Intl.DisplayNames(["pt-BR"],{type:"region"}); } catch(e){ return null; } })();
-const nomePais = c => { if(!c) return null; try { return PAISES ? PAISES.of(c) : c; } catch(e){ return c; } };
-
-function dataExtenso(iso){
-  if(!iso) return null;
-  const [a,m,d] = iso.split("-").map(Number);
-  if(!d) return iso;
-  return new Date(Date.UTC(a,m-1,d)).toLocaleDateString("pt-BR",{timeZone:"UTC",day:"numeric",month:"long",year:"numeric"});
-}
-function fmtDuracao(s){
-  if(s === null || s === undefined) return null;
-  s = Math.round(s); // apresentação em segundos; JSON preserva milissegundos
-  const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), ss = s%60;
-  const p = n => String(n).padStart(2,"0");
-  return h ? `${h}:${p(m)}:${p(ss)}` : `${p(m)}:${p(ss)}`;
-}
-/* capa_miniatura (data URI) tem prioridade; senão Cover Art Archive em https e miniatura de 250 px */
-function urlCapa(d){
-  if (/^data:image\//.test(d.capa_miniatura || "")) return d.capa_miniatura;
-  if (!d.capa) return null;
-  return String(d.capa).replace(/^http:\/\//i, "https://").replace(/^(https:\/\/coverartarchive\.org\/release\/[0-9a-f-]+\/\d+)\.(jpe?g|png|gif)$/i, "$1-250.jpg");
-}
-function iniciais(t){ return (t||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase(); }
-
-/* ---------- carregamento ---------- */
-async function carregar(){
-  const embutido = $("#dados-edicao").textContent.trim();
-  if(embutido) return JSON.parse(embutido);
-  const param = new URLSearchParams(location.search).get("dados");
-  const url = param || "edicao.json";
-  const r = await fetch(url);
-  if(!r.ok) throw new Error(`Não foi possível carregar ${url} (${r.status})`);
-  return r.json();
-}
-
-/* ---------- tema ---------- */
-function aplicarTema(t){ document.documentElement.setAttribute("data-tema", t); }
-let tema = "claro";
-try { tema = localStorage.getItem("aa-tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro"); } catch(e){}
-aplicarTema(tema);
-
-/* ---------- render ---------- */
-let modoSimples = false, modoLanc = false;
-function render(E){
-  const meta = E.meta || {};
-  modoSimples = meta.status === "SIMPLIFICADA";
-  modoLanc = meta.tipo === "lancamentos";
-  const per = meta.periodo || {};
-  const periodoExtenso = modoLanc && per.inicio ? `${dataExtenso(per.inicio).replace(/ de \d{4}$/, "")} a ${dataExtenso(per.fim)}` : "";
-  const discos = (E.discos || []).slice().sort((a,b)=> (a.data||"").localeCompare(b.data||"") || (a.artista||"").localeCompare(b.artista||""));
-  const anoEdicao = Number((meta.data||"").slice(0,4));
-  discos.forEach(d => {
-    d.ano = d.ano || Number((d.data||"").slice(0,4));
-    d.idade = d.idade ?? (anoEdicao ? anoEdicao - d.ano : null);
-    d.redondo = d.redondo ?? REDONDOS.has(d.idade);
-    d.decada = Math.floor(d.ano/10)*10;
-  });
-  document.title = modoLanc ? `Lançamentos da semana — ${periodoExtenso}` : `Aniversários de álbuns — ${meta.data_extenso || dataExtenso(meta.data) || ""}`;
-
-  if(meta.exemplo) $("#aviso").innerHTML = '<div class="aviso-exemplo">ARQUIVO DE EXEMPLO — todos os discos, datas, números e textos desta página são fictícios e servem só para testar o visual.</div>';
-
-  const est = E.estatisticas || {};
-  const confirmados = modoSimples ? discos.length : (est.confirmados ?? discos.length);
-  const durTotal = est.duracao_total_segundos ?? discos.reduce((s,d)=>s+(d.duracao_segundos||0),0);
-  const ate35 = discos.filter(d => d.duracao_segundos != null && d.duracao_segundos <= 35*60);
-  const acima60 = discos.filter(d => d.duracao_segundos != null && d.duracao_segundos > 60*60);
-  const redondos = discos.filter(d => d.redondo);
-
-  const partes = [];
-
-  /* Abertura */
-  partes.push(`
-  <header class="cabeca" id="topo">
-    <div class="sobretitulo">${modoLanc ? "Edição semanal · álbuns novos · sábado a sexta" : "Edição diária · discografia documental · 1960–2019"}</div>
-    <h1>${modoLanc ? "Lançamentos da semana" : "Aniversários de álbuns"}</h1>
-    <div class="data-edicao">${esc(modoLanc ? periodoExtenso : (meta.data_extenso || dataExtenso(meta.data) || ""))}</div>
-    <p class="mono" style="margin:8px 0 0"><a href="../../index.html">← todas as edições</a></p>
-    <div class="linha-status">
-      <span class="selo-status ${meta.status === "COMPLETA" ? "completa" : "parcial"}">${esc(meta.status || "PARCIAL")}</span>
-      ${meta.motivo_parcial ? `<span>${esc(meta.motivo_parcial)}</span>` : ""}
-      ${(meta.anos_com_falha||[]).length ? `<strong>Consultas com falha: ${meta.anos_com_falha.map(esc).join(", ")}</strong>` : ""}
-      ${meta.conferencia ? (meta.conferencia.ok ? `<span>Conferência: os ${meta.conferencia.candidatos} candidatos estão contabilizados (${meta.conferencia.na_lista} na lista, ${meta.conferencia.outros} em outros, ${(meta.conferencia.fora_com_motivo||0) + (meta.conferencia.reedicoes||0)} fora com motivo)</span>` : `<strong>Conferência falhou: há candidatos sem destino</strong>`) : ""}
-      <span class="mono">spec ${esc(meta.versao_spec || "?")} · gerada ${esc(meta.gerada_em || "?")}</span>
-      <span class="acoes-topo">
-        <button type="button" id="bt-csv">Baixar CSV</button>
-        <button type="button" id="bt-tema">${tema === "escuro" ? "Tema claro" : "Tema escuro"}</button>
-      </span>
-    </div>
-    ${E.abertura ? `<p class="abertura-texto">${esc(E.abertura)}</p>` : ""}
-  </header>`);
-
-  /* Disco do dia: critério objetivo calculado pelo gerador */
-  const dd = E.disco_do_dia && discos.find(d => d.id_projeto === E.disco_do_dia.id_projeto);
-  if (dd) {
-    const cu = urlCapa(dd);
-    partes.push(`<section id="disco-do-dia"><h2 class="secao">${modoLanc ? "Disco da semana" : "Disco do dia"} <span class="mono">critério objetivo · ver abaixo</span></h2>
-      <div class="disco-dia">
-        <div>${cu ? `<img class="capa" src="${esc(cu)}" alt="Capa de ${esc(dd.titulo)}, ${esc(dd.artista)}" width="220" height="220" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="capa-vazia" hidden><b>${esc(iniciais(dd.titulo))}</b><span>capa não carregou</span></div>` : `<div class="capa-vazia"><b>${esc(iniciais(dd.titulo))}</b><span>capa não disponível</span></div>`}</div>
-        <div>
-          <div class="ficha-topo">${(dd.marcacoes||[]).map(m=>`<span class="etiqueta">${esc(m)}</span>`).join("")}${dd.redondo ? `<span class="etiqueta redondo">${dd.idade} anos</span>` : ""}</div>
-          <h3><a href="#${esc(dd.id_projeto)}" style="text-decoration:none">${esc(dd.titulo)}</a></h3>
-          <div class="artista">${esc(dd.artista)}</div>
-          <div class="quando">${esc(dataExtenso(dd.data))}${modoLanc ? "" : ` · ${dd.idade} anos`} · ${esc(nomePais(dd.pais_lancamento) || "país não documentado")}${dd.duracao_segundos != null ? ` · ${fmtDuracao(dd.duracao_segundos)}` : ""}</div>
-          ${(dd.generos||[]).length ? `<div class="generos">${dd.generos.map(esc).join(" · ")}</div>` : ""}
-          <ul>${(E.disco_do_dia.motivos||[]).map(m=>`<li>${esc(m)}</li>`).join("")}</ul>
-          <p class="mudo" style="font-size:12px;margin:10px 0 0">${esc(E.disco_do_dia.criterio || "")}</p>
-        </div>
-      </div></section>`);
+(async () => {
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  async function carregar() {
+    const param = new URLSearchParams(location.search).get("dados");
+    const embutido = document.getElementById("dados-edicao").textContent.trim();
+    if (!param && embutido) return JSON.parse(embutido);
+    const r = await fetch(param || "edicao.json");
+    return r.json();
   }
-
-  /* Cobertura */
-  const cob = new Map((E.cobertura || []).map(c => [c.ano, modoSimples ? {...c, confirmados:c.incluidos || 0} : c]));
-  const maxConf = Math.max(1, ...[...cob.values()].map(c => c.confirmados || 0));
-  if (modoLanc) {
-    const maxD = Math.max(1, ...(E.cobertura||[]).map(c => (c.incluidos||0)));
-    partes.push(`<section id="cobertura"><h2 class="secao">Por dia <span class="mono">incluídos · outros</span></h2><table><tbody>${(E.cobertura||[]).map(c => `<tr><td style="width:150px"><a href="#dia-${esc(c.dia)}">${esc(c.dia_semana)}</a> <span class="mono mudo">${esc(c.dia.slice(8))}/${esc(c.dia.slice(5,7))}</span></td><td><div class="barra" style="height:10px"><i style="width:${Math.round((c.incluidos||0)/maxD*100)}%"></i></div></td><td class="num">${c.consulta_concluida === false ? "consulta falhou" : `${c.incluidos} · ${c.outros}`}</td></tr>`).join("")}</tbody></table></section>`);
-  } else
-  partes.push(`<section id="cobertura"><h2 class="secao">Cobertura por ano <span class="mono">${modoSimples ? "incluídos · fonte única" : "confirmados A/B"} · passe o cursor para detalhes</span></h2><div class="regua">` +
-    DECADAS.map(dec => {
-      let soma = 0;
-      const celulas = Array.from({length:10},(_,i)=>{
-        const ano = dec+i, c = cob.get(ano) || {ano, candidatos:null, confirmados:0, pendentes:null, precisao_dia:null};
-        soma += c.confirmados || 0;
-        const t = (c.confirmados||0)/maxConf;
-        const falhou = c.consulta_concluida === false;
-        const fundo = falhou ? "repeating-linear-gradient(135deg, var(--alerta) 0 2px, var(--papel-2) 2px 5px)"
-          : (c.confirmados||0) === 0 ? "var(--papel-2)" : `color-mix(in srgb, var(--destaque) ${Math.round(18+t*82)}%, var(--papel))`;
-        const info = falhou ? `${ano}\nCONSULTA FALHOU\nzero aqui não quer dizer\nque não houve lançamentos`
-          : `${ano}\n${modoSimples ? "incluídos" : "confirmados"}   ${c.confirmados ?? "—"}\ncandidatos    ${c.candidatos ?? "—"}\ndata ao dia   ${c.precisao_dia ?? "—"}\npendentes     ${c.pendentes ?? "—"}`;
-        return `<button type="button" class="ano-celula" style="background:${fundo}" data-dica="${esc(info)}" aria-label="${esc(info.replace(/\n/g,", ").replace(/ +/g," "))}"></button>`;
-      }).join("");
-      return `<div class="regua-decada"><h3>${dec}s <span class="mono">${soma}</span></h3><div class="regua-anos">${celulas}</div></div>`;
-    }).join("") +
-    `</div><div class="regua-legenda"><span><span class="amostra" style="background:var(--papel-2)"></span>${modoSimples ? "nenhum incluído" : "nenhum confirmado"}</span><span><span class="amostra" style="background:color-mix(in srgb, var(--destaque) 30%, var(--papel))"></span>poucos</span><span><span class="amostra" style="background:var(--destaque)"></span>máximo do dia (${maxConf})</span>${[...cob.values()].some(c => c.consulta_concluida === false) ? `<span><span class="amostra" style="background:repeating-linear-gradient(135deg, var(--alerta) 0 2px, var(--papel-2) 2px 5px)"></span>consulta falhou</span>` : ""}</div></section>`);
-
-  /* Números */
-  const pg = est.por_grau || {A: discos.filter(d=>d.grau==="A").length, B: discos.filter(d=>d.grau==="B").length};
-  partes.push(`<section id="numeros"><h2 class="secao">Números da edição</h2><div class="numeros">
-    <div class="numero"><b>${confirmados}</b><span>${modoSimples ? "álbuns incluídos · fonte única" : "álbuns confirmados"}</span></div>
-    <div class="numero"><b>${pg.A ?? 0} · ${pg.B ?? 0}</b><span>${modoSimples ? "sem confirmação independente" : "evidência A · B"}</span></div>
-    <div class="numero"><b>${est.candidatos_analisados ?? "—"}</b><span>candidatos analisados</span></div>
-    <div class="numero"><b>${est.rejeitados_placeholder ?? "—"}</b><span>rejeitados como placeholder</span></div>
-    <div class="numero"><b>${fmtDuracao(durTotal) || "—"}</b><span>duração acumulada</span></div>
-    <div class="numero"><b>${new Set(discos.map(d=>d.pais_lancamento).filter(Boolean)).size}</b><span>países</span></div>
-  </div></section>`);
-
-  /* Destaques logo na abertura */
-  const dest = E.destaques || [];
-  if ((E.destaques||[]).length || !modoSimples) partes.push(`<section id="destaques"><h2 class="secao">Cinco destaques <span class="mono">${dest.length === 5 || (modoSimples && !dest.length) ? "" : "atenção: " + dest.length + " destaques no arquivo"}</span></h2>${
-    dest.length ? `<div class="destaques">${dest.map(d=>`<div class="destaque"><h3>${esc(d.titulo)}</h3><p>${esc(d.texto)}</p></div>`).join("")}</div>` : `<p class="indisponivel">${modoSimples ? "Não escritos no modo simples: textos editoriais só entram com fonte registrada." : "Destaques ainda não escritos."}</p>`
-  }</section>`);
-
-  /* Filtros */
-  const paises = [...new Set(discos.map(d=>d.pais_lancamento).filter(Boolean))].sort();
-  const marcs = [...new Set(discos.flatMap(d=>d.marcacoes||[]))].sort();
-  partes.push(`<div class="filtros" role="search">
-    <input type="search" id="f-busca" placeholder="Buscar artista, título, selo, gênero…" aria-label="Buscar">
-    <select id="f-decada" aria-label="Década"><option value="">Todas as décadas</option>${DECADAS.map(d=>`<option value="${d}">${d}s</option>`).join("")}</select>
-    <select id="f-pais" aria-label="País"><option value="">Todos os países</option>${paises.map(p=>`<option value="${esc(p)}">${esc(nomePais(p))}</option>`).join("")}</select>
-    <select id="f-grau" aria-label="Evidência"><option value="">${modoSimples ? "Fonte única" : "A e B"}</option><option value="A">Só A</option><option value="B">Só B</option></select>
-    <select id="f-marc" aria-label="Tipo"><option value="">Todos os tipos</option><option value="__estudio">Estúdio</option>${marcs.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join("")}</select>
-    <select id="f-dur" aria-label="Duração"><option value="">Qualquer duração</option><option value="curto">Até 35 min</option><option value="medio">35–60 min</option><option value="longo">Acima de 60 min</option></select>
-    <span class="contagem" id="f-contagem"></span>
-    ${(() => { const cont = {}; discos.forEach(d => (d.generos_base||[]).forEach(g => cont[g] = (cont[g]||0) + 1));
-      const lista = Object.entries(cont).sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0]));
-      return lista.length ? `<div class="chips" role="group" aria-label="Filtrar por gênero" style="flex-basis:100%">${lista.map(([g,n]) => `<button type="button" class="chip" data-genero="${esc(g)}" aria-pressed="false">${esc(g)}<span class="mono">${n}</span></button>`).join("")}</div>` : ""; })()}
-  </div>`);
-
-  /* Décadas (aniversários) ou dias (lançamentos) */
-  if (modoLanc) {
-    const dias = (E.cobertura||[]).map(c => c.dia);
-    dias.forEach(dia => {
-      const lista = discos.filter(d => d.data === dia);
-      const c = (E.cobertura||[]).find(x => x.dia === dia) || {};
-      partes.push(`<section id="dia-${esc(dia)}" class="decada"><div class="decada-cabeca"><h2 style="font-size:34px">${esc(c.dia_semana || dia)}</h2><span class="mono">${esc(dataExtenso(dia))} · ${lista.length} incluídos</span></div>
-        ${lista.length ? `<div class="bloco-ano"><div class="grade">${lista.map(ficha).join("")}</div></div>` : `<p class="sem-resultado">Nenhum álbum incluído neste dia.</p>`}</section>`);
-    });
-  } else
-  DECADAS.forEach(dec => {
-    const lista = discos.filter(d => d.decada === dec);
-    const anos = [...new Set(lista.map(d=>d.ano))].sort();
-    const cobDec = Array.from({length:10},(_,i)=>cob.get(dec+i)).filter(Boolean);
-    const cand = cobDec.reduce((s,c)=>s+(c.candidatos||0),0);
-    partes.push(`<section id="d${dec}" class="decada" style="--cor-decada:${CORES_DECADA[dec]}">
-      <div class="decada-cabeca"><h2>${dec}s</h2><span class="mono">${lista.length} ${modoSimples ? "incluídos" : "confirmados"}${cobDec.length ? ` · ${cand} candidatos analisados` : ""}</span></div>
-      ${lista.length ? anos.map(a => `<div class="bloco-ano" data-ano="${a}"><div class="ano-titulo">${a}</div><div class="grade">${lista.filter(d=>d.ano===a).map(ficha).join("")}</div></div>`).join("")
-        : `<p class="sem-resultado">Nenhum álbum ${modoSimples ? "incluído" : "comprovado"} nesta década para este dia${cobDec.length ? `, após análise de ${cand} candidatos` : ""}. Ver lacunas e pendências.</p>`}
-    </section>`);
-  });
-
-  /* Seções fora da contagem */
-  const listaCompacta = (arr, extra) => arr && arr.length
-    ? `<ul class="lista-compacta">${arr.map(d=>`<li><b>${esc(d.artista)}</b> — <i>${esc(d.titulo)}</i> <span class="mono">${esc(d.data || d.ano || "")}${d.pais_lancamento ? " · " + esc(d.pais_lancamento) : ""}</span>${extra ? extra(d) : ""}</li>`).join("")}</ul>`
-    : `<p class="indisponivel">Nenhum nesta edição.</p>`;
-
-  if ((E.historicos||[]).length || !modoSimples) partes.push(`<section id="historicos"><h2 class="secao">Discos históricos <span class="mono">data regional anterior · fora da contagem</span></h2>${listaCompacta(E.historicos, d=> d.nota ? `<br><span class="mudo">${esc(d.nota)}</span>` : "")}</section>`);
-  /* Outros lançamentos: elegíveis pela data, fora dos gêneros-base e sem relevância histórica registrada */
+  let E;
+  try { E = await carregar(); } catch (e) {
+    document.getElementById("app").innerHTML = `<p class="alerta">Não foi possível carregar a edição.</p>`; return;
+  }
+  const M = E.meta || {};
+  const lanc = M.tipo === "lancamentos";
+  const discos = E.discos || [];
   const outros = E.outros || [];
-  if (outros.length || E.outros) {
-    const porDec = modoLanc
-      ? [...new Set(outros.map(o => o.data))].sort().map(d => [d, outros.filter(o => o.data === d)])
-      : DECADAS.map(dec => [dec, outros.filter(o => Math.floor(o.ano/10)*10 === dec)]).filter(([, l]) => l.length);
-    partes.push(`<section id="outros"><h2 class="secao">Outros lançamentos do dia <span class="mono">${outros.length} · fora dos gêneros da lista · resumidos</span></h2>${
-      outros.length ? `<p class="mudo" style="max-width:75ch">Álbuns que também fazem aniversário hoje, mas sem gênero da lista no MusicBrainz e sem página na Wikipedia/Wikidata. Ficam aqui para nada sumir sem registro.</p>` + porDec.map(([dec, l]) => `<details class="grupo-pend"><summary><b>${modoLanc ? esc(dataExtenso(dec)) : dec + "s"}</b> <span class="mono mudo">${l.length}</span></summary><ul class="lista-compacta">${l.map(o => `<li data-busca="${esc([o.artista,o.titulo,o.pais_lancamento,(o.generos||[]).join(" ")].join(" ").toLowerCase())}"><b>${esc(o.artista)}</b> — <i>${esc(o.titulo)}</i> <span class="mono">${esc(o.ano)}${o.pais_lancamento ? " · " + esc(o.pais_lancamento) : ""}</span>${(o.generos||[]).length ? `<br><span class="mudo">${o.generos.map(esc).join(" · ")}</span>` : ""}${(o.marcacoes||[]).length ? `<br><span class="mudo">${o.marcacoes.map(esc).join(" · ")}</span>` : ""}</li>`).join("")}</ul></details>`).join("") : `<p class="indisponivel">Nenhum.</p>`}</section>`);
+  const app = document.getElementById("app");
+
+  // ---------- utilidades ----------
+  const paisNome = (() => { try { const dn = new Intl.DisplayNames(["pt-BR"], {type:"region"}); return c => { try { return c ? dn.of(c) : ""; } catch { return c; } }; } catch { return c => c || ""; } })();
+  const dataExtenso = (s, ano = true) => { if (!s) return ""; const [a,m,d] = s.split("-").map(Number); return new Date(a, m-1, d).toLocaleDateString("pt-BR", ano ? {day:"numeric", month:"long", year:"numeric"} : {day:"numeric", month:"long"}); };
+  const diaSemana = s => { const [a,m,d] = s.split("-").map(Number); return new Date(a, m-1, d).toLocaleDateString("pt-BR", {weekday:"long"}); };
+  const duracao = s => { if (s == null) return ""; const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return h ? `${h}h${String(m).padStart(2,"0")}` : `${m}:${String(x).padStart(2,"0")}`; };
+  function urlCapa(d) {
+    let u = d.capa_miniatura || d.capa; if (!u) return null;
+    if (u.startsWith("data:")) return u;
+    u = u.replace(/^http:/, "https:");
+    if (/coverartarchive\.org\/release\/[^/]+\/\d+\.(jpg|jpeg|png|gif)$/i.test(u)) u = u.replace(/\.(jpg|jpeg|png|gif)$/i, "-250.jpg");
+    return u;
   }
-  if ((E.semanais||[]).length || !modoSimples) partes.push(`<section id="semanais"><h2 class="secao">Lançados nesta semana <span class="mono">data com precisão semanal · fora da contagem</span></h2>${listaCompacta(E.semanais, d=> d.semana ? `<br><span class="mudo">semana documentada: ${esc(d.semana)}</span>` : "")}</section>`);
-  if(E.nascidos_29_fev && E.nascidos_29_fev.length) partes.push(`<section id="fev29"><h2 class="secao">Nascidos em 29 de fevereiro</h2>${listaCompacta(E.nascidos_29_fev)}</section>`);
+  const iniciais = d => esc((d.titulo || "?").split(/\s+/).slice(0, 3).map(w => w[0]).join("").toUpperCase());
+  function capa(d, selo = "") {
+    const u = urlCapa(d);
+    const img = u ? `<img loading="lazy" src="${esc(u)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'sem',textContent:this.dataset.i}))" data-i="${iniciais(d)}">` : `<div class="sem">${iniciais(d)}</div>`;
+    return `<div class="capa">${img}${selo}</div>`;
+  }
+  const generosDe = d => (d.generos_base && d.generos_base.length ? d.generos_base : (d.generos || []));
+  const idade = d => d.idade ?? (M.data ? Number(M.data.slice(0,4)) - d.ano : null);
+  const REDONDOS = [10,20,25,30,40,50,60];
+  const marcas = d => d.marcacoes || [];
 
-  /* Painéis */
-  const linhaDur = d => `<tr><td><b>${esc(d.artista)}</b> — <i>${esc(d.titulo)}</i> <span class="mono mudo">${d.ano}</span></td><td class="num">${fmtDuracao(d.duracao_segundos)}</td></tr>`;
-  const tabelaDur = arr => arr.length ? `<table><tbody>${arr.sort((a,b)=>a.duracao_segundos-b.duracao_segundos).map(linhaDur).join("")}</tbody></table>` : `<p class="indisponivel">Nenhum.</p>`;
-  partes.push(`<section id="paineis"><h2 class="secao">Painéis de duração <span class="mono">total ${fmtDuracao(durTotal) || "—"} · ${discos.filter(d=>d.duracao_segundos==null).length} sem duração documentada</span></h2>
-    <div class="paineis"><div class="painel"><h3>Até 35 minutos</h3>${tabelaDur(ate35)}</div><div class="painel"><h3>Acima de 60 minutos</h3>${tabelaDur(acima60)}</div>
-    <div class="painel"><h3>Aniversários redondos</h3>${redondos.length ? `<table><tbody>${redondos.sort((a,b)=>b.idade-a.idade).map(d=>`<tr><td><b>${esc(d.artista)}</b> — <i>${esc(d.titulo)}</i></td><td class="num">${d.idade} anos</td></tr>`).join("")}</tbody></table>` : `<p class="indisponivel">Nenhum.</p>`}</div></div></section>`);
+  // Camada: vem do pipeline; edições antigas sem camada usam a mesma regra, sem o número de Wikipedias.
+  function camada(d) {
+    if (d.camada) return d.camada;
+    if (lanc) { const w = d.wikipedias_artista || 0, b = (d.generos_base||[]).length > 0; return (w >= 15 || (b && w >= 5)) ? "classico" : (b ? "generos" : "arquivo"); }
+    const ed = d.num_edicoes || 0, v = (d.nota_mb||{}).votos || 0;
+    const te = d.ano < 1990 ? 5 : d.ano < 2000 ? 8 : 10;
+    if (ed >= te) return "classico";
+    if (!(d.generos_base||[]).length) return "arquivo";
+    return (ed >= (d.ano < 1990 ? 2 : 4) || v >= 2 || d.link_metallum) ? "generos" : "arquivo";
+  }
+  const ordem = (a, b) => (a.data || "").localeCompare(b.data || "") || (b.pontuacao||0) - (a.pontuacao||0) || (a.artista||"").localeCompare(b.artista||"");
+  const classicos = discos.filter(d => camada(d) === "classico").sort(ordem);
+  const seus = discos.filter(d => camada(d) === "generos").sort(ordem);
+  const arquivo = [...discos.filter(d => camada(d) === "arquivo"), ...outros].sort(ordem);
+  const TODOS = [...discos, ...outros];
+  const idx = new Map(); TODOS.forEach((d, i) => idx.set(d, i));
+  const ref = d => idx.get(d) ?? idx.get(TODOS.find(x => x.mbid_release_group && x.mbid_release_group === d.mbid_release_group));
 
-  /* Rankings */
-  const R = E.rankings || {};
-  const NOMES_R = {joias:"Joias escondidas",classicos:"Clássicos",top_rym:"Top 10 RYM",top_aoty_publico:"Top 10 AOTY (público)",top_aoty_critica:"Top 5 AOTY (crítica)",top_avaliacoes:"Top 10 por número de avaliações",divergencias:"Divergências crítica × público"};
-  if (Object.values(E.rankings||{}).some(r => r && r.disponivel) || !modoSimples) partes.push(`<section id="rankings"><h2 class="secao">Seleções e rankings <span class="mono">${modoSimples ? "indisponíveis no modo simples" : "apenas entre confirmados · só com dados consultados"}</span></h2><div class="paineis">${
-    Object.keys(NOMES_R).map(k => {
-      const r = R[k];
-      if(!r || !r.disponivel) return `<div class="painel"><h3>${NOMES_R[k]}</h3><p class="indisponivel">Indisponível nesta edição${r && r.motivo ? `: ${esc(r.motivo)}` : ": dados não consultados"}.</p></div>`;
-      return `<div class="painel"><h3>${NOMES_R[k]}</h3>${r.criterio ? `<p class="mudo" style="font-size:12.5px;margin:-4px 0 8px">${esc(r.criterio)}</p>` : ""}<table><tbody>${(r.itens||[]).map((it,i)=>`<tr><td class="num" style="text-align:left;width:24px">${i+1}</td><td><b>${esc(it.artista)}</b> — <i>${esc(it.titulo)}</i></td><td class="num">${esc(it.valor ?? "")}</td></tr>`).join("")}</tbody></table></div>`;
-    }).join("")
-  }</div></section>`);
+  // ---------- cabeçalho ----------
+  let titulo, sub;
+  if (lanc) {
+    const p = M.periodo || {};
+    titulo = "Lançamentos da semana";
+    sub = `De ${dataExtenso(p.inicio, false)} a ${dataExtenso(p.fim)}. Álbuns novos, sem reedições, EPs ou singles.`;
+  } else {
+    titulo = dataExtenso(M.data, false);
+    sub = `Álbuns de 1960 a 2019 que fazem aniversário hoje: primeiro os clássicos, depois os discos dos seus gêneros. O resto do dia fica no arquivo, no fim da página.`;
+  }
+  document.title = `${titulo} · Aniversários de álbuns`;
+  const falhas = lanc ? (M.dias_com_falha || []) : (M.anos_com_falha || []);
+  let html = `<header class="dia"><h1>${esc(titulo)}</h1><p>${esc(sub)}</p>
+    ${falhas.length ? `<p class="alerta">Atenção: a consulta de ${esc(falhas.join(", "))} falhou mesmo depois de novas tentativas; essa parte pode estar incompleta.</p>` : ""}
+  </header>`;
 
-  /* Pendências, lacunas, correções */
-  const pend = E.pendencias || [];
-  /* Pendências agrupadas por motivo, recolhidas: listas longas não empurram o resto da página */
-  const GRUPOS_PEND = [
-    {chave:"incerta", titulo:"Possíveis aniversários: data nacional incerta", nota:"Há edição no país do artista com data incompleta que pode ser anterior. São os casos com mais chance de serem aniversários reais e merecem verificação.", teste:m=>/ausente\/parcial/.test(m)},
-    {chave:"anterior", titulo:"Primeiro lançamento nacional em outra data", nota:"O país do artista teve edição anterior; a data de hoje é de outro país ou de reedição.", teste:m=>/^primeiro lançamento nacional conhecido em|data nacional anterior/.test(m)},
-    {chave:"sem-evento", titulo:"Sem lançamento no país do artista nesta data", nota:"Edição encontrada nesta data, mas em outro país (ou só “mundial”/“Europa”).", teste:m=>/nenhum evento no país/.test(m)},
-    {chave:"pais", titulo:"País do artista ausente ou colaboração entre países", nota:"Sem país cadastrado para o artista, ou artistas de países diferentes.", teste:m=>/país do artista ausente|colaboração/.test(m)},
-  ];
-  const grupoDe = p => (GRUPOS_PEND.find(g => g.teste(p.motivo || "")) || {chave:"outros"}).chave;
-  const blocosPend = GRUPOS_PEND.concat([{chave:"outros", titulo:"Outros motivos", nota:""}]).map(g => {
-    const itens = pend.filter(p => grupoDe(p) === g.chave).sort((a,b)=>(a.ano||0)-(b.ano||0) || String(a.artista).localeCompare(String(b.artista)));
-    if(!itens.length) return "";
-    return `<details class="grupo-pend"${g.chave === "incerta" ? " open" : ""}><summary><b>${esc(g.titulo)}</b> <span class="mono mudo">${itens.length}</span></summary>${g.nota ? `<p class="mudo" style="margin:6px 0 10px">${esc(g.nota)}</p>` : ""}<ul class="lista-compacta">${itens.map(p=>`<li><b>${esc(p.artista)}</b> — <i>${esc(p.titulo)}</i> <span class="mono">${esc(p.ano)}</span>${g.chave === "outros" || g.chave === "anterior" ? `<br><span class="mudo">${esc(p.motivo)}</span>` : ""}${p.proxima_fonte ? `<br><span class="mudo">próxima fonte: ${esc(p.proxima_fonte)}</span>` : ""}</li>`).join("")}</ul></details>`;
-  }).join("");
-  partes.push(`<section id="pendencias"><h2 class="secao">Pendências <span class="mono">${modoSimples ? "fora da lista principal · por motivo" : "grau C · não contam como confirmados"}</span></h2>${
-    pend.length ? blocosPend : `<p class="indisponivel">Nenhuma.</p>`}</section>`);
-  const lac = E.lacunas || [];
-  partes.push(`<section id="lacunas"><h2 class="secao">Lacunas <span class="mono">sem resultado após busca real</span></h2>${
-    lac.length ? `<table><thead><tr><th>Escopo</th><th>Descrição</th><th>Fontes tentadas</th></tr></thead><tbody>${lac.map(l=>`<tr><td>${esc(l.escopo)}</td><td>${esc(l.descricao)}</td><td>${esc((l.fontes_tentadas||[]).join(", "))}</td></tr>`).join("")}</tbody></table>` : `<p class="indisponivel">Nenhuma registrada.</p>`}</section>`);
-  const cor = E.correcoes || [];
-  if ((E.correcoes||[]).length || !modoSimples) partes.push(`<section id="correcoes"><h2 class="secao">Correções</h2>${
-    cor.length ? `<table><thead><tr><th>Data</th><th>Disco</th><th>Campo</th><th>Antes → depois</th><th>Motivo</th></tr></thead><tbody>${cor.map(c=>`<tr><td class="mono">${esc(c.data)}</td><td>${esc(c.disco)}</td><td>${esc(c.campo)}</td><td class="mono">${esc(c.antes)} → ${esc(c.depois)}</td><td>${esc(c.motivo)}</td></tr>`).join("")}</tbody></table>` : `<p class="indisponivel">Nenhuma.</p>`}</section>`);
+  // ---------- disco do dia ----------
+  const ddd = E.disco_do_dia && discos.find(d => d.id_projeto === E.disco_do_dia.id_projeto);
+  if (ddd && !lanc) {
+    const id = idade(ddd);
+    html += `<section><div class="destaque" data-ref="${ref(ddd)}" role="button" tabindex="0">
+      ${capa(ddd)}
+      <div><div class="rotulo">Disco do dia</div>
+        <h3>${esc(ddd.titulo)}</h3><div class="artista">${esc(ddd.artista)}</div>
+        <div class="info">${esc(dataExtenso(ddd.data))}${id ? ` · faz ${id} anos` : ""}${ddd.pais_lancamento ? ` · ${esc(paisNome(ddd.pais_lancamento))}` : ""}</div>
+        <div class="info">${esc(generosDe(ddd).slice(0, 4).join(" · "))}</div>
+        ${(E.disco_do_dia.motivos || []).length ? `<ul>${E.disco_do_dia.motivos.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
+      </div></div></section>`;
+  }
 
-  /* Metodologia */
-  partes.push(`<section id="metodologia"><h2 class="secao">Metodologia e fontes</h2>
-    <p style="max-width:75ch">${modoSimples ? "Fonte única: MusicBrainz, sem segunda verificação. Seleção pelo primeiro lançamento nacional oficial documentado na API, com data completa; país conforme área do artista no MusicBrainz. Campos ausentes ficam vazios. Capas consultadas no Cover Art Archive, sem cache de imagens. Não são confirmações A/B." : "Data principal: primeiro lançamento comercial no país de origem do artista. Só contam datas com precisão de dia e evidência A (fonte primária) ou B (duas fontes independentes, de origens distintas). Duração da primeira edição nacional, sem faixas bônus. Nenhum dado é estimado: o que não foi consultado aparece como tal."}</p>
-    <div class="paineis"><div class="painel"><h3>Consultadas nesta edição</h3>${(E.fontes_consultadas||[]).length ? `<ul class="lista-compacta" style="columns:1">${E.fontes_consultadas.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>` : `<p class="indisponivel">Não informado.</p>`}</div>
-    <div class="painel"><h3>Inacessíveis nesta edição</h3>${(E.fontes_inacessiveis||[]).length ? `<ul class="lista-compacta" style="columns:1">${E.fontes_inacessiveis.map(f=>`<li>${esc(f.fonte)} <span class="mono mudo">${esc(f.erro)}</span></li>`).join("")}</ul>` : `<p class="indisponivel">Nenhuma registrada.</p>`}</div></div>
-  </section>
-  <footer>Aniversários de álbuns · projeto de pesquisa documental · Claude e Codex, coordenados por Gabriel. ${modoSimples ? "Seleção da API MusicBrainz, sem segunda verificação e sem garantia de exaustividade." : "Sem recomendações: todos os discos elegíveis do dia, sem seleção por gosto ou fama."}</footer>`);
-
-  $("#principal").innerHTML = partes.join("");
-
-  /* Lateral */
-  $("#lateral").innerHTML = `
-    <h2>Edição</h2><ol>
-      <li><a href="#topo">Abertura</a></li><li><a href="#cobertura">Cobertura</a></li>${((E.destaques||[]).length || !modoSimples) ? `<li><a href="#destaques">Destaques</a></li>` : ""}
-    </ol>
-    ${modoLanc ? `<h2>Dias</h2><ol>${(E.cobertura||[]).map(c=>`<li><a href="#dia-${esc(c.dia)}">${esc(c.dia_semana)} <span class="mono">${discos.filter(x=>x.data===c.dia).length}</span></a></li>`).join("")}</ol>` : ""}
-    ${E.disco_do_dia ? `<h2>Destaque</h2><ol><li><a href="#disco-do-dia">${modoLanc ? "Disco da semana" : "Disco do dia"}</a></li></ol>` : ""}
-    ${modoLanc ? "" : `<h2>Décadas</h2>`}<ol ${modoLanc ? "hidden" : ""}>${DECADAS.map(d=>`<li><a href="#d${d}">${d}s <span class="mono" data-cont-dec="${d}">${discos.filter(x=>x.decada===d).length}</span></a></li>`).join("")}</ol>
-    <h2>Mais</h2><ol>
-      ${((E.historicos||[]).length || !modoSimples) ? `<li><a href="#historicos">Históricos <span class="mono">${(E.historicos||[]).length}</span></a></li>` : ""}
-      ${E.outros ? `<li><a href="#outros">Outros lançamentos <span class="mono">${(E.outros||[]).length}</span></a></li>` : ""}
-      ${((E.semanais||[]).length || !modoSimples) ? `<li><a href="#semanais">Semanais <span class="mono">${(E.semanais||[]).length}</span></a></li>` : ""}
-      <li><a href="#paineis">Duração</a></li>${(Object.values(E.rankings||{}).some(r => r && r.disponivel) || !modoSimples) ? `<li><a href="#rankings">Rankings</a></li>` : ""}
-      <li><a href="#pendencias">Pendências <span class="mono">${pend.length}</span></a></li>
-      <li><a href="#lacunas">Lacunas <span class="mono">${lac.length}</span></a></li>
-      ${((E.correcoes||[]).length || !modoSimples) ? `<li><a href="#correcoes">Correções <span class="mono">${cor.length}</span></a></li>` : ""}
-      <li><a href="#metodologia">Fontes</a></li>
-    </ol>`;
-
-  ligarInteracoes(E, discos, meta);
-}
-
-function ficha(d){
-  const dur = d.duracao_segundos;
-  const pct = dur != null ? Math.min(100, dur/(80*60)*100) : 0;
-  const notas = (d.notas||[]);
-  const links = d.links || {};
-  const nomesLinks = {apple_music:"Apple Music", qobuz:"Qobuz", tidal:"Tidal", bandcamp:"Bandcamp"};
-  const linksHtml = Object.keys(nomesLinks).filter(k=>links[k]).map(k=>`<a href="${esc(links[k])}" target="_blank" rel="noopener">${nomesLinks[k]}</a>`).join("");
-  const busca = [d.artista,d.titulo,d.artista_original,d.titulo_original,d.selo,d.catalogo,(d.generos||[]).join(" "),d.produtor].join(" ").toLowerCase();
-  /* Cover Art Archive: força https (http é bloqueado em páginas seguras) e usa a miniatura de 250 px em vez do original */
-  const capaUrl = urlCapa(d);
-  const capa = capaUrl
-    ? `<img class="capa" src="${esc(capaUrl)}" data-original="${esc(d.capa)}" alt="Capa de ${esc(d.titulo)}, ${esc(d.artista)}, ${d.ano}" loading="lazy" width="160" height="160" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><div class="capa-vazia" role="img" aria-label="Capa não carregou" hidden><b>${esc(iniciais(d.titulo))}</b><span>capa não carregou</span></div>`
-    : `<div class="capa-vazia" role="img" aria-label="Capa não disponível"><b>${esc(iniciais(d.titulo))}</b><span>capa não disponível</span></div>`;
-  const anterior = d.data_anterior ? `<dt>anterior</dt><dd>${esc(dataExtenso(d.data_anterior.data) || d.data_anterior.data)} · ${esc(nomePais(d.data_anterior.pais))}</dd>` : "";
-
-  return `<article class="ficha" id="${esc(d.id_projeto)}"
-    data-busca="${esc(busca)}" data-decada="${d.decada}" data-pais="${esc(d.pais_lancamento||"")}" data-grau="${esc(d.grau)}"
-    data-marc="${esc((d.marcacoes||[]).join("|"))}" data-dur="${dur ?? ""}" data-generos="${esc((d.generos_base||[]).join("|"))}">
-    <div>${capa}</div>
-    <div>
-      <div class="ficha-topo">
-        <span class="etiqueta grau-${esc(d.grau)}" title="Grau de evidência da data">${modoSimples ? "MusicBrainz · fonte única" : "Evidência " + esc(d.grau)}</span>
-        ${(d.marcacoes||[]).map(m=>`<span class="etiqueta">${esc(m)}</span>`).join("")}
-        ${d.redondo ? `<span class="etiqueta redondo">${d.idade} anos</span>` : ""}
-        ${d.estreia ? `<span class="etiqueta">estreia</span>` : ""}
-        ${d.ultima_obra_em_vida ? `<span class="etiqueta">última obra em vida</span>` : ""}
-      </div>
-      <h3>${esc(d.titulo)}</h3>
-      ${d.titulo_original ? `<div class="original">${esc(d.titulo_original)}${d.titulo_traducao ? ` · <i>${esc(d.titulo_traducao)}</i>` : ""}</div>` : (d.titulo_traducao ? `<div class="original"><i>${esc(d.titulo_traducao)}</i></div>` : "")}
-      <div class="artista">${esc(d.artista)}${d.artista_original ? ` <span class="mudo">${esc(d.artista_original)}</span>` : ""}</div>
-      <div class="quando">${esc(dataExtenso(d.data))}${modoLanc ? "" : ` · ${d.idade} anos`} · ${esc(nomePais(d.pais_lancamento) || "país não documentado")}</div>
-      <div class="duracao">
-        <b>${dur != null ? fmtDuracao(dur) : "—"}</b>
-        <div class="barra ${dur > 80*60 ? "alem" : ""}" aria-hidden="true"><i style="width:${pct}%"></i></div>
-        <small>${dur != null ? `${d.num_faixas ?? "?"} faixas${d.num_discos > 1 ? ` · ${d.num_discos} discos` : ""}` : "duração não documentada"}</small>
-      </div>
-      <dl class="meta">
-        <dt>selo</dt><dd>${val(d.selo)}</dd>
-        <dt>catálogo</dt><dd>${val(d.catalogo)}${d.formato ? ` · ${esc(d.formato)}` : ""}</dd>
-        ${d.codigo_barras ? `<dt>cód. barras</dt><dd>${esc(d.codigo_barras)}</dd>` : ""}
-        <dt>produtor</dt><dd>${val(d.produtor)}</dd>
-        <dt>discografia</dt><dd>${val(d.posicao_discografia)}</dd>
-        ${anterior}
-      </dl>
-      ${(d.generos||[]).length ? `<div class="generos">${d.generos.map(esc).join(" · ")}</div>` : ""}
-    </div>
-    ${(d.contexto||[]).length ? `<div class="contexto">${d.contexto.map((c,i)=>`<p>${esc(c.texto)} <sup title="${esc(c.fonte)}">[${i+1}]</sup></p>`).join("")}${(d.faixas_essenciais||[]).length ? `<p class="mudo" style="font-family:var(--sans);font-size:13px">Faixas essenciais: ${d.faixas_essenciais.map(esc).join(", ")}</p>` : ""}</div>` : ""}
-    <div class="rodape-ficha">
-      <span>${notas.length ? notas.map(n=>`<span class="mono">${esc(n.plataforma)} ${esc(n.tipo)} ${esc(n.valor)}/${esc(n.escala)}${n.num != null ? ` (${Number(n.num).toLocaleString("pt-BR")})` : ""}</span>`).join(" · ") : `<span class="mudo">Notas: </span>${NC}`}</span>
-      <span class="links">${linksHtml || `<span class="mudo">Links: </span>${NC}`}</span>
-      <button type="button" class="apontar" data-apontar="${esc(d.id_projeto)}">Apontar problema</button>
-    </div>
-    <details><summary>Fontes e evidência</summary>
-      <ul>${(d.fontes_data||[]).map(f=>`<li><span class="mono">[${esc(f.classe)}]</span> ${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.nome)}</a>` : esc(f.nome)}</li>`).join("") || "<li class='vazio'>sem fontes registradas</li>"}</ul>
-      ${(d.contexto||[]).length ? `<p class="mudo">Contexto: ${d.contexto.map((c,i)=>`[${i+1}] ${esc(c.fonte)}`).join(" · ")}</p>` : ""}
-      ${d.duracao_fonte ? `<p class="mudo">Duração: ${esc(d.duracao_fonte)}${d.divergencia_duracao ? ` — ${esc(d.divergencia_duracao)}` : ""}</p>` : ""}
-      ${d.conflitos ? `<p><b>Conflitos:</b> ${esc(d.conflitos)}</p>` : ""}
-      ${d.diferencas_streaming ? `<p><b>Streaming:</b> ${esc(d.diferencas_streaming)}</p>` : ""}
-      ${d.premios_listas ? `<p><b>Prêmios e listas:</b> ${esc(d.premios_listas)}</p>` : ""}
-      ${links.verificado_em ? `<p class="mudo">Links verificados em ${esc(links.verificado_em)}</p>` : ""}
-    </details>
-    <div class="form-apontar" data-form="${esc(d.id_projeto)}">
-      <select aria-label="Tipo de problema"><option value="data">Data errada</option><option value="pais">País errado</option><option value="duracao">Duração errada</option><option value="tipo">Tipo/elegibilidade</option><option value="outro">Outro</option></select>
-      <textarea rows="3" placeholder="Descreva o problema e, se souber, a fonte correta"></textarea>
-      <div style="display:flex;gap:8px"><button type="button" data-copiar="${esc(d.id_projeto)}">Copiar apontamento</button><span class="mudo" style="font-size:12px;align-self:center">Cole no HANDOFF.md ou envie ao Claude/Codex.</span></div>
-    </div>
-  </article>`;
-}
-
-/* ---------- interações ---------- */
-function ligarInteracoes(E, discos, meta){
-  const dica = $("#dica");
-  document.querySelectorAll(".ano-celula").forEach(c=>{
-    const mostrar = ev => { dica.textContent = c.dataset.dica; dica.style.opacity = 1; const r = c.getBoundingClientRect(); dica.style.left = Math.min(innerWidth-190, r.left) + "px"; dica.style.top = (r.bottom + 6) + "px"; };
-    c.addEventListener("mouseenter", mostrar); c.addEventListener("focus", mostrar);
-    c.addEventListener("mouseleave", ()=> dica.style.opacity = 0); c.addEventListener("blur", ()=> dica.style.opacity = 0);
-  });
-
-  $("#bt-tema").addEventListener("click", e => {
-    tema = tema === "escuro" ? "claro" : "escuro"; aplicarTema(tema);
-    try { localStorage.setItem("aa-tema", tema); } catch(err){}
-    e.target.textContent = tema === "escuro" ? "Tema claro" : "Tema escuro";
-  });
-
-  $("#bt-csv").addEventListener("click", () => {
-    const cols = ["id_projeto","artista","titulo","data","ano","idade","pais_lancamento","pais_artista","grau","marcacoes","duracao_segundos","num_faixas","selo","catalogo","codigo_barras","formato","produtor","posicao_discografia","generos","fontes_data"];
-    const cel = v => { const s = Array.isArray(v) ? v.map(x => typeof x === "object" ? (x.nome + (x.url ? " <" + x.url + ">" : "")) : x).join(" ; ") : (v ?? ""); return /[",\n;]/.test(s) ? `"${String(s).replace(/"/g,'""')}"` : s; };
-    const csv = [cols.join(",")].concat(discos.map(d => cols.map(c => cel(d[c])).join(","))).join("\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob(["﻿" + csv], {type:"text/csv;charset=utf-8"}));
-    a.download = `aniversarios-${meta.data || "edicao"}.csv`; a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
-  });
-
-  document.addEventListener("click", async e => {
-    const ap = e.target.closest("[data-apontar]");
-    if(ap){ document.querySelector(`[data-form="${CSS.escape(ap.dataset.apontar)}"]`).classList.toggle("aberto"); return; }
-    const cp = e.target.closest("[data-copiar]");
-    if(cp){
-      const id = cp.dataset.copiar, form = document.querySelector(`[data-form="${CSS.escape(id)}"]`);
-      const d = discos.find(x => x.id_projeto === id);
-      const texto = `APONTAMENTO DO USUÁRIO — edição ${meta.data}\nDisco: ${d.artista} — ${d.titulo} (${d.data}) [${id}]\nTipo: ${form.querySelector("select").value}\nDescrição: ${form.querySelector("textarea").value.trim() || "(sem descrição)"}`;
-      try { await navigator.clipboard.writeText(texto); cp.textContent = "Copiado"; }
-      catch(err){ form.querySelector("textarea").value = texto; form.querySelector("textarea").select(); cp.textContent = "Selecionado: copie com Cmd+C"; }
-      setTimeout(()=> cp.textContent = "Copiar apontamento", 2500);
-    }
-  });
-
-  const fs = ["#f-busca","#f-decada","#f-pais","#f-grau","#f-marc","#f-dur"].map(s=>$(s));
-  const generosAtivos = new Set();
-  document.querySelectorAll(".chip[data-genero]").forEach(ch => ch.addEventListener("click", () => {
-    const g = ch.dataset.genero; generosAtivos.has(g) ? generosAtivos.delete(g) : generosAtivos.add(g);
-    ch.setAttribute("aria-pressed", generosAtivos.has(g)); filtrar();
-  }));
-  const filtrar = () => {
-    const [q, dec, pais, grau, marc, dur] = fs.map(f => f.value.trim().toLowerCase());
-    let n = 0;
-    /* "Outros lançamentos" também respondem à busca: abre os grupos com resultado */
-    let nOutros = 0;
-    document.querySelectorAll("#outros li[data-busca]").forEach(li => {
-      const ok = !q || li.dataset.busca.includes(q); li.hidden = !ok; if (ok) nOutros++;
-    });
-    document.querySelectorAll("#outros details").forEach(dt => { const vis = dt.querySelector("li:not([hidden])"); dt.hidden = !vis; if (q) dt.open = !!vis; });
-    document.querySelectorAll(".ficha").forEach(f => {
-      const ds = f.dataset, s = Number(ds.dur);
-      const m = ds.marc.toLowerCase();
-      const ok = (!q || ds.busca.includes(q)) && (!dec || ds.decada === dec) && (!pais || ds.pais.toLowerCase() === pais)
-        && (!grau || ds.grau.toLowerCase() === grau)
-        && (!marc || (marc === "__estudio" ? m === "" : m.split("|").includes(marc)))
-        && (!dur || (ds.dur !== "" && ((dur === "curto" && s <= 2100) || (dur === "medio" && s > 2100 && s <= 3600) || (dur === "longo" && s > 3600))))
-        && (!generosAtivos.size || (ds.generos || "").split("|").some(g => generosAtivos.has(g)));
-      f.hidden = !ok; if(ok) n++;
-    });
-    document.querySelectorAll(".bloco-ano").forEach(b => b.hidden = !b.querySelector(".ficha:not([hidden])"));
-    $("#f-contagem").textContent = `${n} de ${discos.length} fichas` + ((E.outros||[]).length && q ? ` · ${nOutros} em outros lançamentos` : "");
+  // ---------- clássicos ----------
+  const cartao = d => {
+    const id = idade(d);
+    const selo = !lanc && REDONDOS.includes(id) ? `<span class="selo-idade">${id} anos</span>` : "";
+    const meta = lanc ? diaSemana(d.data) : `${d.ano}${id ? ` · ${id} anos` : ""}`;
+    return `<button class="item" data-ref="${ref(d)}">${capa(d, selo)}<div class="t">${esc(d.titulo)}</div><div class="a">${esc(d.artista)}</div><div class="m">${esc(meta)}${marcas(d).includes("AO VIVO") ? `<span class="tag">ao vivo</span>` : ""}</div></button>`;
   };
-  fs.forEach(f => f.addEventListener("input", filtrar));
-  filtrar();
+  const nomeClassicos = lanc ? "Destaques" : "Clássicos de hoje";
+  const descClassicos = lanc ? "Discos novos de artistas conhecidos (página em várias Wikipedias)." : "Os discos com mais presença: páginas na Wikipedia em vários idiomas, muitas edições ou nota alta.";
+  html += `<section id="classicos"><div class="secao"><h2>${nomeClassicos}</h2><span class="conta">${classicos.length}</span><p>${descClassicos}</p></div>
+    ${classicos.length ? `<div class="grade">${classicos.map(cartao).join("")}</div>` : `<p style="color:var(--tinta-3)">${lanc ? "Nenhum nesta semana." : "Nenhum hoje."}</p>`}</section>`;
 
-  addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));
-}
+  // ---------- seus gêneros ----------
+  const contaGen = {};
+  seus.forEach(d => generosDe(d).forEach(g => contaGen[g] = (contaGen[g] || 0) + 1));
+  const topGen = Object.entries(contaGen).sort((a, b) => b[1] - a[1]);
+  html += `<section id="seus"><div class="secao"><h2>Nos seus gêneros</h2><span class="conta" id="conta-seus">${seus.length}</span>
+      <p>${lanc ? "Discos novos dos gêneros da sua lista." : "Discos dos gêneros da sua lista com algum sinal de relevância (Wikipedia, várias edições, nota, Metal Archives)."}</p></div>
+    <div class="filtros"><select id="filtro-genero" aria-label="Filtrar por gênero"><option value="">Todos os gêneros</option>${topGen.map(([g, n]) => `<option value="${esc(g)}">${esc(g)} (${n})</option>`).join("")}</select></div>
+    <div id="lista-seus"></div></section>`;
 
-carregar().then(render).catch(err => {
-  $("#principal").innerHTML = `<p style="padding:40px 0">Erro ao carregar a edição: ${esc(err.message)}</p>`;
-  console.error(err);
-});
+  // ---------- arquivo ----------
+  html += `<details class="arquivo" id="arquivo"><summary>Arquivo do ${lanc ? "período" : "dia"}<small>${arquivo.length} discos</small></summary>
+    <p style="color:var(--tinta-2);font-size:14px;margin:8px 0">Todos os outros álbuns encontrados, para você buscar quando quiser.</p>
+    <div class="filtros"><input type="search" id="busca" placeholder="Buscar artista, título ou gênero"></div>
+    <ul class="compacta" id="lista-arquivo"></ul><button class="mais" id="mais-arquivo" hidden>Mostrar mais</button></details>`;
+
+  // ---------- rodapé ----------
+  const conf = M.conferencia || {};
+  const pend = E.pendencias || [];
+  const grupos = {};
+  pend.forEach(p => { const k = /nacional conhecido em|primeiro lançamento conhecido em/.test(p.motivo || "") ? "Primeiro lançamento em outra data (reedição ou data diferente)" : (p.motivo || "Outro motivo"); (grupos[k] = grupos[k] || []).push(p); });
+  html += `<footer>
+    ${conf.candidatos != null ? `<p>Conferência: os ${conf.candidatos} álbuns encontrados estão todos contabilizados (${conf.na_lista} na lista, ${conf.outros} em outros${conf.reedicoes != null ? `, ${conf.reedicoes} reedições` : ""}, ${conf.fora_com_motivo} fora com motivo).</p>` : ""}
+    <details><summary>Como os discos são escolhidos</summary>
+      <p>Fonte principal: MusicBrainz, sem segunda verificação. Datas que o MusicBrainz não tem completas vêm do Wikidata (etiqueta “data do Wikidata”). Capas do Cover Art Archive.</p>
+      ${E.camadas && E.camadas.criterio ? `<p>${esc(E.camadas.criterio)}</p>` : ""}
+      ${E.disco_do_dia && E.disco_do_dia.criterio ? `<p>Disco do dia: ${esc(E.disco_do_dia.criterio)}</p>` : ""}
+    </details>
+    ${pend.length ? `<details><summary>Fora da edição, com motivo (${pend.length})</summary>${Object.entries(grupos).map(([k, ps]) => `<p><b>${esc(k)}</b> (${ps.length})</p><ul>${ps.slice(0, 200).map(p => `<li>${p.ano ? esc(p.ano) + " · " : ""}${esc(p.artista)} — ${esc(p.titulo)}${k.startsWith("Primeiro") ? ` <span style="color:var(--tinta-3)">(${esc(p.motivo)})</span>` : ""}</li>`).join("")}</ul>`).join("")}</details>` : ""}
+    <p style="color:var(--tinta-3)">Projeto de Gabriel, feito com Claude e Codex.${M.gerada_em ? ` Gerada em ${esc(new Date(M.gerada_em).toLocaleString("pt-BR"))}.` : ""}</p>
+  </footer>`;
+
+  app.innerHTML = html;
+
+  // ---------- lista dos seus gêneros ----------
+  function linha(d) {
+    const id = idade(d);
+    const meta = [lanc ? null : d.ano, !lanc && id ? `${id} anos` : null, generosDe(d).slice(0, 3).join(", ") || null].filter(Boolean).join(" · ");
+    return `<button class="linha" data-ref="${ref(d)}">${capa(d)}<div><div class="t">${esc(d.artista)} <span>— ${esc(d.titulo)}</span>${marcas(d).includes("AO VIVO") ? `<span class="tag">ao vivo</span>` : ""}</div><div class="m">${esc(meta)}</div></div></button>`;
+  }
+  function desenharSeus() {
+    const g = document.getElementById("filtro-genero").value;
+    const lista = g ? seus.filter(d => generosDe(d).includes(g)) : seus;
+    document.getElementById("conta-seus").textContent = g ? `${lista.length} de ${seus.length}` : seus.length;
+    const grupos = new Map();
+    lista.forEach(d => { const k = lanc ? d.data : `${Math.floor(d.ano / 10) * 10}s`; if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(d); });
+    document.getElementById("lista-seus").innerHTML = lista.length
+      ? [...grupos].map(([k, ds]) => `<div class="decada">${esc(lanc ? `${diaSemana(k)}, ${dataExtenso(k, false)}` : `Anos ${k.slice(2)}`)}</div>${ds.map(linha).join("")}`).join("")
+      : `<p style="color:var(--tinta-3)">Nenhum disco.</p>`;
+  }
+  document.getElementById("filtro-genero").addEventListener("change", desenharSeus);
+  desenharSeus();
+
+  // ---------- arquivo (desenhado só quando aberto) ----------
+  const texto = d => `${d.artista} ${d.titulo} ${(d.generos || []).join(" ")} ${(d.generos_base || []).join(" ")} ${d.ano}`.toLowerCase();
+  let limite = 200;
+  function desenharArquivo() {
+    const q = document.getElementById("busca").value.trim().toLowerCase();
+    const lista = q ? arquivo.filter(d => texto(d).includes(q)) : arquivo;
+    document.getElementById("lista-arquivo").innerHTML = lista.slice(0, limite).map(d =>
+      `<li><span class="ano">${esc(lanc ? (d.data || "").slice(8) + "/" + (d.data || "").slice(5, 7) : d.ano)}</span><a href="#" data-ref="${ref(d)}">${esc(d.artista)} — ${esc(d.titulo)}</a> <span class="g">${esc(generosDe(d).slice(0, 2).join(", "))}</span></li>`).join("")
+      || `<li style="color:var(--tinta-3)">Nada encontrado.</li>`;
+    document.getElementById("mais-arquivo").hidden = lista.length <= limite;
+  }
+  const det = document.getElementById("arquivo");
+  det.addEventListener("toggle", () => { if (det.open) desenharArquivo(); });
+  document.getElementById("busca").addEventListener("input", () => { limite = 200; desenharArquivo(); });
+  document.getElementById("mais-arquivo").addEventListener("click", () => { limite += 400; desenharArquivo(); });
+
+  // ---------- ficha ----------
+  const NOMES = {"AO VIVO":"ao vivo","DATA INCERTA":"há edição com data incompleta que pode ser anterior","DATA MUNDIAL":"data do primeiro lançamento no mundo, fora do país do artista","PAÍS INCERTO":"país do artista desconhecido","DATA WIKIDATA":"o dia vem do Wikidata (o MusicBrainz só tem o ano ou outra data)","RELEVÂNCIA HISTÓRICA":"fora dos seus gêneros, mas com página na Wikipedia","ARTISTA RELEVANTE":"artista com página na Wikipedia"};
+  function abrir(d) {
+    const id = idade(d);
+    const rg = d.mbid_release_group || (d.id_projeto || "").replace(/^mbrg-/, "");
+    const busca = encodeURIComponent(`${d.artista || ""} ${d.titulo || ""}`);
+    const linhas = [
+      ["Lançamento", `${dataExtenso(d.data)}${!lanc && id ? ` · ${id} anos` : ""}`],
+      ["País", paisNome(d.pais_lancamento)],
+      ["Gêneros", generosDe(d).join(", ")],
+      ["Duração", d.duracao_segundos != null ? `${duracao(d.duracao_segundos)}${d.num_faixas ? ` · ${d.num_faixas} faixas` : ""}` : ""],
+      ["Selo", d.selo], ["Formato", d.formato],
+      ["Edições", d.num_edicoes ? `${d.num_edicoes} no MusicBrainz` : ""],
+      ["Wikipedias", d.wikipedias ? `página em ${d.wikipedias}` : ""],
+      ["Nota", d.nota_mb && d.nota_mb.votos ? `${d.nota_mb.valor}/5 (${d.nota_mb.votos} votos no MusicBrainz)` : ""],
+    ].filter(([, v]) => v);
+    const etiquetas = marcas(d).filter(m => NOMES[m]).map(m => NOMES[m]);
+    document.getElementById("janela-corpo").innerHTML = `<div class="ficha">${capa(d)}<div>
+      <h3>${esc(d.titulo)}</h3><div class="artista">${esc(d.artista)}</div>
+      <dl>${linhas.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+      <div class="links">
+        <a href="https://open.spotify.com/search/${busca}" target="_blank" rel="noopener">Ouvir no Spotify</a>
+        <a href="https://www.youtube.com/results?search_query=${busca}" target="_blank" rel="noopener">YouTube</a>
+        ${rg ? `<a href="https://musicbrainz.org/release-group/${esc(rg)}" target="_blank" rel="noopener">MusicBrainz</a>` : ""}
+        ${d.link_wikidata_wikipedia ? `<a href="${esc(d.link_wikidata_wikipedia)}" target="_blank" rel="noopener">${d.link_wikidata_wikipedia.includes("wikidata") ? "Wikidata" : "Wikipedia"}</a>` : ""}
+        ${d.link_metallum ? `<a href="${esc(d.link_metallum)}" target="_blank" rel="noopener">Metal Archives</a>` : ""}
+      </div>
+      ${etiquetas.length ? `<p class="obs">Etiquetas: ${esc(etiquetas.join("; "))}.</p>` : ""}
+      ${d.conflitos ? `<p class="obs">Observação: ${esc(d.conflitos)}.</p>` : ""}
+      ${d.motivo ? `<p class="obs">${esc(d.motivo)}.</p>` : ""}
+    </div></div>`;
+    document.getElementById("janela").showModal();
+  }
+  document.addEventListener("click", ev => {
+    const el = ev.target.closest("[data-ref]"); if (!el) return;
+    ev.preventDefault(); const d = TODOS[Number(el.dataset.ref)]; if (d) abrir(d);
+  });
+  document.addEventListener("keydown", ev => {
+    if ((ev.key === "Enter" || ev.key === " ") && ev.target.matches(".destaque")) { ev.preventDefault(); ev.target.click(); }
+  });
+  document.getElementById("janela").addEventListener("click", ev => { if (ev.target.id === "janela") ev.target.close(); });
 })();
 </script>
 </body>

@@ -457,6 +457,9 @@ def generate(client,date,years=range(1960,2020),retry_waits=(),base=None):
  edition['meta']['conferencia']={'candidatos':len(groups),'na_lista':len(discs),'outros':len(edition['outros']),'fora_com_motivo':len(edition['pendencias']),
   'ok':len(groups)==len(discs)+len(edition['outros'])+len(edition['pendencias']) and (ids_lista|ids_outros|ids_fora)>={gid for gid in todos}}
  edition['disco_do_dia']=escolher_disco_do_dia(discs)
+ # Camadas (clássicos / seus gêneros / arquivo) e disco do dia entre os clássicos.
+ from camadas import aplicar_camadas
+ aplicar_camadas(client,edition)
  edition['estatisticas']=statistics(edition)
  edition['estatisticas']['outros']=len(edition['outros'])
  edition['estatisticas']['recuperados_com_etiqueta']=sum(bool(set(d['marcacoes'])&{'DATA INCERTA','DATA MUNDIAL','PAÍS INCERTO'}) for d in discs)
