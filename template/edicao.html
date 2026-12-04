@@ -345,6 +345,13 @@ function render(E){
     : `<p class="indisponivel">Nenhum nesta edição.</p>`;
 
   partes.push(`<section id="historicos"><h2 class="secao">Discos históricos <span class="mono">data regional anterior · fora da contagem</span></h2>${listaCompacta(E.historicos, d=> d.nota ? `<br><span class="mudo">${esc(d.nota)}</span>` : "")}</section>`);
+  /* Outros lançamentos: elegíveis pela data, fora dos gêneros-base e sem relevância histórica registrada */
+  const outros = E.outros || [];
+  if (outros.length || E.outros) {
+    const porDec = DECADAS.map(dec => [dec, outros.filter(o => Math.floor(o.ano/10)*10 === dec)]).filter(([, l]) => l.length);
+    partes.push(`<section id="outros"><h2 class="secao">Outros lançamentos do dia <span class="mono">${outros.length} · fora dos gêneros da lista · resumidos</span></h2>${
+      outros.length ? `<p class="mudo" style="max-width:75ch">Álbuns que também fazem aniversário hoje, mas sem gênero da lista no MusicBrainz e sem página na Wikipedia/Wikidata. Ficam aqui para nada sumir sem registro.</p>` + porDec.map(([dec, l]) => `<details class="grupo-pend"><summary><b>${dec}s</b> <span class="mono mudo">${l.length}</span></summary><ul class="lista-compacta">${l.map(o => `<li><b>${esc(o.artista)}</b> — <i>${esc(o.titulo)}</i> <span class="mono">${esc(o.ano)}${o.pais_lancamento ? " · " + esc(o.pais_lancamento) : ""}</span>${(o.generos||[]).length ? `<br><span class="mudo">${o.generos.map(esc).join(" · ")}</span>` : ""}${(o.marcacoes||[]).length ? `<br><span class="mudo">${o.marcacoes.map(esc).join(" · ")}</span>` : ""}</li>`).join("")}</ul></details>`).join("") : `<p class="indisponivel">Nenhum.</p>`}</section>`);
+  }
   partes.push(`<section id="semanais"><h2 class="secao">Lançados nesta semana <span class="mono">data com precisão semanal · fora da contagem</span></h2>${listaCompacta(E.semanais, d=> d.semana ? `<br><span class="mudo">semana documentada: ${esc(d.semana)}</span>` : "")}</section>`);
   if(E.nascidos_29_fev && E.nascidos_29_fev.length) partes.push(`<section id="fev29"><h2 class="secao">Nascidos em 29 de fevereiro</h2>${listaCompacta(E.nascidos_29_fev)}</section>`);
 
@@ -408,6 +415,7 @@ function render(E){
     <h2>Décadas</h2><ol>${DECADAS.map(d=>`<li><a href="#d${d}">${d}s <span class="mono" data-cont-dec="${d}">${discos.filter(x=>x.decada===d).length}</span></a></li>`).join("")}</ol>
     <h2>Mais</h2><ol>
       <li><a href="#historicos">Históricos <span class="mono">${(E.historicos||[]).length}</span></a></li>
+      ${E.outros ? `<li><a href="#outros">Outros lançamentos <span class="mono">${(E.outros||[]).length}</span></a></li>` : ""}
       <li><a href="#semanais">Semanais <span class="mono">${(E.semanais||[]).length}</span></a></li>
       <li><a href="#paineis">Duração</a></li><li><a href="#rankings">Rankings</a></li>
       <li><a href="#pendencias">Pendências <span class="mono">${pend.length}</span></a></li>

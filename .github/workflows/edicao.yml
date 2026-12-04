@@ -1,0 +1,60 @@
+# Gera uma edição na nuvem do GitHub (grátis em repositório público), sem depender do Mac.
+# Uso: aba Actions → "Edição do dia" → Run workflow (data opcional, AAAA-MM-DD).
+name: Edição do dia
+
+on:
+  workflow_dispatch:
+    inputs:
+      data:
+        description: "Data da edição (AAAA-MM-DD). Vazio = hoje em São Paulo."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: edicao-do-dia
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Testes do gerador
+        run: python3 -m unittest discover -s pipeline
+
+      - name: Gerar edição (MusicBrainz + Cover Art Archive)
+        id: gerar
+        env:
+          DATA: ${{ inputs.data }}
+        run: |
+          set +e
+          if [ -n "$DATA" ]; then
+            if ! [[ "$DATA" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then echo "Data inválida: $DATA"; exit 1; fi
+            python3 pipeline/edicao_do_dia.py --data "$DATA" | tail -n 5
+          else
+            python3 pipeline/edicao_do_dia.py | tail -n 5
+          fi
+          codigo=${PIPESTATUS[0]}
+          echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
+          # 0 = todos os anos consultados; 2 = algum ano falhou mesmo após novas tentativas (fica visível na página).
+          if [ "$codigo" != "0" ] && [ "$codigo" != "2" ]; then exit "$codigo"; fi
+
+      - name: Publicar no repositório
+        env:
+          DATA: ${{ inputs.data }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add edicoes/
+          if git diff --cached --quiet; then echo "Nada novo para publicar."; exit 0; fi
+          git commit -m "[actions] Edição ${DATA:-do dia} (modo simples v2, código ${{ steps.gerar.outputs.codigo }})"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin main && exit 0
+            sleep 10
+          done
+          exit 1

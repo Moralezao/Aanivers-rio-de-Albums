@@ -29,3 +29,12 @@ Saídas: `edicoes/AAAA-MM-DD/edicao.json`, `index.html` (template com JSON embut
 Rodada criada e conferida como ACTIVE no Scheduled do app em 01/12/2026, diariamente às 06h America/Sao_Paulo; identificador `anivers-rios-de-lbuns-edi-o-di-ria-s-6h`. A execução deve usar o checkout local, atualizar main apenas por fast-forward quando limpo, gerar a data local, conferir JSON/HTML, incluir só arquivos dessa edição, fazer commit `[codex] Edição simplificada AAAA-MM-DD` e push sem force. Se houver conflito, autenticação ausente ou erro, preservar trabalho e relatar. Nunca retomar dumps ou instalar pacotes. A execução depende do Mac/app e da rede estarem disponíveis; criar agenda não garante que uma rodada futura já foi executada.
 
 Referência de campos e sintaxe de busca: https://musicbrainz.org/doc/MusicBrainz_API/Search. O limite de 500 foi observado como erro HTTP 400 no teste real, não presumido a partir da documentação.
+
+## Modo simples v2 — decisão do Gabriel, 03/12/2026
+
+- **Lista principal:** álbuns cujos gêneros no MusicBrainz (do álbum; se vazio, tags do álbum; se vazio, tags do artista) pertencem à lista de gêneros do Gabriel (`pipeline/generos_base.json`, 199 gêneros da coleção RYM) ou a subgêneros deles; ou álbuns com página na Wikipedia/Wikidata (etiqueta RELEVÂNCIA HISTÓRICA), mesmo sem gênero.
+- **Outros lançamentos do dia:** elegíveis pela data, mas fora da base e sem relevância registrada. Resumidos (artista, título, ano, país, gêneros), para nada sumir sem registro.
+- **Incertos recuperados, com etiqueta:** DATA INCERTA (há edição com data incompleta que pode ser anterior), DATA MUNDIAL (sem data nacional completa; usada a do primeiro lançamento mundial), PAÍS INCERTO (país do artista ausente ou artistas de países diferentes). Reedições continuam fora; data nacional posterior a um lançamento mundial nesta data vai para Discos históricos.
+- **Sem cortes por limite:** até 5 tentativas por requisição e novas rodadas dos anos que falharem (após 30 s, 2 min e 5 min) antes de publicar. Se ainda falhar, o ano aparece listrado como "consulta falhou".
+- **Na nuvem:** `.github/workflows/edicao.yml` gera qualquer data pelo GitHub Actions (Actions → "Edição do dia" → Run workflow).
+- Subgêneros: igualdade, sufixo mais específico (ex.: "symphonic black metal" → Black Metal) ou raiz no fim da palavra (ex.: krautrock → Rock, deathcore → Hardcore). J-pop, K-pop e city pop contam como subgêneros de Pop, como no RYM.
