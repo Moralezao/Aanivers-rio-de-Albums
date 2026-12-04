@@ -303,7 +303,7 @@ def make_card(client,rg,country,target,edition,credits=None):
 
 def statistics(edition):
  discs=edition['discos']
- return {'confirmados':0,'incluidos':len(discs),'por_grau':{'A':0,'B':0},'por_decada':{str(d):sum(d<=x['ano']<d+10 for x in discs) for d in range(1960,2020,10)},'por_pais':dict(collections.Counter(d['pais_lancamento'] for d in discs)),'por_tipo':dict(collections.Counter('ao_vivo' if d['marcacoes'] else 'estudio' for d in discs)),'candidatos_analisados':sum(c['candidatos'] or 0 for c in edition['cobertura']),'rejeitados_placeholder':None,'duracao_total_segundos':sum(d['duracao_segundos'] for d in discs if d['duracao_segundos'] is not None),'ate_35_min':sum(d['duracao_segundos'] is not None and d['duracao_segundos']<=2100 for d in discs),'acima_60_min':sum(d['duracao_segundos'] is not None and d['duracao_segundos']>3600 for d in discs)}
+ return {'confirmados':0,'incluidos':len(discs),'por_grau':{'A':0,'B':0},'por_decada':{str(d):sum(d<=x['ano']<d+10 for x in discs) for d in range(1960,2020,10)},'por_pais':dict(collections.Counter(d['pais_lancamento'] for d in discs)),'por_tipo':dict(collections.Counter('ao_vivo' if 'AO VIVO' in (d['marcacoes'] or []) else 'estudio' for d in discs)),'candidatos_analisados':sum(c['candidatos'] or 0 for c in edition['cobertura']),'rejeitados_placeholder':None,'duracao_total_segundos':sum(d['duracao_segundos'] for d in discs if d['duracao_segundos'] is not None),'ate_35_min':sum(d['duracao_segundos'] is not None and d['duracao_segundos']<=2100 for d in discs),'acima_60_min':sum(d['duracao_segundos'] is not None and d['duracao_segundos']>3600 for d in discs)}
 
 def buscar_ano(client,year,date,groups,scanned):
  target=dt.date(year,date.month,date.day).isoformat()

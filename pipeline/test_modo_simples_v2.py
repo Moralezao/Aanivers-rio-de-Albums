@@ -187,3 +187,12 @@ class ExclusaoTests(unittest.TestCase):
         self.assertIsNone(motivo_exclusao_genero(['japanese', 'noise'], generos_na_base(['noise'], BASE)))
         self.assertIsNone(motivo_exclusao_genero(['j-pop'], generos_na_base(['j-pop'], BASE)))
         self.assertIsNone(motivo_exclusao_genero(['idiot rock'], generos_na_base(['idiot rock'], BASE)))
+
+
+class EstatisticaTipoTests(unittest.TestCase):
+    def test_ao_vivo_so_com_marcacao_ao_vivo(self):
+        from edicao_do_dia import statistics
+        base = dict(ano=1990, pais_lancamento='US', duracao_segundos=None)
+        discs = [dict(base, marcacoes=['DATA MUNDIAL']), dict(base, marcacoes=['AO VIVO']), dict(base, marcacoes=[])]
+        est = statistics({'discos': discs, 'cobertura': []})
+        self.assertEqual(est['por_tipo'], {'estudio': 2, 'ao_vivo': 1})
