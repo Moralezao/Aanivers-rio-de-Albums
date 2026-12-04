@@ -143,7 +143,7 @@ APELIDOS={'rap':'hip hop','hiphop':'hip hop','electronica':'electronic','electro
 IGNORAR={'scene','scenes and movements'}
 # Decisão do Gabriel (03/12/2026): anime, idol e K-pop saem da lista principal (vão para "Outros"),
 # a menos que o disco também seja de rock, metal, jazz, noise ou cena underground.
-EXCLUIR=('anime','anison','anisong','idol','k pop','kpop','korean pop','seiyuu','seiyu')
+EXCLUIR=('anime','anison','anisong','idol','k pop','kpop','korean pop','seiyuu','seiyu','vtuber','virtual youtuber','hololive','nijisanji')
 FICAM=('rock','metal','jazz','noise','punk','core','experimental','industrial','drone','ambient','psych','prog','gaze','grunge','sludge','doom','krautrock','post')
 
 def motivo_exclusao_genero(generos,na_base):

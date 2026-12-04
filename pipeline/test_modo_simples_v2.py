@@ -182,6 +182,7 @@ class ExclusaoTests(unittest.TestCase):
         self.assertEqual(motivo_exclusao_genero(['j-pop', 'idol'], generos_na_base(['j-pop'], BASE)), 'idol')
         self.assertEqual(motivo_exclusao_genero(['k-pop'], generos_na_base(['k-pop'], BASE)), 'k-pop')
         self.assertEqual(motivo_exclusao_genero(['anime'], []), 'anime')
+        self.assertEqual(motivo_exclusao_genero(['virtual youtuber', 'hololive'], []), 'virtual youtuber')
         self.assertIsNone(motivo_exclusao_genero(['idol', 'heavy metal'], generos_na_base(['heavy metal'], BASE)))
         self.assertIsNone(motivo_exclusao_genero(['japanese', 'noise'], generos_na_base(['noise'], BASE)))
         self.assertIsNone(motivo_exclusao_genero(['j-pop'], generos_na_base(['j-pop'], BASE)))
