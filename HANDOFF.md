@@ -12,6 +12,25 @@ Entradas mais recentes no topo. Nunca apagar entradas antigas. Formato de cada e
 
 ---
 
+## 2026-12-03 22:15 — [claude]
+
+**Feito:**
+- Registrada a decisão do Gabriel (pedida ao Codex): menos discos japoneses e dos anos 2010, foco em rock/metal e subgêneros e nos anos 80, sem perder discos importantes.
+- Notas técnicas em `tarefas/codex/0006-foco-rock-metal-anos-80.md`: (1) `generos` está vazio em 100% dos discos, então é preciso buscar gênero antes de filtrar; (2) os anos 80 estão vazios por causa da regra de data nacional, não por excesso de outros discos; (3) proposta de critério objetivo para "disco importante" (página na Wikipedia/Wikidata).
+- Site no ar no GitHub Pages; repositório público.
+
+**Pendente (e por quê):**
+- Implementação da 0006 e da 0005 pelo Codex.
+
+**Decisões para o Gabriel:**
+- Confirmar a regra de "disco importante": entra qualquer gênero se o álbum tiver página na Wikipedia ou no Wikidata.
+- Confirmar a inclusão dos casos de data nacional incerta e de data mundial, com etiqueta, para recuperar os anos 60 a 80.
+
+**Próxima ação sugerida para o Codex:**
+- `tarefas/codex/0006-foco-rock-metal-anos-80.md`, depois `0005`.
+
+---
+
 ## 2026-12-03 22:05 — [claude]
 
 **Feito:**
