@@ -7,7 +7,8 @@ Só álbuns novos (estúdio e ao vivo): sem reedições, EPs, singles, coletâne
 import argparse, datetime as dt, json, time
 from zoneinfo import ZoneInfo
 from edicao_do_dia import (APIError, Client, MB, ROOT, eligible, search_query, carregar_base,
-                           generos_na_base, make_card, statistics, valid_date, write_edition, local_today)
+                           generos_na_base, make_card, statistics, valid_date, write_edition, local_today,
+                           motivo_exclusao_genero)
 
 DIAS = ['segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado', 'domingo']
 
@@ -119,7 +120,10 @@ def gerar_semana(client, fim, retry_waits=(), base=None):
             generos = [t for a in ids_art for t in tags_artista.get(a, [])]
             fonte = 'MusicBrainz: tags do artista' if generos else None
         na_base = generos_na_base(generos, base)
-        relevante = None if na_base else artista_relevante(client, ids_art)
+        excluido_por = motivo_exclusao_genero(generos + [t for x in ids_art for t in tags_artista.get(x, [])], na_base)
+        if excluido_por:
+            na_base = []
+        relevante = None if (na_base or excluido_por) else artista_relevante(client, ids_art)
         codes = [c for e in (seed.get('release-events') or []) if e.get('date') == alvo for c in (e.get('area') or {}).get('iso-3166-1-codes', [])]
         pais = codes[0] if len(codes) == 1 and codes[0] not in ('XW', 'XE') else None
         marcas = (['AO VIVO'] if 'Live' in (rg.get('secondary-types') or []) else []) + (['DATA INCERTA'] if incerta else [])

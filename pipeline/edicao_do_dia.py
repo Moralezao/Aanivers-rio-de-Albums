@@ -141,6 +141,17 @@ def search_query(date):
 RAIZES={'rock':'rock','pop':'pop','metal':'metal','punk':'punk rock','folk':'folk','jazz':'jazz','core':'hardcore','wave':'new wave','hop':'hip hop','house':'house','techno':'techno','blues':'blues','soul':'soul','funk':'funk','country':'country','ambient':'ambient','noise':'noise','drone':'drone','emo':'emo','trap':'trap','gaze':'shoegaze'}
 APELIDOS={'rap':'hip hop','hiphop':'hip hop','electronica':'electronic','electro':'electronic','edm':'electronic dance','rock and roll':'rock','rockabilly':'rock','rhythm and blues':'r and b','doo wop':'soul','latin':'hispanic','baroque':'classical','opera':'classical','romantic':'classical','chamber music':'classical','contemporary classical':'modern classical','minimalism':'modern classical','avant garde':'experimental','avantgarde':'experimental','singer songwriter':'singer songwriter','mpb':'mpb','musica popular brasileira':'mpb','música popular brasileira':'mpb','britpop':'britpop','dubstep':'electronic','drum and bass':'electronic','breakbeat':'electronic','jungle':'electronic','trance':'electronic','uk garage':'electronic','grime':'hip hop','visual kei':'rock','new age':'ambient'}
 IGNORAR={'scene','scenes and movements'}
+# Decisão do Gabriel (03/12/2026): anime, idol e K-pop saem da lista principal (vão para "Outros"),
+# a menos que o disco também seja de rock, metal, jazz, noise ou cena underground.
+EXCLUIR=('anime','anison','anisong','idol','k pop','kpop','korean pop','seiyuu','seiyu')
+FICAM=('rock','metal','jazz','noise','punk','core','experimental','industrial','drone','ambient','psych','prog','gaze','grunge','sludge','doom','krautrock','post')
+
+def motivo_exclusao_genero(generos,na_base):
+ """Devolve a etiqueta que tira o disco da lista principal, ou None."""
+ marcados=[g for g in generos if any(re.search(r'(^| )'+re.escape(x)+r'( |$)',norm_genero(g)) for x in EXCLUIR)]
+ if not marcados:return None
+ if any(any(f in norm_genero(b) for f in FICAM) for b in na_base):return None
+ return marcados[0]
 
 def norm_genero(s):
  s=(s or '').lower().replace('&',' and ').replace('[',' ').replace(']',' ')
@@ -354,6 +365,10 @@ def generate(client,date,years=range(1960,2020),retry_waits=(),base=None):
    if not pais:
     codes=[c for e in (originals[0].get('release-events') or []) if e.get('date')==target for c in (e.get('area') or {}).get('iso-3166-1-codes',[])]
     pais=codes[0] if len(codes)==1 and codes[0] not in ('XW','XE') else None
+   excluido_por=motivo_exclusao_genero(generos+tags,na_base)
+   if excluido_por:
+    edition['outros'].append({'artista':artist or None,'titulo':rg.get('title'),'data':target,'ano':int(target[:4]),'pais_lancamento':pais,'generos':generos[:4],'marcacoes':marcas,'mbid_release_group':gid,'motivo':'fora da lista principal por decisão do Gabriel: '+excluido_por})
+    continue
    if not na_base and not importante:
     edition['outros'].append({'artista':artist or None,'titulo':rg.get('title'),'data':target,'ano':int(target[:4]),'pais_lancamento':pais,'generos':generos[:4],'marcacoes':marcas,'mbid_release_group':gid})
     continue

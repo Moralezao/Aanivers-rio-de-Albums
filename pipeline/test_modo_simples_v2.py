@@ -174,3 +174,15 @@ class ConferenciaTests(unittest.TestCase):
         c = E['meta']['conferencia']
         self.assertTrue(c['ok']); self.assertEqual(c['candidatos'], 4)
         self.assertEqual(c['na_lista'] + c['outros'] + c['fora_com_motivo'], 4)
+
+
+class ExclusaoTests(unittest.TestCase):
+    def test_anime_idol_kpop_saem_rock_metal_ficam(self):
+        from edicao_do_dia import motivo_exclusao_genero
+        self.assertEqual(motivo_exclusao_genero(['j-pop', 'idol'], generos_na_base(['j-pop'], BASE)), 'idol')
+        self.assertEqual(motivo_exclusao_genero(['k-pop'], generos_na_base(['k-pop'], BASE)), 'k-pop')
+        self.assertEqual(motivo_exclusao_genero(['anime'], []), 'anime')
+        self.assertIsNone(motivo_exclusao_genero(['idol', 'heavy metal'], generos_na_base(['heavy metal'], BASE)))
+        self.assertIsNone(motivo_exclusao_genero(['japanese', 'noise'], generos_na_base(['noise'], BASE)))
+        self.assertIsNone(motivo_exclusao_genero(['j-pop'], generos_na_base(['j-pop'], BASE)))
+        self.assertIsNone(motivo_exclusao_genero(['idiot rock'], generos_na_base(['idiot rock'], BASE)))
