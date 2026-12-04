@@ -377,6 +377,11 @@ def generate(client,date,years=range(1960,2020),retry_waits=(),base=None):
  for year in years:
   n=sum(d['ano']==year for d in discs);pending=sum(d['ano']==year for d in edition['pendencias']);outros=sum(d['ano']==year for d in edition['outros'])
   edition['cobertura'].append({'ano':year,'candidatos':None if scanned[year] is None else len(scanned[year]),'confirmados':0,'incluidos':n,'outros':outros,'pendentes':pending,'precisao_dia':None if scanned[year] is None else len(scanned[year]),'consulta_concluida':scanned[year] is not None})
+ # Conferência: cada candidato termina em exatamente um lugar (lista, outros ou fora com motivo).
+ ids_lista={d['id_projeto'][5:] for d in discs};ids_outros={o['mbid_release_group'] for o in edition['outros']};ids_fora={p['mbid_release_group'] for p in edition['pendencias']}
+ todos={gid for gid,_ in groups}
+ edition['meta']['conferencia']={'candidatos':len(groups),'na_lista':len(discs),'outros':len(edition['outros']),'fora_com_motivo':len(edition['pendencias']),
+  'ok':len(groups)==len(discs)+len(edition['outros'])+len(edition['pendencias']) and (ids_lista|ids_outros|ids_fora)>={gid for gid in todos}}
  edition['disco_do_dia']=escolher_disco_do_dia(discs)
  edition['estatisticas']=statistics(edition)
  edition['estatisticas']['outros']=len(edition['outros'])

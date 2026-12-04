@@ -285,6 +285,7 @@ function render(E){
       <span class="selo-status ${meta.status === "COMPLETA" ? "completa" : "parcial"}">${esc(meta.status || "PARCIAL")}</span>
       ${meta.motivo_parcial ? `<span>${esc(meta.motivo_parcial)}</span>` : ""}
       ${(meta.anos_com_falha||[]).length ? `<strong>Consultas com falha: ${meta.anos_com_falha.map(esc).join(", ")}</strong>` : ""}
+      ${meta.conferencia ? (meta.conferencia.ok ? `<span>Conferência: os ${meta.conferencia.candidatos} candidatos estão contabilizados (${meta.conferencia.na_lista} na lista, ${meta.conferencia.outros} em outros, ${(meta.conferencia.fora_com_motivo||0) + (meta.conferencia.reedicoes||0)} fora com motivo)</span>` : `<strong>Conferência falhou: há candidatos sem destino</strong>`) : ""}
       <span class="mono">spec ${esc(meta.versao_spec || "?")} · gerada ${esc(meta.gerada_em || "?")}</span>
       <span class="acoes-topo">
         <button type="button" id="bt-csv">Baixar CSV</button>

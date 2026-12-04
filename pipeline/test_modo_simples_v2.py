@@ -165,3 +165,12 @@ class SinaisExtrasTests(unittest.TestCase):
         dd = escolher_disco_do_dia([a, b])
         self.assertEqual(dd['id_projeto'], 'b')
         self.assertTrue(any('60 edições' in m for m in dd['motivos']))
+
+
+class ConferenciaTests(unittest.TestCase):
+    def test_todo_candidato_contabilizado(self):
+        with contextlib.redirect_stdout(io.StringIO()):
+            E = generate(FakeClient(), dt.date(2026, 12, 3), years=[1984])
+        c = E['meta']['conferencia']
+        self.assertTrue(c['ok']); self.assertEqual(c['candidatos'], 4)
+        self.assertEqual(c['na_lista'] + c['outros'] + c['fora_com_motivo'], 4)

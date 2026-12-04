@@ -138,6 +138,9 @@ def gerar_semana(client, fim, retry_waits=(), base=None):
         E['discos'].append(card)
         print(json.dumps({'fase': 'ficha', 'titulo': rg.get('title'), 'incluidos': len(E['discos']), 'outros': len(E['outros'])}, ensure_ascii=False), flush=True)
 
+    E['meta']['conferencia'] = {'candidatos': len(grupos), 'na_lista': len(E['discos']), 'outros': len(E['outros']),
+                                'reedicoes': reedicoes, 'fora_com_motivo': len(E['pendencias']),
+                                'ok': len(grupos) == len(E['discos']) + len(E['outros']) + reedicoes + len(E['pendencias'])}
     E['discos'].sort(key=lambda d: (d['data'], d['artista'] or '', d['id_projeto']))
     E['outros'].sort(key=lambda d: (d['data'], d['artista'] or ''))
     for dia in dias:
