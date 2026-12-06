@@ -15,13 +15,15 @@ from pathlib import Path
 from urllib.parse import urlencode
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from edicao_do_dia import Client, APIError, WD, ROOT  # noqa: E402
+from edicao_do_dia import Client, APIError, WD, ROOT, FICAM, norm_genero  # noqa: E402
+import re  # noqa: E402
 
 # Limiar de "clássico" por época: discos antigos têm menos páginas na internet, então o limiar é menor.
 LIMIARES = ((1990, 3, 5), (2000, 5, 8), (9999, 8, 10))  # (ano até, wikipedias, edições)
 SINAL_GENEROS = {'wikipedias': 2, 'edicoes': 4, 'votos': 2}
 CRITERIO = ('Clássico: página em 3+ Wikipedias ou 5+ edições oficiais (antes de 1990); 5+ ou 8+ (anos 90); '
             '8+ ou 10+ (2000 em diante); ou nota 3,5+ com 10+ votos no MusicBrainz. '
+            'Pop do Leste Asiático (Japão, Coreia, China, Taiwan, Hong Kong) fica no arquivo, salvo rock, metal, jazz, noise, punk, experimental e afins, ou 10+ Wikipedias. '
             'Seus gêneros: gênero da sua lista e algum sinal (2+ Wikipedias, 4+ edições, 2+ votos, Metal Archives; '
             'antes de 1990 basta um sinal qualquer). Reedições com outro ano no Wikidata vão para o arquivo.')
 
@@ -56,10 +58,28 @@ def limiar(ano):
     return LIMIARES[-1][1:]
 
 
+# Pop do Leste Asiático (Gabriel, 05/12: "tem disco japonês demais ainda"): só fica na página se for
+# rock, metal, jazz, noise, punk, experimental e afins (lista FICAM) ou se for muito conhecido.
+PAISES_ASIA = {'JP', 'KR', 'TW', 'HK', 'CN', 'MO'}
+ESCRITA_ASIA = re.compile(r'[\u3040-\u30ff\u31f0-\u31ff\uac00-\ud7af\u4e00-\u9fff]')
+WIKIPEDIAS_POP_ASIA = 10
+
+
+def pop_asiatico(card):
+    """True se o disco é de artista do Leste Asiático e não é de um gênero que o Gabriel quer manter."""
+    asiatico = card.get('pais_lancamento') in PAISES_ASIA or bool(ESCRITA_ASIA.search((card.get('artista') or '') + (card.get('titulo') or '')))
+    if not asiatico:
+        return False
+    # "Pop Rock", "Dream Pop" etc. não contam: o gênero tem de ser da lista FICAM e não ser pop.
+    return not any(any(f in norm_genero(g) for f in FICAM) and 'pop' not in norm_genero(g) for g in (card.get('generos_base') or []))
+
+
 def camada_do_disco(card):
     """'classico', 'generos' ou 'arquivo', a partir dos sinais já gravados na ficha."""
     if card.get('suspeita_reedicao'):
         return 'arquivo'
+    if pop_asiatico(card):
+        return 'classico' if (card.get('wikipedias') or 0) >= WIKIPEDIAS_POP_ASIA else 'arquivo'
     w = card.get('wikipedias') or 0
     ed = card.get('num_edicoes') or 0
     nota = card.get('nota_mb') or {}
@@ -116,6 +136,8 @@ def camada_lancamento(card):
     Destaque: artista com página em 5+ Wikipedias (15+ se o disco estiver fora dos seus gêneros)."""
     w = card.get('wikipedias_artista') or 0
     tem_base = bool(card.get('generos_base'))
+    if pop_asiatico(card):
+        return 'classico' if w >= 15 else 'arquivo'
     if w >= 15 or (tem_base and w >= 5):
         return 'classico'
     return 'generos' if tem_base else 'arquivo'

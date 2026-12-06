@@ -318,3 +318,22 @@ class CamadasLancamentoTests(unittest.TestCase):
         self.assertEqual(camada_lancamento({'wikipedias_artista': 6, 'generos_base': []}), 'arquivo')
         self.assertEqual(camada_lancamento({'wikipedias_artista': 20, 'generos_base': []}), 'classico')
         self.assertEqual(camada_lancamento({'wikipedias_artista': 0, 'generos_base': ['Metal']}), 'generos')
+
+
+class PopAsiaticoTests(unittest.TestCase):
+    def ficha(self, **kw):
+        base = {'id_projeto': 'x', 'ano': 1988, 'num_edicoes': 7, 'wikipedias': 2, 'nota_mb': None,
+                'generos_base': ['Pop'], 'marcacoes': [], 'suspeita_reedicao': False, 'artista': 'Artista', 'titulo': 'Disco'}
+        base.update(kw)
+        return base
+
+    def test_jpop_vai_para_o_arquivo(self):
+        from camadas import camada_do_disco
+        self.assertEqual(camada_do_disco(self.ficha(artista='中山美穂')), 'arquivo')
+        self.assertEqual(camada_do_disco(self.ficha(pais_lancamento='JP', generos_base=['Pop Rock'])), 'arquivo')
+
+    def test_rock_metal_e_muito_conhecido_ficam(self):
+        from camadas import camada_do_disco
+        self.assertEqual(camada_do_disco(self.ficha(artista='LOVEBITES', pais_lancamento='JP', generos_base=['Heavy Metal'])), 'classico')
+        self.assertEqual(camada_do_disco(self.ficha(artista='宇多田ヒカル', wikipedias=12)), 'classico')
+        self.assertEqual(camada_do_disco(self.ficha(artista='Asia', pais_lancamento='GB')), 'classico')
