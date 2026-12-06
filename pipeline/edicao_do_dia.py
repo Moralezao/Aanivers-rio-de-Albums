@@ -36,13 +36,14 @@ class Client:
    if key not in obj or count_key not in obj:raise APIError('Resposta sem lista/contagem: '+path)
    # Search now caps retrieval at 500. Disjoint MBID-prefix queries keep
    # each page within the cap; verify the union against the parent count.
-   if offset==0 and path.rstrip('/')=='release' and params.get('query') and int(obj[count_key])>500:
+   campo={'release':'reid','release-group':'rgid'}.get(path.rstrip('/'))
+   if offset==0 and campo and params.get('query') and int(obj[count_key])>500:
     if len(_mbid_prefix)>=36:raise APIError('Não foi possível particionar a busca')
     prefix=_mbid_prefix+('-' if len(_mbid_prefix) in (8,13,18,23) else '')
     merged={}
     for digit in '0123456789abcdef':
      part=prefix+digit
-     sub=self.pages(path,key,count_key,_mbid_prefix=part,**dict(params,query='('+params['query']+') AND reid:'+part+'*'))
+     sub=self.pages(path,key,count_key,_mbid_prefix=part,**dict(params,query='('+params['query']+') AND '+campo+':'+part+'*'))
      if any(not row['id'].startswith(part) for row in sub):raise APIError('Partição de MBID não respeitada pela API')
      merged.update((row['id'],row) for row in sub)
     if len(merged)!=int(obj[count_key]):raise APIError('Contagem da busca mudou ou partição incompleta; repetir a consulta')

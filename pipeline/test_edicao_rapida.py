@@ -71,3 +71,22 @@ class EdicaoRapidaTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ParticaoTests(unittest.TestCase):
+    def test_busca_de_albuns_acima_de_500_e_particionada(self):
+        from edicao_do_dia import Client
+        ids = [f'{d}{i:07x}-0000-0000-0000-000000000000' for d in '0123456789abcdef' for i in range(40)]
+
+        class C(Client):
+            def __init__(self):
+                self.events = []
+            def mb(self, path, **kw):
+                q = kw['query']
+                alvo = [i for i in ids if ' AND rgid:' not in q or i.startswith(q.rsplit('rgid:', 1)[1].rstrip('*'))]
+                if len(alvo) > 500:
+                    return {'release-groups': [], 'count': len(alvo)}
+                off = kw.get('offset', 0)
+                return {'release-groups': [{'id': i} for i in alvo[off:off + 100]], 'count': len(alvo)}
+        rows = C().pages('release-group', 'release-groups', 'count', query='firstreleasedate:2019-12-06')
+        self.assertEqual(len(rows), 640)
