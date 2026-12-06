@@ -49,14 +49,20 @@ def tags(obj):
     return [t['name'] for t in obj.get('tags') or [] if t.get('name') and (t.get('count') or 0) > 0]
 
 
-def sitelinks_por_grupo(client, gids, lote=200):
-    """{release group: (QID, nº de Wikipedias)} pelo ID do MusicBrainz no Wikidata (P436)."""
+def sitelinks_por_grupo(client, gids, lote=60, falhas=None):
+    """{release group: (QID, nº de Wikipedias)} pelo ID do MusicBrainz no Wikidata (P436).
+    Lotes de 60 IDs: o endereço da consulta fica abaixo do limite do servidor (414 com 200)."""
     gids = sorted(set(gids))
     info = {}
     for i in range(0, len(gids), lote):
         valores = ' '.join('"' + g + '"' for g in gids[i:i + lote])
         sparql = 'SELECT ?rg ?item ?n WHERE { VALUES ?rg { ' + valores + ' } ?item wdt:P436 ?rg ; wikibase:sitelinks ?n . }'
-        obj = client.get(WD + '?' + urlencode({'format': 'json', 'query': sparql}))
+        try:
+            obj = client.get(WD + '?' + urlencode({'format': 'json', 'query': sparql}))
+        except APIError as e:
+            if falhas is not None:
+                falhas.append(str(e)[:160])
+            continue
         for b in ((obj or {}).get('results') or {}).get('bindings') or []:
             if 'rg' in b and 'n' in b:
                 rg, n = b['rg']['value'], int(b['n']['value'])
@@ -133,11 +139,10 @@ def gerar(client, data, anos=ANOS, base=None):
     print(json.dumps({'fase': 'artistas', 'total': len(ids), 'encontrados': len(artistas)}), flush=True)
 
     # 4) Wikipedias por álbum.
-    try:
-        wiki = sitelinks_por_grupo(client, list(grupos))
-    except APIError as e:
-        wiki = {}
-        E['fontes_inacessiveis'].append({'fonte': 'Wikidata (Wikipedias)', 'erro': str(e)[:160]})
+    erros_wiki = []
+    wiki = sitelinks_por_grupo(client, list(grupos), falhas=erros_wiki)
+    if erros_wiki:
+        E['fontes_inacessiveis'].append({'fonte': f'Wikidata (Wikipedias): {len(erros_wiki)} lote(s) sem resposta', 'erro': erros_wiki[0]})
 
     # 5) Fichas.
     fora_tipo = 0
