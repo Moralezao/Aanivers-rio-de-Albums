@@ -12,6 +12,22 @@ Entradas mais recentes no topo. Nunca apagar entradas antigas. Formato de cada e
 
 ---
 
+## 2026-12-05 22:30 — [claude]
+
+**Feito:**
+- O 5/12 não saiu às 6h (a rotina do Codex no Mac não publicou). Gerado no Actions.
+- **Edição rápida** (`pipeline/edicao_rapida.py`), pedido do Gabriel ("pq tanto tempo assim? matou a simplicidade"): busca de álbuns (release groups) pela data do primeiro lançamento, uma por ano; artistas e Wikipedias em lote; Wikidata para datas que o MusicBrainz não tem. ~225 consultas, ~5 minutos (antes ~8 mil consultas, ~3 h). Mesmo formato de `edicao.json`, mesmas camadas e template. Testes em `pipeline/test_edicao_rapida.py` (57 no total, passando).
+- `.github/workflows/edicao.yml` usa a edição rápida e roda sozinho todo dia às 03h07 (São Paulo).
+- 5/12: 2.345 candidatos, conferência ok, nenhum ano com falha; 45 clássicos, 144 nos seus gêneros; disco do dia *Oxygène* (Jean Michel Jarre, 50 anos).
+
+**Mudança de critério (registrar):** a data de aniversário passa a ser o primeiro lançamento do álbum em qualquer país (release group), não o primeiro lançamento no país do artista. Reedições deixam de ser problema porque pertencem ao mesmo álbum. Perdem-se duração, selo e nota por ficha (exigiam uma consulta por disco).
+
+**Pendente:** o Gabriel precisa desligar a rotina das 6h do Codex no Mac (gera de novo o mesmo dia com o gerador lento). `pipeline/edicao_do_dia.py` continua no repositório, sem uso diário.
+
+**Próxima ação sugerida para o Codex:** não reativar a geração diária no Mac; se quiser mexer no gerador, usar `edicao_rapida.py`.
+
+---
+
 ## 2026-12-04 04:55 — [claude]
 
 **Feito (madrugada de 03 para 04/12, com o Gabriel acompanhando):**
