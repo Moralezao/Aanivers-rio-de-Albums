@@ -40,7 +40,7 @@ jobs:
       - name: Testes do gerador
         run: python3 -m unittest discover -s pipeline
 
-      - name: Gerar edição (rápida: MusicBrainz + Wikidata)
+      - name: "Gerar edição (rápida: MusicBrainz + Wikidata)"
         id: gerar
         env:
           DATA: ${{ steps.data.outputs.data }}
