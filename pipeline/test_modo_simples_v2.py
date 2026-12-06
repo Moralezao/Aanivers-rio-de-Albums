@@ -337,3 +337,13 @@ class PopAsiaticoTests(unittest.TestCase):
         self.assertEqual(camada_do_disco(self.ficha(artista='LOVEBITES', pais_lancamento='JP', generos_base=['Heavy Metal'])), 'classico')
         self.assertEqual(camada_do_disco(self.ficha(artista='宇多田ヒカル', wikipedias=12)), 'classico')
         self.assertEqual(camada_do_disco(self.ficha(artista='Asia', pais_lancamento='GB')), 'classico')
+
+
+class PopAsiaticoFortesTests(unittest.TestCase):
+    def test_pop_com_rock_generico_vai_para_o_arquivo(self):
+        from camadas import pop_asiatico
+        self.assertTrue(pop_asiatico({'artista': 'サイダーガール', 'generos_base': ['Rock', 'Pop']}))
+        self.assertTrue(pop_asiatico({'artista': '松原みき', 'generos_base': ['Rock', 'Pop', 'Jazz']}))
+        self.assertFalse(pop_asiatico({'artista': 'B’z', 'pais_lancamento': 'JP', 'generos_base': ['Hard Rock', 'Pop Rock']}))
+        self.assertFalse(pop_asiatico({'artista': '横浜銀蝿', 'generos_base': ['Rock']}))
+        self.assertFalse(pop_asiatico({'artista': '陰陽座', 'generos_base': ['Rock', 'Heavy Metal']}))

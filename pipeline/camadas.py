@@ -63,6 +63,10 @@ def limiar(ano):
 PAISES_ASIA = {'JP', 'KR', 'TW', 'HK', 'CN', 'MO'}
 ESCRITA_ASIA = re.compile(r'[\u3040-\u30ff\u31f0-\u31ff\uac00-\ud7af\u4e00-\u9fff]')
 WIKIPEDIAS_POP_ASIA = 10
+POP_ASIA = {'singer songwriter', 'r and b soul funk', 'contemporary r and b', 'dance', 'funk', 'soft rock', 'jazz funk'}
+FORTES_ASIA = ('metal', 'punk', 'core', 'noise', 'industrial', 'experimental', 'drone', 'doom', 'sludge', 'grunge', 'gaze',
+               'kraut', 'post', 'prog', 'psych', 'hard rock', 'alternative rock', 'indie rock', 'garage', 'math rock', 'free jazz',
+               'avant garde jazz', 'spiritual jazz', 'jazz rap', 'cool jazz', 'hard bop', 'jazz fusion')
 
 
 def pop_asiatico(card):
@@ -70,8 +74,11 @@ def pop_asiatico(card):
     asiatico = card.get('pais_lancamento') in PAISES_ASIA or bool(ESCRITA_ASIA.search((card.get('artista') or '') + (card.get('titulo') or '')))
     if not asiatico:
         return False
-    # "Pop Rock", "Dream Pop" etc. não contam: o gênero tem de ser da lista FICAM e não ser pop.
-    return not any(any(f in norm_genero(g) for f in FICAM) and 'pop' not in norm_genero(g) for g in (card.get('generos_base') or []))
+    gens = [norm_genero(g) for g in (card.get('generos_base') or [])]
+    # Com algum gênero pop/cantor(a) junto, "Rock" ou "Jazz" genéricos não bastam: precisa de um gênero forte.
+    if any(('pop' in g) or g in POP_ASIA for g in gens):
+        return not any(any(f in g for f in FORTES_ASIA) and 'pop' not in g for g in gens)
+    return not any(any(f in g for f in FICAM) for g in gens)
 
 
 def camada_do_disco(card):
