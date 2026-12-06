@@ -24,7 +24,7 @@ concurrency:
 jobs:
   gerar:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -40,13 +40,13 @@ jobs:
       - name: Testes do gerador
         run: python3 -m unittest discover -s pipeline
 
-      - name: Gerar edição (MusicBrainz + Cover Art Archive)
+      - name: Gerar edição (rápida: MusicBrainz + Wikidata)
         id: gerar
         env:
           DATA: ${{ steps.data.outputs.data }}
         run: |
           set +e
-          python3 pipeline/edicao_do_dia.py --data "$DATA"
+          python3 pipeline/edicao_rapida.py --data "$DATA"
           codigo=$?
           echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
           # 0 = todos os anos consultados; 2 = algum ano falhou mesmo após novas tentativas (fica visível na página).
@@ -60,7 +60,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add edicoes/
           if git diff --cached --quiet; then echo "Nada novo para publicar."; exit 0; fi
-          git commit -m "[actions] Edição ${DATA} (modo simples v2, código ${{ steps.gerar.outputs.codigo }})"
+          git commit -m "[actions] Edição ${DATA} (modo rápido, código ${{ steps.gerar.outputs.codigo }})"
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin main && exit 0
             sleep 10
